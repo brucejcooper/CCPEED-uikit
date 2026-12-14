@@ -106,8 +106,9 @@ ccp-shortcuts { display: contents; }
   .app-nav:not(:popover-open) {
     display: flex;
     grid-area: nav;
-    position: sticky; top: 0;
+    /* inset first: it would reset top, and the sidebar scrolled away. */
     inset: auto; translate: none;
+    position: sticky; top: 0; align-self: start;
     width: auto; height: 100dvh;
     box-shadow: none;
     transition: none;

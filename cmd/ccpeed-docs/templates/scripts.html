@@ -1,0 +1,22 @@
+{{template "head" .}}
+<div class="center stack" data-gap="xl">
+  <section class="stack">
+    <p class="lede">Any server (or none: a static host) can serve the kit: <code>dist/</code> is all of it. Serve it at a path that names its exact version, and link the CSS and the modules the page uses.</p>
+  </section>
+  <section class="stack">
+    <h2>Serve dist/ at its version</h2>
+    <p>Copy <code>dist/</code> (the flake's <code>packages.default</code>) to <code>/ui/{{.Release}}/</code>, and send its files with <code>Cache-Control: public, max-age=31536000, immutable</code>: a new release goes to a new path, so a cached file is never stale. A build that is not a release goes to a path of its own (<code>/ui/{{.Release}}+abc1234/</code>), never over a release's.</p>
+  </section>
+  <section class="stack">
+    <h2>Link what the page uses</h2>
+    <figure class="code"><figcaption>html</figcaption><pre tabindex="0"><code>&lt;link rel="stylesheet" href="/ui/{{.Release}}/ccpeed.css"&gt;
+&lt;script type="module" src="/ui/{{.Release}}/js/shell.js"&gt;&lt;/script&gt;
+&lt;script type="module" src="/ui/{{.Release}}/js/time.js"&gt;&lt;/script&gt;</code></pre></figure>
+    <p>One <code>&lt;script type="module"&gt;</code> per module whose element is on the page (each component's page shows its lines). The modules import each other by relative paths, so this works with no import map and under <code>script-src 'self'</code> with nothing else allowed. A page with no custom elements has no script.</p>
+  </section>
+  <section class="stack">
+    <h2>An import map, if you want one</h2>
+    <p><code>dist/importmap.json</code> maps <code>@ccpeed/uikit/&lt;module&gt;.js</code> to <code>{base}/js/&lt;module&gt;.js</code> with each module's integrity. Replace <code>{base}</code> with the path (<code>/ui/{{.Release}}</code>, no trailing slash) and put it inline in the head, before any module script. Being inline, it needs its <code>'sha256-…'</code> in the CSP's <code>script-src</code>, computed over the exact bytes between the tags. From Go, <code>uikit.ImportMap</code> does all of this (<a href="go.html">Using the kit from a Go server</a>).</p>
+  </section>
+</div>
+{{template "foot" .}}

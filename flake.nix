@@ -9,7 +9,7 @@
       pkgs = nixpkgs.legacyPackages.${system};
       lib = pkgs.lib;
 
-      version = "0.4.0";
+      version = "0.5.0";
 
       # axe-core, for the accessibility scans (MPL-2.0; test-time only, never shipped).
       axe-core = pkgs.runCommand "axe-core-4.14.1" {
@@ -56,16 +56,16 @@
         root = ./.;
         fileset = lib.fileset.unions [
           ./go.mod ./uikit.go ./uikit_test.go ./cmd ./css ./js ./tokens ./dist ./examples ./tests
-          ./custom-elements.json ./package.json ./scripts ./README.md ./AGENTS.md ./llms.txt ./CHANGELOG.md
+          ./custom-elements.json ./package.json ./flake.nix ./scripts ./README.md ./AGENTS.md ./llms.txt ./CHANGELOG.md
         ];
       };
 
-      # The Go tools: the token generator, the docs generator, the test server.
+      # The Go tools: the token generator, the docs generator, the import map, the test server.
       tools = pkgs.buildGoModule {
         pname = "ccpeed-tools";
         inherit version src;
         vendorHash = null;
-        subPackages = [ "cmd/ccpeed-tokens" "cmd/ccpeed-docs" "cmd/ccpeed-serve" ];
+        subPackages = [ "cmd/ccpeed-tokens" "cmd/ccpeed-docs" "cmd/ccpeed-serve" "cmd/ccpeed-importmap" ];
       };
 
       # dist/, built from source in the sandbox.

@@ -1,0 +1,51 @@
+{{template "head" .}}
+<div class="center stack" data-gap="xl">
+  <section class="stack">
+    <p class="lede">The module <code>git.8bitcloud.com/bruce/CCPEED-uikit</code> (package <code>uikit</code>) embeds the built kit. A Go server mounts it at the kit's exact version, gives each page the import map, and adds the map's hash to its CSP.</p>
+  </section>
+  <section class="stack">
+    <h2>Mount it</h2>
+    <figure class="code"><figcaption>go</figcaption><pre tabindex="0"><code>import uikit "git.8bitcloud.com/bruce/CCPEED-uikit"
+
+base := uikit.Mount(mux, "/ui/") // serves the kit at "/ui/{{.Release}}/" and returns that path
+
+// or, with another router:
+base := uikit.Path("/ui/") // "/ui/{{.Release}}/"
+r.Handle(base+"*", http.StripPrefix(strings.TrimSuffix(base, "/"), uikit.Handler()))</code></pre></figure>
+    <p>The path is <code>uikit.BuildVersion()</code>: <code>{{.Release}}</code> when the module is the tagged release v{{.Release}}; anything else, such as an untagged commit or a dirty tree, gets a version of its own (<code>{{.Release}}+abc1234</code>, <code>{{.Release}}+abc1234-dirty</code>, or <code>{{.Release}}+dev</code> when the build doesn't say), so it is never served at a release's path.</p>
+  </section>
+  <section class="stack">
+    <h2>Cache headers</h2>
+    <p><code>uikit.Handler()</code> sends <code>Cache-Control: public, max-age=31536000, immutable</code> and <code>X-Content-Type-Options: nosniff</code> with every file: what is at a version's path never changes. A new release is a new path; only the page (and its import map) changes, so serve the pages themselves with <code>Cache-Control: no-cache</code> or shorter.</p>
+  </section>
+  <section class="stack">
+    <h2>The import map and the CSP</h2>
+    <figure class="code"><figcaption>go</figcaption><pre tabindex="0"><code>tag, hash := uikit.ImportMap(base) // tag: template.HTML; hash: "'sha256-…'"
+w.Header().Set("Content-Security-Policy",
+	"default-src 'self'; script-src 'self' "+hash+"; style-src 'self'; img-src 'self' data:; "+
+		"connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")</code></pre></figure>
+    <figure class="code"><figcaption>html (a Go template)</figcaption><pre tabindex="0"><code>&lt;head&gt;
+{{"{{"}}.ImportMap{{"}}"}}                                   &lt;!-- first: before any module script --&gt;
+&lt;link rel="stylesheet" href="/ui/{{.Release}}/ccpeed.css"&gt;
+&lt;script type="module" src="/ui/{{.Release}}/js/shell.js"&gt;&lt;/script&gt;
+&lt;script type="module" src="/js/app.js"&gt;&lt;/script&gt;      &lt;!-- import { toast } from "@ccpeed/uikit/toast.js"; --&gt;
+&lt;/head&gt;</code></pre></figure>
+    <p>The map names every module <code>@ccpeed/uikit/&lt;module&gt;.js</code> and gives each one's <code>integrity</code> (sha384), so the browser refuses a module whose bytes changed, including the ones a module reaches by its relative imports (they resolve to the same URLs). It is an inline script, so the CSP must allow it by its hash; the hash is of the exact bytes <code>ImportMap</code> returns, so compute both from one call. The map is built from <code>dist/importmap.json</code> (made by <code>cmd/ccpeed-importmap</code> in the build), with the base filled in.</p>
+  </section>
+  <section class="stack">
+    <h2>The API</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Name</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td><code>const Version = "{{.Release}}"</code></td><td>The release this source is (the tag, <code>package.json</code>, the flake).</td></tr>
+        <tr><td><code>func BuildVersion() string</code></td><td>The version this program was built with: <code>Version</code>, or <code>Version+"+"+shortrev</code> (<code>-dirty</code>), or <code>+dev</code>.</td></tr>
+        <tr><td><code>func Path(prefix string) string</code></td><td><code>prefix + BuildVersion() + "/"</code>.</td></tr>
+        <tr><td><code>func Mount(mux *http.ServeMux, prefix string) string</code></td><td>Serves the kit at <code>Path(prefix)</code>; returns it.</td></tr>
+        <tr><td><code>func Handler() http.Handler</code></td><td>The files, with the immutable cache header; mount with <code>http.StripPrefix</code>.</td></tr>
+        <tr><td><code>func ImportMap(base string) (tag template.HTML, cspHash string)</code></td><td>The page's import map for the kit at <code>base</code>, and its CSP source.</td></tr>
+        <tr><td><code>var FS fs.FS</code></td><td>The files themselves.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</div>
+{{template "foot" .}}

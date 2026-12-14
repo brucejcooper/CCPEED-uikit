@@ -8,12 +8,12 @@
 
   <section class="stack">
     <h2>Use it</h2>
-    <figure class="code"><figcaption>html</figcaption><pre tabindex="0"><code>&lt;link rel="stylesheet" href="/ui/v0/ccpeed.css"&gt;
+    <figure class="code"><figcaption>html</figcaption><pre tabindex="0"><code>&lt;link rel="stylesheet" href="/ui/{{.Release}}/ccpeed.css"&gt;
 &lt;!-- then one line per custom element the page uses, e.g. --&gt;
-&lt;script type="module" src="/ui/v0/js/shell.js"&gt;&lt;/script&gt;
-&lt;script type="module" src="/ui/v0/js/time.js"&gt;&lt;/script&gt;</code></pre></figure>
-    <p>A page imports only what it uses: each component's page shows its exact script lines, and each module imports its own dependencies. Every behaviour is a light-DOM custom element that sets itself up when it enters the page and removes every listener when it leaves; importing a module whose elements aren't on the page does nothing.</p>
-    <p>From Go: <code>import uikit "git.8bitcloud.com/bruce/CCPEED-uikit"</code>, then <code>mux.Handle("/ui/v0/", http.StripPrefix("/ui/v0", uikit.Handler()))</code>. From Nix: the flake's <code>packages.default</code> is <code>dist/</code>.</p>
+&lt;script type="module" src="/ui/{{.Release}}/js/shell.js"&gt;&lt;/script&gt;
+&lt;script type="module" src="/ui/{{.Release}}/js/time.js"&gt;&lt;/script&gt;</code></pre></figure>
+    <p>The kit is served at its exact version (<code>/ui/{{.Release}}/</code>), so its files can be cached forever. A page imports only what it uses: each component's page shows its exact script lines, and each module imports its own dependencies. Every behaviour is a light-DOM custom element that sets itself up when it enters the page and removes every listener when it leaves; importing a module whose elements aren't on the page does nothing.</p>
+    <p><a href="go.html">From a Go server</a>: mount the embedded kit, and give the page its import map (with every module's integrity) and the map's hash for the CSP. <a href="scripts.html">With plain script tags</a>: serve <code>dist/</code> at a versioned path. From Nix: the flake's <code>packages.default</code> is <code>dist/</code>.</p>
   </section>
 
   <section class="stack">

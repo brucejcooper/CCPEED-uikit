@@ -20,4 +20,6 @@ lightningcss --bundle --minify --targets "$targets" css/ccpeed.css -o dist/ccpee
 rm -f dist/js/*.js
 cp js/*.js dist/js/
 cp custom-elements.json dist/custom-elements.json
+# The import map (@ccpeed/uikit/<module>.js, with integrity), base left for uikit.ImportMap.
+$(tool ccpeed-importmap) -dir dist
 [ -n "${CCPEED_NO_DOCS:-}" ] || $(tool ccpeed-docs) -out site -version "${CCPEED_VERSION:-dev}"

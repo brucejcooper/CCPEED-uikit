@@ -1,30 +1,42 @@
 package uikit
 
 import (
+	"bytes"
+	"crypto/sha256"
+	"crypto/sha512"
+	"encoding/base64"
 	"encoding/json"
+	"io"
 	"io/fs"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"regexp"
+	"runtime/debug"
 	"strconv"
 	"strings"
 	"testing"
 )
 
 func TestFiles(t *testing.T) {
-	for _, name := range []string{"ccpeed.css", "ccpeed.min.css", "tokens.json", "custom-elements.json", "js/ccpeed.js", "js/stream.js"} {
+	for _, name := range []string{"ccpeed.css", "ccpeed.min.css", "tokens.json", "custom-elements.json", "importmap.json", "js/ccpeed.js", "js/stream.js"} {
 		if _, err := fs.Stat(FS, name); err != nil {
 			t.Errorf("%s: %v", name, err)
 		}
 	}
 }
 
-func TestHandler(t *testing.T) {
-	srv := httptest.NewServer(http.StripPrefix("/ui/v0", Handler()))
+// Mounted at Path, every file resolves, with the immutable cache header.
+func TestMount(t *testing.T) {
+	mux := http.NewServeMux()
+	base := Mount(mux, "/ui/")
+	if base != "/ui/"+BuildVersion()+"/" || base != Path("/ui") {
+		t.Fatalf("Mount: %q, Path: %q, BuildVersion: %q", base, Path("/ui"), BuildVersion())
+	}
+	srv := httptest.NewServer(mux)
 	defer srv.Close()
-	for path, ctype := range map[string]string{"/ui/v0/ccpeed.css": "text/css", "/ui/v0/js/ccpeed.js": "text/javascript"} {
-		res, err := http.Get(srv.URL + path)
+	for path, ctype := range map[string]string{"ccpeed.css": "text/css", "js/ccpeed.js": "text/javascript", "importmap.json": "application/json"} {
+		res, err := http.Get(srv.URL + base + path)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -32,8 +44,122 @@ func TestHandler(t *testing.T) {
 		if res.StatusCode != 200 || !strings.HasPrefix(res.Header.Get("Content-Type"), ctype) {
 			t.Errorf("%s: %d %s", path, res.StatusCode, res.Header.Get("Content-Type"))
 		}
-		if res.Header.Get("X-Content-Type-Options") != "nosniff" {
-			t.Errorf("%s: no nosniff", path)
+		if res.Header.Get("X-Content-Type-Options") != "nosniff" || res.Header.Get("Cache-Control") != "public, max-age=31536000, immutable" {
+			t.Errorf("%s: headers %v", path, res.Header)
+		}
+	}
+}
+
+var reMap = regexp.MustCompile(`^<script type="importmap">(.*)</script>$`)
+
+// The import map: its hash is of the tag's exact content, its URLs resolve
+// under the mount, every module is in it, and every integrity value is the
+// embedded file's.
+func TestImportMap(t *testing.T) {
+	mux := http.NewServeMux()
+	base := Mount(mux, "/ui/")
+	srv := httptest.NewServer(mux)
+	defer srv.Close()
+	tag, hash := ImportMap(base)
+	m := reMap.FindStringSubmatch(string(tag))
+	if m == nil {
+		t.Fatalf("not one import map script: %s", tag)
+	}
+	sum := sha256.Sum256([]byte(m[1]))
+	if want := "'sha256-" + base64.StdEncoding.EncodeToString(sum[:]) + "'"; hash != want {
+		t.Errorf("hash %s, the content's is %s", hash, want)
+	}
+	var im struct {
+		Imports   map[string]string `json:"imports"`
+		Integrity map[string]string `json:"integrity"`
+	}
+	if err := json.Unmarshal([]byte(m[1]), &im); err != nil {
+		t.Fatal(err)
+	}
+	mods, _ := fs.Glob(FS, "js/*.js")
+	if len(im.Imports) != len(mods) || len(im.Integrity) != len(mods) {
+		t.Errorf("%d modules, %d imports, %d integrity entries", len(mods), len(im.Imports), len(im.Integrity))
+	}
+	for _, f := range mods {
+		name := strings.TrimPrefix(f, "js/")
+		url := im.Imports["@ccpeed/uikit/"+name]
+		if url != base+f {
+			t.Errorf("@ccpeed/uikit/%s maps to %q, want %q", name, url, base+f)
+		}
+		b, _ := fs.ReadFile(FS, f)
+		s := sha512.Sum384(b)
+		if want := "sha384-" + base64.StdEncoding.EncodeToString(s[:]); im.Integrity[url] != want {
+			t.Errorf("%s: integrity %q, the file's is %q", url, im.Integrity[url], want)
+		}
+		res, err := http.Get(srv.URL + url)
+		if err != nil {
+			t.Fatal(err)
+		}
+		got, _ := io.ReadAll(res.Body)
+		res.Body.Close()
+		if res.StatusCode != 200 || !bytes.Equal(got, b) {
+			t.Errorf("%s: %d, %d bytes", url, res.StatusCode, len(got))
+		}
+	}
+	// Relative imports between modules land on URLs the integrity covers.
+	for _, f := range mods {
+		b, _ := fs.ReadFile(FS, f)
+		for _, rel := range regexp.MustCompile(`from "\./([\w.-]+\.js)"|import "\./([\w.-]+\.js)"`).FindAllStringSubmatch(string(b), -1) {
+			dep := rel[1] + rel[2]
+			if _, ok := im.Integrity[base+"js/"+dep]; !ok {
+				t.Errorf("%s imports ./%s, which has no integrity entry", f, dep)
+			}
+		}
+	}
+	if strings.Contains(string(tag), "{base}") {
+		t.Error("the placeholder is left in the tag")
+	}
+}
+
+// One version everywhere: uikit.Version, package.json, the flake.
+func TestVersionEverywhere(t *testing.T) {
+	flake, err := os.ReadFile("flake.nix")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if m := regexp.MustCompile(`(?m)^\s*version = "([^"]+)";`).FindSubmatch(flake); m == nil || string(m[1]) != Version {
+		t.Errorf("flake.nix version %q, uikit.Version %q", m, Version)
+	}
+}
+
+// A release is served at its version; anything else at a version of its own.
+func TestBuildVersion(t *testing.T) {
+	dep := func(v string) *debug.BuildInfo {
+		return &debug.BuildInfo{Main: debug.Module{Path: "example.com/app"}, Deps: []*debug.Module{{Path: modulePath, Version: v}}}
+	}
+	main := func(v string, settings ...string) *debug.BuildInfo {
+		bi := &debug.BuildInfo{Main: debug.Module{Path: modulePath, Version: v}}
+		for i := 0; i+1 < len(settings); i += 2 {
+			bi.Settings = append(bi.Settings, debug.BuildSetting{Key: settings[i], Value: settings[i+1]})
+		}
+		return bi
+	}
+	for _, c := range []struct {
+		name string
+		info *debug.BuildInfo
+		want string
+	}{
+		{"no build info", nil, Version + "+dev"},
+		{"the tagged release", dep("v" + Version), Version},
+		{"a commit after it", dep("v0.5.1-0.20261214093000-abcdef123456"), Version + "+abcdef1"},
+		{"a commit before a tag", dep("v0.0.0-20261214093000-0123456789ab"), Version + "+0123456"},
+		{"a local replace", &debug.BuildInfo{Main: debug.Module{Path: "example.com/app"}, Deps: []*debug.Module{{Path: modulePath, Version: "v0.4.0", Replace: &debug.Module{Path: "../CCPEED-uikit"}}}}, Version + "+dev"},
+		{"this repo at the tag", main("v" + Version), Version},
+		{"this repo, dirty", main("v0.5.1-0.20261214093000-abcdef123456+dirty"), Version + "+abcdef1-dirty"},
+		{"this repo, vcs settings", main("(devel)", "vcs.revision", "fedcba9876543210", "vcs.modified", "true"), Version + "+fedcba9-dirty"},
+		{"go test", main(""), Version + "+dev"},
+	} {
+		got := versionFrom(c.info)
+		if got != c.want {
+			t.Errorf("%s: %q, want %q", c.name, got, c.want)
+		}
+		if strings.ContainsAny(got, " /?#%") {
+			t.Errorf("%s: %q isn't safe in a path", c.name, got)
 		}
 	}
 }

@@ -949,15 +949,15 @@
     }
 
     .app-nav:not(:popover-open) {
-      top: 0;
       width: auto;
       height: 100dvh;
       box-shadow: none;
       grid-area: nav;
+      align-self: start;
       transition: none;
       display: flex;
       position: sticky;
-      inset: auto;
+      inset: 0 auto auto;
       translate: none;
     }
 

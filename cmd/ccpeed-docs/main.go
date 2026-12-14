@@ -40,15 +40,29 @@ type Example struct {
 	Modules     string // the modules it imports, e.g. "calendar.js"
 }
 
+// release is the kit's version (package.json): the path apps serve it at.
+var release = func() string {
+	var p struct {
+		Version string `json:"version"`
+	}
+	if b, err := os.ReadFile("package.json"); err == nil {
+		_ = json.Unmarshal(b, &p)
+	}
+	if p.Version == "" {
+		return "0.0.0"
+	}
+	return p.Version
+}()
+
 // Scripts are the exact lines an app's page adds for this example, with the
-// kit served at /ui/v0/ (uikit.Handler).
+// kit served at /ui/<release>/ (uikit.Mount).
 func (e Example) Scripts() string {
 	if e.Modules == "" {
 		return ""
 	}
 	var b strings.Builder
 	for _, m := range strings.Split(e.Modules, ", ") {
-		fmt.Fprintf(&b, "<script type=\"module\" src=\"/ui/v0/js/%s\"></script>\n", m)
+		fmt.Fprintf(&b, "<script type=\"module\" src=\"/ui/%s/js/%s\"></script>\n", release, m)
 	}
 	return strings.TrimRight(b.String(), "\n")
 }
@@ -367,7 +381,7 @@ func main() {
 		"swatch": func(name string) string { return "sw-" + strings.TrimPrefix(name, "--") },
 	}).ParseFS(tmplFS, "templates/*.html"))
 
-	data := map[string]any{"Components": comps, "Tokens": tokens.Tokens, "Mockups": mockups, "Modules": mods, "Total": total, "Native": native, "Version": *version, "Pages": pages}
+	data := map[string]any{"Components": comps, "Tokens": tokens.Tokens, "Mockups": mockups, "Modules": mods, "Total": total, "Native": native, "Version": *version, "Pages": pages, "Release": release}
 	write := func(name, page string, d map[string]any) {
 		var b bytes.Buffer
 		must(tmpl.ExecuteTemplate(&b, page, d))
@@ -382,6 +396,8 @@ func main() {
 		must(os.WriteFile(filepath.Join(*out, name), []byte(html), 0o644))
 	}
 	write("index.html", "index.html", merge(data, map[string]any{"Root": "", "Title": "CCPEED-uikit"}))
+	write("go.html", "go.html", merge(data, map[string]any{"Root": "", "Title": "Using the kit from a Go server"}))
+	write("scripts.html", "scripts.html", merge(data, map[string]any{"Root": "", "Title": "Using it with plain script tags"}))
 	write(filepath.Join("components", "index.html"), "components.html", merge(data, map[string]any{"Root": "../", "Title": "Components"}))
 	for _, c := range comps {
 		write(filepath.Join("components", c.Slug+".html"), "component.html", merge(data, map[string]any{"Root": "../", "Title": c.Name, "C": c}))

@@ -69,3 +69,24 @@ for (const url of examples()) {
     expect(await probe(), "live after every element was removed").toEqual([]);
   });
 }
+
+// The kit as a Go server serves it: at its version's path, through
+// uikit.ImportMap, whose integrity covers the modules a module imports.
+test("import map: the modules load under its hash, with integrity", async ({ page }) => {
+  const csp = [];
+  page.on("console", (m) => { if (/Content.Security.Policy/i.test(m.text())) csp.push(m.text()); });
+  const res = await page.goto("/test/importmap");
+  expect(res.headers()["content-security-policy"]).toMatch(/script-src 'self' 'sha256-[A-Za-z0-9+/]+=*'/);
+  // contextmenu.js by its script tag; menu.js and roving.js by relative import.
+  await page.waitForFunction(() => customElements.get("ccp-context-menu") && customElements.get("ccp-menu"));
+  const base = await page.locator("p").textContent();
+  const js = await page.request.get(base.replace("Served at ", "") + "js/roving.js");
+  expect(js.headers()["cache-control"]).toBe("public, max-age=31536000, immutable");
+  expect(csp).toEqual([]);
+});
+
+test("import map: a wrong integrity stops the module graph", async ({ page }) => {
+  await page.goto("/test/importmap?tamper");
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => [!!customElements.get("ccp-context-menu"), !!customElements.get("ccp-menu")])).toEqual([false, false]);
+});
