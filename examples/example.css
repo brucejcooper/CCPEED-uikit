@@ -6,7 +6,7 @@ body.example > h2.example-label:first-child { margin-top: 0; }
 /* The mockups' gallery: each screen, desktop and iPhone, light and dark. */
 .gallery { display: grid; gap: 3rem; }
 .gallery section > h2 { margin-bottom: 0.25rem; }
-.gallery-row { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); align-items: start; margin-top: 1rem; }
+.gallery-row { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 18rem)); align-items: start; margin-top: 1rem; }
 .gallery-row.desktop { grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr)); }
 .gallery figure { margin: 0; display: grid; gap: 0.375rem; }
 .gallery img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
