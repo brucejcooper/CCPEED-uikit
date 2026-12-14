@@ -1,0 +1,25 @@
+CCPEED-uikit
+Copyright (c) 2026 Bruce Cooper. MIT licence (LICENSE).
+
+It borrows, rewritten as plain CSS and markup, from these projects. No code
+of theirs is copied whole or run in the build.
+
+Basecoat (basecoat-css 1.4.5), https://basecoat.dev
+  Copyright (c) 2025 Ronan Berder. MIT licence.
+  Component markup and ARIA patterns, and visual details (sizes, spacing,
+  borders, focus rings, states) of buttons, inputs, select, switch, badge,
+  card, table, dialog and sheet, popover menu, tooltip, toast, tabs, alert,
+  skeleton.
+
+shadcn/ui, https://ui.shadcn.com
+  Copyright (c) 2023 shadcn. MIT licence.
+  The token model and names (background/foreground pairs, --radius, the
+  neutral palette's oklch values, light and dark) and the components' look.
+
+Oat (@knadh/oat 1.1.0), https://github.com/knadh/oat
+  Copyright (c) 2026 Kailash Nadh. MIT licence.
+  Read as a reference for a classless base: native elements styled without
+  classes. Nothing taken verbatim.
+
+Used by the tests only, never distributed:
+  axe-core 4.14.1 (MPL-2.0), fetched by the flake; Playwright (Apache-2.0).

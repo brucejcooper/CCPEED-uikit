@@ -68,7 +68,7 @@
     --secondary: oklch(97% 0 0);
     --secondary-foreground: oklch(20.5% 0 0);
     --muted: oklch(97% 0 0);
-    --muted-foreground: oklch(55.6% 0 0);
+    --muted-foreground: oklch(50% 0 0);
     --accent: oklch(97% 0 0);
     --accent-foreground: oklch(20.5% 0 0);
     --destructive: oklch(57.7% .245 27.325);
@@ -2753,6 +2753,10 @@
 
   ccp-composer {
     display: contents;
+  }
+
+  ccp-stream {
+    display: block;
   }
 
   .composer {

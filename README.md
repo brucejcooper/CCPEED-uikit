@@ -1,3 +1,102 @@
 # CCPEED-uikit
 
-The Cooper Cameron Partnership for Enacting Exciting Design: a native-first, framework-agnostic design system.
+**The Cooper Cameron Partnership for Enacting Exciting Design.** A design
+system for the web pages of the Cooper Cameron Partnership's projects (the
+first is the agents' page, AAE). The name follows the house scheme: CCP, then
+what the partnership is for.
+
+It looks like [shadcn/ui](https://ui.shadcn.com) and borrows
+[Basecoat](https://basecoat.dev)'s markup, but needs neither React nor
+Tailwind: plain CSS on the browser's own elements, and a few small modules
+where the platform falls short.
+
+## Principles
+
+1. **Native first.** A `<button>` is a button, a `<dialog>` is the dialog, a
+   popover is `popover`, a menu opens with `commandfor`. No class is needed
+   for the ordinary case; attributes (`data-variant`, `data-size`,
+   `data-state`) pick a variant.
+2. **No framework, no shadow DOM, no build step for the page.** Light-DOM
+   custom elements only for what HTML can't do: the live conversation
+   (`ccp-stream`), the composer's Enter rule (`ccp-composer`), copy,
+   sortable tables, desktop tooltips, shortcuts, the iPhone keyboard, and
+   relative times. Server-rendered HTML works before any script runs.
+3. **A strict CSP.** Everything works under `script-src 'self';
+   style-src 'self'`: no inline style or script, no eval, no CDN. Server
+   HTML that streams in goes through the Trusted Types policy `ccpeed`.
+4. **Desktop and iPhone equally.** One nav is the sidebar on a wide screen
+   and a drawer on a narrow one; components lay out by their container
+   (container queries), and behave by the input: `(hover)` and `(pointer)`
+   decide whether Enter sends, and whether tooltips and shortcuts exist.
+5. **Tokens are data.** DTCG token files (`tokens/`) with shadcn/ui's names
+   and oklch values generate `css/tokens.css` (light and dark) and
+   `dist/tokens.json`.
+6. **The example is the documentation and the test.** One HTML page per
+   component (`examples/`), rendered into the docs site and checked in three
+   engines at two sizes, light and dark.
+
+The browsers it is for: current Chrome, Firefox and desktop Safari, and iOS
+Safari 26.4 and later. Nothing is polyfilled.
+
+## Using it
+
+Link the CSS and the modules, from the same origin:
+
+```html
+<link rel="stylesheet" href="/ui/v0/ccpeed.css">
+<script type="module" src="/ui/v0/js/ccpeed.js"></script>
+```
+
+From Go, serve the embedded files:
+
+```go
+import uikit "git.8bitcloud.com/bruce/CCPEED-uikit"
+
+mux.Handle("/ui/v0/", http.StripPrefix("/ui/v0", uikit.Handler()))
+```
+
+From Nix, `packages.default` is `dist/`. Versions are semver tags; serve
+each major version under its own path.
+
+Start from `examples/shell/app.html`, and read [AGENTS.md](AGENTS.md): it is
+the rules, for people as much as for agents.
+
+## Layout of the repository
+
+| Path | What |
+|---|---|
+| `tokens/` | DTCG tokens (light, dark, resolver): the source of every colour, radius, duration and size |
+| `css/` | the CSS in layers: reset, tokens, base, layout, components, utilities |
+| `js/` | the modules (ESM, one per element) and `ccpeed.js`, which imports them all |
+| `dist/` | the build, committed: `ccpeed.css`, `ccpeed.min.css`, `js/`, `tokens.json`, `custom-elements.json` |
+| `examples/` | one page per component; `examples/aae/` the agents' page mocked up, with screenshots |
+| `cmd/` | `ccpeed-tokens` (tokens to CSS), `ccpeed-docs` (the site and `llms.txt`), `ccpeed-serve` (the strict-CSP server the tests use) |
+| `tests/` | Playwright: every example (CSP, errors, axe-core, screenshots) and each component's behaviour |
+| `prototype/` | the one-day prototype; its findings are `docs/prototype-findings.md` |
+
+## Building and testing
+
+```sh
+nix develop -c scripts/build.sh            # tokens, dist/, site/, llms.txt
+nix flake check                            # Go tests, dist/ is current, Chromium + Firefox
+nix build .#checks-webkit                  # WebKit (advisory)
+```
+
+By hand, with the browsers from the dev shell:
+
+```sh
+nix develop -c playwright test --config tests/playwright.config.js --project=chromium-desktop
+CCPEED_MOCKUP_SHOTS=1 nix develop -c playwright test --config tests/playwright.config.js \
+  --project=chromium-desktop --project=chromium-iphone tests/mockups.spec.js
+```
+
+A change of look is a change of the screenshots: run with
+`--update-snapshots`, look at the new ones, and commit them with the change.
+
+Playwright's WebKit is not Safari. What only a real iPhone or Mac shows is
+listed in AGENTS.md, under "Check by hand".
+
+## Credits
+
+Look, tokens and markup after shadcn/ui and Basecoat (both MIT); Oat read as
+a reference for a classless base. See [NOTICE](NOTICE). MIT licence.

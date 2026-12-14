@@ -1,5 +1,5 @@
-// <ccp-stream src="/t/ID/events" last-event-id="42" heartbeat="15000">
-//   <ol class="thread" role="log">…server-rendered messages…</ol>
+// <ccp-stream src="/t/ID/events" last-event-id="42" heartbeat="15000" role="log" aria-label="Conversation">
+//   <ol class="thread">…server-rendered messages…</ol>
 // </ccp-stream>
 //
 // Follows a conversation over Server-Sent Events, read with fetch (not
@@ -37,7 +37,7 @@ export class CcpStream extends HTMLElement {
   connectedCallback() {
     if (this._ready) return;
     this._ready = true;
-    this.thread = this.querySelector(".thread, [role=log]") || this;
+    this.thread = this.querySelector(".thread") || this;
     this.lastId = this.getAttribute("last-event-id") || "";
     this.seen = new Set();
     this.backoff = 500;

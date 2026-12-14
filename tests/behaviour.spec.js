@@ -1,0 +1,192 @@
+// What each interactive piece does, in every engine, by mouse and by touch.
+const { test, expect } = require("@playwright/test");
+const { open, isPhone, engine } = require("./helpers");
+
+const tapOrClick = (info, loc) => (isPhone(info) ? loc.tap() : loc.click());
+
+test("shell: one nav, the sidebar when wide and a drawer when narrow", async ({ page }, info) => {
+  await open(page, "examples/shell/app.html");
+  const nav = page.locator("#app-nav");
+  const menu = page.locator("#menu-btn");
+  if (!isPhone(info)) {
+    await expect(nav).toBeVisible();
+    await expect(menu).toBeHidden();
+    expect((await nav.boundingBox()).x).toBeLessThan(1);
+    return;
+  }
+  await expect(nav).toBeHidden();
+  await tapOrClick(info, menu);
+  await expect(nav).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(nav).toBeHidden();
+  await tapOrClick(info, menu);
+  await expect(nav).toBeVisible();
+  await page.waitForTimeout(300);
+  await nav.locator("a").first().tap();
+  await expect(nav).toBeHidden();
+});
+
+test("dialog: invoker commands open it, it animates out, a click outside closes it", async ({ page }, info) => {
+  await open(page, "examples/dialog/dialog.html");
+  const d = page.locator("#abandon");
+  await tapOrClick(info, page.locator("#open-dialog"));
+  await expect(d).toBeVisible();
+  expect(await d.evaluate((x) => x.matches(":modal"))).toBe(true);
+  await page.waitForTimeout(300);
+  await page.keyboard.press("Escape");
+  // the exit transition runs: still open a moment later, with data-closing
+  expect(await d.evaluate((x) => x.open && x.hasAttribute("data-closing"))).toBe(true);
+  await expect(d).toBeHidden();
+  await tapOrClick(info, page.locator("#open-dialog"));
+  await page.waitForTimeout(300);
+  await page.mouse.click(5, 5); // outside the panel
+  await expect(d).toBeHidden();
+});
+
+test("sheet: opens from the edge and closes by its button", async ({ page }, info) => {
+  await open(page, "examples/dialog/sheet.html");
+  await tapOrClick(info, page.locator("#open-sheet"));
+  const panel = page.locator("#facts > div");
+  await expect(panel).toBeVisible();
+  await page.waitForTimeout(300);
+  const box = await panel.boundingBox();
+  const vw = page.viewportSize().width;
+  expect(Math.round(box.x + box.width)).toBe(vw);
+  await tapOrClick(info, page.locator("#close-sheet"));
+  await expect(page.locator("#facts")).toBeHidden();
+});
+
+test("menu: anchored under its button, closed by Escape", async ({ page }, info) => {
+  await open(page, "examples/menu/menu.html");
+  const btn = page.locator("#open-menu");
+  await tapOrClick(info, btn);
+  const menu = page.locator("#task-menu");
+  await expect(menu).toBeVisible();
+  await page.waitForTimeout(150);
+  const b = await btn.boundingBox(), m = await menu.boundingBox();
+  expect(Math.abs(m.y - (b.y + b.height)) <= 8).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+});
+
+test("tooltip: on hover and focus with a mouse; never by touch", async ({ page }, info) => {
+  await open(page, "examples/tooltip/tooltip.html");
+  const tip = page.locator("#tip-copy");
+  if (isPhone(info)) {
+    await page.locator("#tip-btn").tap();
+    await page.waitForTimeout(600);
+    await expect(tip).toBeHidden();
+    return;
+  }
+  await page.locator("#tip-btn").hover();
+  await expect(tip).toBeVisible();
+  const b = await page.locator("#tip-btn").boundingBox(), t = await tip.boundingBox();
+  // above its button, or below it when there is no room above (position-try)
+  expect(t.y + t.height <= b.y + 1 || t.y >= b.y + b.height - 1).toBe(true);
+  expect(t.x < b.x + b.width && t.x + t.width > b.x).toBe(true); // beside it, kept inside the viewport
+  await page.mouse.move(600, 600);
+  await expect(tip).toBeHidden();
+  await page.keyboard.press("Tab");
+  await expect(tip).toBeVisible();
+});
+
+test("toast: shown with role=status, hides itself", async ({ page }, info) => {
+  await open(page, "examples/toast/toast.html");
+  await page.clock.install({ time: new Date("2026-12-14T02:00:00Z") });
+  await tapOrClick(info, page.locator("#show-toast"));
+  const t = page.locator("#ccp-toast");
+  await expect(t).toBeVisible();
+  await expect(t).toHaveAttribute("role", "status");
+  await expect(t).toContainText("Answer sent.");
+  await page.clock.runFor(6000);
+  await expect(t).toBeHidden();
+});
+
+test("sortable table: sorts and says how", async ({ page }, info) => {
+  test.skip(isPhone(info), "a narrow table is stacked cards; its headers (and sorting) are hidden");
+  await open(page, "examples/table/sortable.html");
+  const th = page.locator("th", { hasText: "Out" });
+  await tapOrClick(info, th.locator("button"));
+  await expect(th).toHaveAttribute("aria-sort", "ascending");
+  const first = async () => (await page.locator("tbody tr").first().locator("td").first().textContent()).trim();
+  expect(await first()).toBe("judge-small");
+  await tapOrClick(info, th.locator("button"));
+  await expect(th).toHaveAttribute("aria-sort", "descending");
+  expect(await first()).toBe("claude-opus-5-5");
+});
+
+test("copy: puts the text on the clipboard and says so", async ({ page, context }, info) => {
+  test.skip(engine(info) !== "chromium", "clipboard permissions are Chromium-only in Playwright");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await open(page, "examples/code/code.html");
+  await tapOrClick(info, page.locator("#copy-btn"));
+  await expect(page.locator("ccp-copy")).toHaveAttribute("data-copied", "");
+  await expect(page.locator("ccp-copy [role=status]")).toHaveText("Copied");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("journalctl -u backup");
+});
+
+test("composer: grows; Enter sends with a keyboard, is a newline by touch", async ({ page }, info) => {
+  await open(page, "examples/chat/composer.html");
+  const field = page.locator("#say");
+  const h0 = (await field.boundingBox()).height;
+  await field.fill("one\ntwo\nthree\nfour");
+  expect((await field.boundingBox()).height).toBeGreaterThan(h0 * 1.8);
+  await field.fill("hello");
+  await field.focus();
+  await page.keyboard.press("End");
+  await page.keyboard.press("Enter");
+  if (isPhone(info)) await expect(field).toHaveValue("hello\n");
+  else await expect(page.locator("#ccp-toast")).toContainText("would post to /example/t/t-01/say");
+});
+
+test("shortcuts: ? opens the help, / focuses the composer", async ({ page }, info) => {
+  test.skip(isPhone(info), "keyboard shortcuts are for keyboards");
+  await open(page, "examples/aae/task.html");
+  await page.locator("main").click({ position: { x: 5, y: 5 } });
+  await page.keyboard.press("/");
+  await expect(page.locator("#say")).toBeFocused();
+  await page.locator("#say").press("Escape");
+  await page.locator("h1").click();
+  await page.keyboard.press("Shift+?");
+  await expect(page.locator("#shortcuts")).toBeVisible();
+});
+
+test("time: relative to now, the full date as its title", async ({ page }) => {
+  await open(page, "examples/time/relative.html");
+  const t = page.locator("ccp-time time").nth(1);
+  await expect(t).toHaveText(/13 min/);
+  expect(await t.getAttribute("title")).toMatch(/2026/);
+});
+
+test("stream: appends, streams a message, replaces it, replays after a cut", async ({ page, request }, info) => {
+  await request.post("/test/reset");
+  await open(page, "examples/chat/thread.html");
+  // point the example's thread at the test stream
+  await page.evaluate(() => {
+    const s = document.createElement("ccp-stream");
+    s.setAttribute("src", "/test/stream");
+    s.setAttribute("heartbeat", "1000");
+    const t = document.querySelector(".thread");
+    const parent = t.parentNode, next = t.nextSibling;
+    s.append(t);
+    parent.insertBefore(s, next);
+  });
+  await expect(page.locator("ccp-stream")).toHaveAttribute("data-state", "open");
+  const emit = (type, data) => request.post(`/test/emit?type=${type}`, { data });
+  await emit("append", '<li class="msg" data-by="agent" id="s1" aria-busy="true"><div class="msg-body"><p class="plain"></p></div></li>');
+  await emit("delta", "s1 Hello");
+  await emit("delta", "s1 , world");
+  await expect(page.locator("#s1")).toContainText("Hello, world");
+  await emit("replace", '<li class="msg" data-by="agent" id="s1"><div class="msg-body"><p>Hello, world.</p></div></li>');
+  await expect(page.locator("#s1")).not.toHaveAttribute("aria-busy", "true");
+  await request.post("/test/cut");
+  await emit("append", '<li class="msg" data-by="system" id="s2"><span>after the cut</span></li>');
+  await expect(page.locator("#s2")).toHaveCount(1);
+  await page.waitForTimeout(300);
+  await expect(page.locator("#s2")).toHaveCount(1); // replayed once, not twice
+  // text an agent wrote, sent as a delta, is text, never markup
+  await emit("append", '<li class="msg" data-by="agent" id="s3"><div class="msg-body"><p class="plain"></p></div></li>');
+  await emit("delta", "s3 <img src=x onerror=alert(1)>");
+  await expect(page.locator("#s3 img")).toHaveCount(0);
+  await expect(page.locator("#s3")).toContainText("<img src=x");
+});

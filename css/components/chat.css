@@ -1,6 +1,8 @@
 /*
- * The conversation. An append-only <ol class="thread" role="log">; each
- * message an <li class="msg" data-by="person|agent|system|tool">. The
+ * The conversation. An append-only <ol class="thread"> inside the element
+ * that carries role="log" (<ccp-stream role="log">, or a <div role="log">
+ * on a static page; never on the <ol>, which would lose its list);
+ * each message an <li class="msg" data-by="person|agent|system|tool">. The
  * server renders every message (an agent's markdown is rendered and
  * sanitised in Go); <ccp-stream> appends and replaces them live.
  *
@@ -89,6 +91,7 @@
 
 /* The composer: pinned to the bottom of its scroll area. */
 ccp-composer { display: contents; }
+ccp-stream { display: block; }
 .composer {
   position: sticky; bottom: 0; z-index: 5;
   margin-top: 1rem;

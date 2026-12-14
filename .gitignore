@@ -1,7 +1,7 @@
-result
-result-*
 node_modules/
-test-results/
 playwright-report/
 prototype/results/report.json
+result
+result-*
 site/
+test-results/

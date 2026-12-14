@@ -14,7 +14,8 @@
 <script type="module" src="../../examples/example.js"></script>
 </head>
 <body class="example">
-<ol class="thread" role="log" aria-label="Conversation">
+<div role="log" aria-label="Conversation">
+<ol class="thread">
   <li class="msg" data-by="person" id="m1">
     <div class="msg-meta"><span class="msg-author">Bruce</span> <ccp-time><time datetime="2026-12-14T01:30:00Z">09:30</time></ccp-time></div>
     <div class="msg-body">Why did the nightly backup report not arrive this morning?</div>
@@ -45,5 +46,6 @@ Dec 14 02:41:18 pbs postfix/smtp[1290]: connect to email-smtp.ap-southeast-2.ama
     <div class="msg-body"><p class="plain">The backup itself finished at 02:41. The mail didn't leave PBS: its postfix timed out connecting to SES on port 587, so</p></div>
   </li>
 </ol>
+</div>
 </body>
 </html>

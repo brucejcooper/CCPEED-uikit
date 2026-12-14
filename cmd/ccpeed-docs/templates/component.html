@@ -6,7 +6,7 @@
     <iframe class="preview {{$e.Height}}" src="../{{$e.Path}}" title="{{$e.Title}}: live example" loading="lazy"></iframe>
     <figure class="code">
       <figcaption>{{$e.Path}} <ccp-copy for="src-{{$i}}"><button type="button" data-size="icon-sm" data-variant="ghost" aria-label="Copy the source"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button></ccp-copy></figcaption>
-      <pre id="src-{{$i}}"><code>{{$e.Source}}</code></pre>
+      <pre id="src-{{$i}}" tabindex="0"><code>{{$e.Source}}</code></pre>
     </figure>
   </section>
 {{end}}

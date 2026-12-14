@@ -10,11 +10,14 @@ cd "$(dirname "$0")/.."
 # Safari, iOS 26.4 and later.
 targets="chrome >= 135, firefox >= 147, safari >= 26.4, ios_saf >= 26.4"
 
+# The Go tools: installed ones (in Nix builds), else go run.
+tool() { if command -v "$1" >/dev/null; then echo "$1"; else echo "go run ./cmd/$1"; fi; }
+
 mkdir -p dist/js
-go run ./cmd/ccpeed-tokens -tokens tokens -css css/tokens.css -json dist/tokens.json
+$(tool ccpeed-tokens) -tokens tokens -css css/tokens.css -json dist/tokens.json
 lightningcss --bundle --targets "$targets" css/ccpeed.css -o dist/ccpeed.css
 lightningcss --bundle --minify --targets "$targets" css/ccpeed.css -o dist/ccpeed.min.css
 rm -f dist/js/*.js
 cp js/*.js dist/js/
 cp custom-elements.json dist/custom-elements.json
-go run ./cmd/ccpeed-docs -out site
+[ -n "${CCPEED_NO_DOCS:-}" ] || $(tool ccpeed-docs) -out site

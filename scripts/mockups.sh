@@ -130,7 +130,7 @@ EOF
 $P examples/aae/tasks.html "Mockup" "Task list" "A board's tasks: states at a glance, Needs input first, then Working, then Done; raise a task at the top." mockup <<EOF
 <div class="app">
 $(nav tasks)
-$(header "homelab" "<a class=\"btn\" data-variant=\"ghost\" data-size=\"sm\" href=\"board.html\">$I_BOARD <span class=\"only-wide\">As a board</span></a>")
+$(header "homelab" "<a class=\"btn\" data-variant=\"ghost\" data-size=\"sm\" href=\"board.html\" aria-label=\"As a board\">$I_BOARD <span class=\"only-wide\" aria-hidden=\"true\">As a board</span></a>")
   <main class="app-main" id="main">
     <div class="center stack" data-gap="lg">
       $(raise)
@@ -217,8 +217,8 @@ $P examples/aae/task.html "Mockup" "A task's conversation" "A task: the agent's 
 $(nav task)
 $(header "Why did the nightly backup report not arrive?" "<span class=\"badge\" data-state=\"needs-input\">Needs input</span><button type=\"button\" class=\"only-narrow\" data-variant=\"ghost\" data-size=\"icon\" commandfor=\"facts\" command=\"show-modal\" aria-label=\"Facts and measures\">$I_INFO</button>$(taskmenu)")
   <main class="app-main" id="main">
-    <ccp-stream last-event-id="41">
-    <ol class="thread" role="log" aria-label="Conversation">
+    <ccp-stream last-event-id="41" role="log" aria-label="Conversation">
+    <ol class="thread">
       <li class="msg" data-by="person" id="e30">
         <div class="msg-meta"><span class="msg-author">Bruce</span> $(t 2026-12-14T01:30:00Z "09:30")</div>
         <div class="msg-body">Why did the nightly backup report not arrive this morning?</div>
@@ -294,7 +294,8 @@ $P examples/aae/finished.html "Mockup" "A finished task" "The agent says it is f
 $(nav finished)
 $(header "Add a DNS record for wp.8bitcloud.com" "<span class=\"badge\" data-state=\"needs-input\">Needs input</span>$(taskmenu)")
   <main class="app-main" id="main">
-    <ol class="thread" role="log" aria-label="Conversation">
+    <div role="log" aria-label="Conversation">
+<ol class="thread">
       <li class="msg" data-by="person" id="f1">
         <div class="msg-meta"><span class="msg-author">Bruce</span> $(t 2026-12-14T00:58:00Z "08:58")</div>
         <div class="msg-body">wp.8bitcloud.com should resolve on the LAN and over WireGuard, to the wordpress LXC.</div>
@@ -308,6 +309,7 @@ $(header "Add a DNS record for wp.8bitcloud.com" "<span class=\"badge\" data-sta
       </li>
       <li class="msg" data-by="system" id="f5"><span>Needs input · the agent says it is finished</span></li>
     </ol>
+</div>
     <ccp-composer>
     <form class="composer" method="post" action="/t/t-01JF4A/say">
       <div class="composer-box">
@@ -397,7 +399,7 @@ card() { # $1 href $2 title $3 meta $4 time
 $P examples/aae/board.html "Mockup" "The board" "A board as columns by state, Needs input first: side by side on a wide screen, one after another on a phone. The board's file could not be read, and the page says plainly why and what fixes it." mockup <<EOF
 <div class="app">
 $(nav board)
-$(header "homelab" "<a class=\"btn\" data-variant=\"ghost\" data-size=\"sm\" href=\"tasks.html\">$I_LIST <span class=\"only-wide\">As a list</span></a><button type=\"button\" data-variant=\"primary\" data-size=\"sm\" data-shortcut=\"n\">$I_PLUS New task</button>")
+$(header "homelab" "<a class=\"btn\" data-variant=\"ghost\" data-size=\"sm\" href=\"tasks.html\" aria-label=\"As a list\">$I_LIST <span class=\"only-wide\" aria-hidden=\"true\">As a list</span></a><button type=\"button\" data-variant=\"primary\" data-size=\"sm\" data-shortcut=\"n\">$I_PLUS New task</button>")
   <main class="app-main" id="main">
     <div class="stack" data-gap="lg">
       <div class="alert" data-variant="warning">$I_ALERT<strong>This board's file can't be read from the forge.</strong><p>bruce/homelab is private and no read token is installed, so the last copy read (2 h ago) is in use. To fix it, install a read token: see the README, "Boards".</p></div>

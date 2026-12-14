@@ -7,7 +7,7 @@
 
   <section class="stack">
     <h2>Use it</h2>
-    <figure class="code"><figcaption>html</figcaption><pre><code>&lt;link rel="stylesheet" href="/ui/v0/ccpeed.css"&gt;
+    <figure class="code"><figcaption>html</figcaption><pre tabindex="0"><code>&lt;link rel="stylesheet" href="/ui/v0/ccpeed.css"&gt;
 &lt;script type="module" src="/ui/v0/js/ccpeed.js"&gt;&lt;/script&gt;</code></pre></figure>
     <p>From Go: <code>import uikit "git.8bitcloud.com/bruce/CCPEED-uikit"</code>, then <code>mux.Handle("/ui/v0/", http.StripPrefix("/ui/v0", uikit.Handler()))</code>. From Nix: the flake's <code>packages.default</code> is <code>dist/</code>.</p>
   </section>
