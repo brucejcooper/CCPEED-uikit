@@ -19,21 +19,25 @@
 .badge[data-variant="secondary"] { --badge-bg: var(--secondary); --badge-fg: var(--secondary-foreground); }
 .badge[data-variant="outline"] { --badge-bg: transparent; --badge-fg: var(--foreground); --badge-border: var(--border); }
 
-/* Tinted variants: a pale wash of the colour, text in a stronger shade. */
-.badge:is([data-variant="destructive"], [data-variant="success"], [data-variant="warning"], [data-variant="info"], [data-state]) {
-  --badge-bg: color-mix(in oklab, var(--tone) 12%, var(--background));
-  --badge-fg: color-mix(in oklab, var(--tone) 78%, var(--foreground));
-  --badge-border: color-mix(in oklab, var(--tone) 25%, transparent);
+/* Only destructive is tinted. success, warning, info and the task states
+   are an outline badge whose word says it and whose small dot carries the
+   colour. */
+.badge[data-variant="destructive"] {
+  --badge-bg: color-mix(in oklab, var(--tone) 10%, var(--background));
+  --badge-fg: color-mix(in oklab, var(--tone) 70%, var(--foreground));
+  --badge-border: color-mix(in oklab, var(--tone) 22%, transparent);
 }
 .badge[data-variant="destructive"] { --tone: var(--destructive); }
-.badge[data-variant="success"], .badge[data-state="done-accepted"] { --tone: var(--success); }
-.badge[data-variant="warning"], .badge[data-state="needs-input"] { --tone: var(--warning); }
-.badge[data-variant="info"], .badge[data-state="working"] { --tone: var(--info); }
-.badge[data-state="done-abandoned"] { --tone: var(--muted-foreground); }
+.badge[data-variant="success"] { --tone: var(--success); }
+.badge[data-variant="warning"] { --tone: var(--warning); }
+.badge[data-variant="info"] { --tone: var(--info); }
 
-/* Task states get a dot; Needs input is the one that asks for attention. */
-.badge[data-state]::before { content: ""; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.badge:is([data-state], [data-variant="success"], [data-variant="warning"], [data-variant="info"]) { --badge-bg: var(--background); --badge-fg: var(--foreground); --badge-border: var(--border); }
+.badge[data-state="needs-input"] { --tone: var(--warning); }
+.badge[data-state="working"] { --tone: var(--info); }
+.badge[data-state="done-accepted"] { --tone: var(--success); }
+.badge[data-state="done-abandoned"] { --tone: var(--muted-foreground); --badge-fg: var(--muted-foreground); }
+.badge:is([data-state], [data-variant="success"], [data-variant="warning"], [data-variant="info"])::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--tone); flex-shrink: 0; }
 .badge[data-state="working"]::before { animation: ccp-badge-pulse 2s ease-in-out infinite; }
-.badge[data-state="needs-input"] { font-weight: 600; --badge-border: color-mix(in oklab, var(--tone) 55%, transparent); }
-.badge[data-state="done-abandoned"]::before { background: transparent; border: 1.5px solid currentColor; }
+.badge[data-state="done-abandoned"]::before { background: transparent; border: 1.5px solid var(--tone); }
 @keyframes ccp-badge-pulse { 50% { opacity: 0.35; } }

@@ -194,9 +194,9 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.982,
-          0.018,
-          155.826
+          0.985,
+          0,
+          0
         ]
       },
       "$description": "Text on a solid success surface. (CCPEED addition)"
@@ -205,20 +205,20 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.555,
-          0.163,
-          48.998
+          0.769,
+          0.165,
+          85
         ]
       },
-      "$description": "Needs input; waiting on a person. (CCPEED addition)"
+      "$description": "Needs attention: amber, used only as a badge's dot or an alert's icon, never as a tinted surface. CCPEED: hue 85 (amber), not orange."
     },
     "warning-foreground": {
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.987,
-          0.022,
-          95.277
+          0.145,
+          0,
+          0
         ]
       },
       "$description": "Text on a solid warning surface. (CCPEED addition)"
@@ -238,9 +238,9 @@
       "$value": {
         "colorSpace": "oklch",
         "components": [
-          0.97,
-          0.014,
-          254.604
+          0.985,
+          0,
+          0
         ]
       },
       "$description": "Text on a solid info surface. (CCPEED addition)"

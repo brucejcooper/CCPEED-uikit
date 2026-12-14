@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <title>Question: A question to answer · CCPEED-uikit</title>
-<meta name="description" content="The agent asks; the person answers in place. Choices are submit buttons and a free answer is a textarea, in plain forms that work with JavaScript off.">
+<meta name="description" content="A question from the agent, as an ordinary card in the thread; the person answers in place. Choices are submit buttons and a free answer is a textarea, in plain forms that work with JavaScript off.">
 <meta name="ccp-component" content="Question">
 <link rel="stylesheet" href="../../dist/ccpeed.css">
 <link rel="stylesheet" href="../../examples/example.css">
@@ -15,8 +15,7 @@
 </head>
 <body class="example">
 <article class="question" aria-labelledby="q1-title">
-  <header><span class="badge" data-state="needs-input">Needs input</span><h3 id="q1-title">The agent asks</h3><ccp-time><time datetime="2026-12-14T01:44:00Z">09:44</time></ccp-time></header>
-  <p class="question-text">There are two reports: PBS's own job e-mail, and the weekly summary the runner sends on Mondays. Which one didn't arrive?</p>
+  <header><p class="question-meta"><span class="badge" data-state="needs-input">Needs input</span> Question from the agent <ccp-time><time datetime="2026-12-14T01:44:00Z">09:44</time></ccp-time></p><h3 id="q1-title">There are two reports: PBS's own job e-mail, and the weekly summary the runner sends on Mondays. Which one didn't arrive?</h3></header>
   <form method="post" action="/example/t/t-01/answer" class="question-choices">
     <input type="hidden" name="question" value="q-01">
     <button name="answer" value="PBS's job e-mail">PBS's job e-mail</button>

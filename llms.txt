@@ -33,7 +33,7 @@ Read AGENTS.md first: the rules (must, must not), invalid combinations, and the 
 - [Time: Relative time](examples/time/relative.html): ccp-time shows a <time datetime> relative to now in the reader's language and zone, the full date as its title; the server's absolute text is the fallback.
 - [Chat: Composer](examples/chat/composer.html): The reply box: a textarea that grows with its text (field-sizing), pinned to the bottom. With a keyboard Enter sends and Shift+Enter is a new line; by touch Enter is a new line and the button sends. ccp-composer adds the Enter rule; the form posts without it.
 - [Chat: Thread](examples/chat/thread.html): The conversation: an append-only list (role=log) of server-rendered messages by a person, the agent, the system, and tool calls collapsed in <details>. A message still streaming is aria-busy and shows a caret.
-- [Question: A question to answer](examples/question/question.html): The agent asks; the person answers in place. Choices are submit buttons and a free answer is a textarea, in plain forms that work with JavaScript off.
+- [Question: A question to answer](examples/question/question.html): A question from the agent, as an ordinary card in the thread; the person answers in place. Choices are submit buttons and a free answer is a textarea, in plain forms that work with JavaScript off.
 - [Approval: An approval request](examples/approval/approval.html): An agent asks to cross the boundary: what, where, for how long, the boundary's reason, and the agent's own words marked as such. The answers are plain form buttons; a presence-class request asks for a passkey.
 - [Board: Board](examples/board/board.html): Columns of cards by state, Needs input first: side by side while each has 16rem, stacked when not (an intrinsic grid, no query).
 
@@ -43,6 +43,6 @@ Read AGENTS.md first: the rules (must, must not), invalid combinations, and the 
 - [The board](examples/aae/board.html): A board as columns by state, Needs input first: side by side on a wide screen, one after another on a phone. The board's file could not be read, and the page says plainly why and what fixes it.
 - [A finished task](examples/aae/finished.html): The agent says it is finished: the task waits in Needs input with that reason, and offers Close (accept as done) beside the reply box. Replying sends it back to work.
 - [Scheduler down](examples/aae/scheduler-down.html): The page can't reach the scheduler: it shows the last known state at once and says so, and why, in a banner; raising waits.
-- [Sign-in](examples/aae/signin.html): The landing page for someone not signed in: nothing of the page is served, only a way in through the deployment's identity provider (OIDC).
+- [Sign-in](examples/aae/signin.html): The landing page for someone not signed in: nothing of the page is served, only one way in: a Sign in button.
 - [A task's conversation](examples/aae/task.html): A task: the agent's text streaming in, a tool call collapsed, a question waiting for an answer in place, and the composer. Facts and measures beside it on a wide screen, in a sheet on a phone.
 - [Task list](examples/aae/tasks.html): A board's tasks: states at a glance, Needs input first, then Working, then Done; raise a task at the top.

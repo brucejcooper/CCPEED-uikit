@@ -61,14 +61,17 @@
   box-shadow: none; padding-inline: 0; height: auto; text-underline-offset: 4px;
 }
 [data-variant="link"]:where(button, .btn, input):hover { text-decoration: underline; }
+/* Solid, as shadcn's; in dark mode mixed 60% into the background so its
+   white text keeps 4.5:1. */
 [data-variant="destructive"]:where(button, .btn, input) {
-  --btn-bg: color-mix(in oklab, var(--destructive) 10%, var(--background));
-  --btn-fg: color-mix(in oklab, var(--destructive) 85%, var(--foreground));
+  --btn-bg: var(--destructive); --btn-fg: var(--destructive-foreground);
   --btn-border: transparent;
-  --btn-hover: color-mix(in oklab, var(--destructive) 20%, var(--background));
-  --btn-hover-fg: color-mix(in oklab, var(--destructive) 85%, var(--foreground));
-  box-shadow: none;
+  --btn-hover: color-mix(in oklab, var(--destructive) 90%, var(--background)); --btn-hover-fg: var(--destructive-foreground);
 }
+@media (prefers-color-scheme: dark) {
+  :where(:root:not(.light, [data-theme="light"])) [data-variant="destructive"]:where(button, .btn, input) { --btn-bg: color-mix(in oklab, var(--destructive) 60%, var(--background)); --btn-hover: color-mix(in oklab, var(--destructive) 50%, var(--background)); }
+}
+:where(:root:is(.dark, [data-theme="dark"])) [data-variant="destructive"]:where(button, .btn, input) { --btn-bg: color-mix(in oklab, var(--destructive) 60%, var(--background)); --btn-hover: color-mix(in oklab, var(--destructive) 50%, var(--background)); }
 [data-variant="destructive"]:where(button, .btn, input):focus-visible { border-color: var(--destructive); box-shadow: 0 0 0 3px color-mix(in oklab, var(--destructive) 25%, transparent); }
 
 [data-size="sm"]:where(button, .btn) { height: 2rem; padding-inline: 0.625rem; gap: 0.25rem; font-size: var(--text-xs); }

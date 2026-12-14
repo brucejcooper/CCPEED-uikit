@@ -1,33 +1,31 @@
 /*
- * A question from the agent, answered in place. Plain forms: a choice is a
- * submit button; a free answer is a textarea. Works with no JavaScript.
+ * A question from the agent, answered in place: an ordinary card in the
+ * thread. The question is the title; a choice is a submit button; a free
+ * answer is the composer below (or a textarea here). No JavaScript needed.
  *   <article class="question" aria-labelledby="q1-title">
- *     <header><span class="badge" data-state="needs-input">Needs input</span>
- *             <h3 id="q1-title">The agent asks</h3> <ccp-time>…</ccp-time></header>
- *     <p class="question-text">…</p>
+ *     <header><p class="question-meta"><span class="badge" data-state="needs-input">Needs input</span> Question · <ccp-time>…</ccp-time></p>
+ *             <h3 id="q1-title">PBS's job e-mail, or the weekly summary?</h3></header>
  *     <form method="post" action="…" class="question-choices"><button name="answer" value="…">…</button>…</form>
- *     <form method="post" action="…" class="question-answer"><label class="sr-only" for="…">Your answer</label><textarea …></textarea><button data-variant="primary">Answer</button></form>
  *   </article>
  */
 .question {
-  --tone: var(--warning);
   display: flex; flex-direction: column; gap: 0.875rem;
   padding: 1rem 1.25rem;
-  border: 1px solid color-mix(in oklab, var(--tone) 45%, var(--border));
-  border-inline-start-width: 4px;
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: color-mix(in oklab, var(--tone) 5%, var(--card));
+  background: var(--card); color: var(--card-foreground);
+  box-shadow: var(--shadow-xs);
   container-type: inline-size;
 }
-.question > header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-.question > header > :is(h2, h3) { font-size: var(--text-sm); font-weight: 600; }
-.question > header > :is(ccp-time, time) { margin-inline-start: auto; font-size: var(--text-xs); color: var(--muted-foreground); }
-.question-text { font-size: var(--text-base); white-space: pre-wrap; }
+.question > header { display: flex; flex-direction: column; gap: 0.375rem; }
+.question-meta > :is(ccp-time, time) { margin-inline-start: auto; }
+.question-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: var(--text-xs); color: var(--muted-foreground); }
+.question > header > :is(h2, h3) { font-size: var(--text-base); font-weight: 600; line-height: 1.4; white-space: pre-wrap; }
 .question-choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .question-choices > button { height: auto; min-height: var(--control-height); padding-block: 0.5rem; white-space: normal; text-align: start; }
 .question-answer { display: flex; gap: 0.5rem; align-items: flex-end; }
 .question-answer > textarea { min-height: var(--control-height); flex: 1; }
-.question[data-answered] { --tone: var(--muted-foreground); opacity: 0.8; }
+.question[data-answered] { opacity: 0.8; }
 @container (width < 26rem) {
   .question-choices { flex-direction: column; align-items: stretch; }
   .question-answer { flex-direction: column; align-items: stretch; }

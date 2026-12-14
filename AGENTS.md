@@ -49,11 +49,30 @@ base-uri 'none'; form-action 'self'`. If the page sets
 - Times: `<ccp-time><time datetime="2026-12-14T01:44:00Z">09:44</time></ccp-time>`
   (the server's text stays until the script replaces it).
 
+- Keep it stark, as shadcn's neutral theme: white and near-black, zero-chroma
+  greys. Colour only for a state badge's dot, a destructive action, and an
+  alert's icon. Tell things apart by the whole surface: a uniform 1px border,
+  the background, a badge, an icon, spacing, weight.
+- Write the conversation as a log: each message a small header line (author,
+  time) over its text, all aligned to the start. A question from the agent is
+  an ordinary card in the thread whose title is the question itself.
+- With a single way to sign in, the button says "Sign in". Name the identity
+  provider only when there are several to choose between, on the button and
+  in any copy or help text.
+
 ## Must not
 
 - No `style=""`, `<style>`, inline `on*=` handlers, `javascript:` URLs,
   `eval`, `new Function`, or `innerHTML` from untrusted text. The CSP blocks
   them; style from script only through `element.style.setProperty`.
+- Never a single-side accent border (a "fingernail"): no thick coloured bar
+  down one edge of a card, callout, question, approval, quote, banner, toast
+  or nav item. A test (`TestNoSingleSideAccentBorders`) fails on any one-side
+  border wider than 1px in the built CSS.
+- No tinted surfaces (a pale wash of a colour over a card or callout), and no
+  warm hue (beige, cream, peach, orange, terracotta) anywhere.
+- No avatars, chat bubbles, or right-aligned messages in a thread; no "The
+  agent asks" framing.
 - No CDN, web font service, framework, shadow DOM, or Tailwind.
 - No ARIA `role="menu"` on the popover menu: it holds plain buttons and links
   (Tab moves; Escape and a click outside close).
@@ -87,11 +106,11 @@ base-uri 'none'; form-action 'self'`. If the page sets
   `ghost`, `link`, `destructive`; `data-size` = `sm`, `lg`, `icon`, `icon-sm`.
 - Badges: `data-variant` = `primary`, `secondary`, `outline`, `destructive`,
   `success`, `warning`, `info`; `data-state` = `working`, `needs-input`,
-  `done-accepted`, `done-abandoned`.
+  `done-accepted`, `done-abandoned` (an outline badge with a coloured dot).
 - Alerts and banners: `data-variant` = `info`, `success`, `warning`, `destructive`.
 - Tabs: `.tabs` (links, `aria-current`), `data-variant="line"`; `.segmented`
   (a radio group).
-- Task rows: `li[data-attention]` (Needs input), `li[data-muted]` (Done).
+- Task rows: `li[data-attention]` (Needs input: a bolder title), `li[data-muted]` (Done).
 
 ## Elements (light DOM)
 

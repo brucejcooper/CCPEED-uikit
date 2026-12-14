@@ -225,7 +225,6 @@ $(header "Why did the nightly backup report not arrive?" "<span class=\"badge\" 
       </li>
       <li class="msg" data-by="system" id="e31"><span>Working · run started</span></li>
       <li class="msg" data-by="agent" id="e32">
-        <div class="msg-avatar" aria-hidden="true">A</div>
         <div class="msg-meta"><span class="msg-author">Agent</span> $(t 2026-12-14T01:31:00Z "09:31")</div>
         <div class="msg-body"><p>I'll restate the ask: find why last night's backup report e-mail didn't reach you, and what would fix it. I'll start with PBS's own logs.</p></div>
       </li>
@@ -238,14 +237,12 @@ Dec 14 02:41:18 pbs postfix/smtp[1290]: connect to email-smtp.ap-southeast-2.ama
         </details>
       </li>
       <li class="msg" data-by="agent" id="e36">
-        <div class="msg-avatar" aria-hidden="true">A</div>
         <div class="msg-meta"><span class="msg-author">Agent</span> $(t 2026-12-14T01:43:00Z "09:43")</div>
         <div class="msg-body"><p>The backup finished at 02:41. The job's own e-mail didn't leave PBS: postfix timed out connecting to SES on port 587. Before I chase that: there are two reports, and I want to be sure which one you mean.</p></div>
       </li>
       <li class="msg" id="e37">
         <article class="question" aria-labelledby="q1-title">
-          <header><span class="badge" data-state="needs-input">Needs input</span><h3 id="q1-title">The agent asks</h3>$(t 2026-12-14T01:44:00Z "09:44")</header>
-          <p class="question-text">PBS's job e-mail (every night), or the weekly summary the runner sends on Mondays?</p>
+          <header><p class="question-meta"><span class="badge" data-state="needs-input">Needs input</span> Question from the agent $(t 2026-12-14T01:44:00Z "09:44")</p><h3 id="q1-title">PBS's job e-mail (every night), or the weekly summary the runner sends on Mondays?</h3></header>
           <form method="post" action="/t/t-01JF3K2Q8ZB7/answer" class="question-choices">
             <input type="hidden" name="question" value="q-01">
             <button name="answer" value="PBS's job e-mail">PBS's job e-mail</button>
@@ -254,7 +251,6 @@ Dec 14 02:41:18 pbs postfix/smtp[1290]: connect to email-smtp.ap-southeast-2.ama
         </article>
       </li>
       <li class="msg" data-by="agent" id="e41" aria-busy="true">
-        <div class="msg-avatar" aria-hidden="true">A</div>
         <div class="msg-meta"><span class="msg-author">Agent</span> <span>writing…</span></div>
         <div class="msg-body"><p class="plain">While you decide, I'm checking whether anything else on PBS reached SES last night. The relay's last successful delivery was</p></div>
       </li>
@@ -303,7 +299,6 @@ $(header "Add a DNS record for wp.8bitcloud.com" "<span class=\"badge\" data-sta
       <li class="msg" data-by="tool" id="f2"><details><summary><span class="tool-name">pull_request</span> <span class="tool-arg">bruce/homelab #1812: unifi: a local record for wp</span> <span class="tool-status">merged</span></summary><p>Merged by Bruce at 09:16; the runner applied unifi.yml.</p></details></li>
       <li class="msg" data-by="tool" id="f3"><details><summary><span class="tool-name">ssh</span> <span class="tool-arg">agents: dig +short wp.8bitcloud.com</span> <span class="tool-status">ok</span></summary><pre>192.168.10.225</pre></details></li>
       <li class="msg" data-by="agent" id="f4">
-        <div class="msg-avatar" aria-hidden="true">A</div>
         <div class="msg-meta"><span class="msg-author">Agent</span> $(t 2026-12-14T01:20:00Z "09:20")</div>
         <div class="msg-body"><p>Done. <code>wp.8bitcloud.com</code> now resolves to 192.168.10.225 on the LAN, and over WireGuard (checked from the agents' host through the tunnel's resolver). The change is <a href="#">#1812</a>, merged and applied.</p></div>
       </li>
@@ -341,7 +336,7 @@ $(header "Waiting on me" "")
       <p class="muted">Three things wait for you: two requests to cross, and one question.</p>
       <article class="approval" data-risk="high" aria-labelledby="a1-title">
         <header>
-          <div class="cluster"><span class="badge" data-variant="warning">Waiting on you</span><span class="badge" data-variant="destructive">High risk</span></div>
+          <div class="cluster"><span class="badge" data-state="needs-input">Waiting on you</span><span class="badge" data-variant="destructive">High risk</span></div>
           <h2 id="a1-title">Restart postfix on mail, as root</h2>
           <p>Asked by <a href="task.html">Why did the nightly backup report not arrive?</a> · $(t 2026-12-14T01:55:00Z "09:55")</p>
         </header>
@@ -365,7 +360,7 @@ $(header "Waiting on me" "")
       </article>
       <article class="approval" aria-labelledby="a2-title">
         <header>
-          <div class="cluster"><span class="badge" data-variant="warning">Waiting on you</span><span class="badge" data-variant="secondary">Medium risk</span></div>
+          <div class="cluster"><span class="badge" data-state="needs-input">Waiting on you</span><span class="badge" data-variant="secondary">Medium risk</span></div>
           <h2 id="a2-title">Read the fileserver's logs share</h2>
           <p>Asked by <a href="tasks.html">Upgrade Immich to 2.4</a> · $(t 2026-12-14T01:38:00Z "09:38")</p>
         </header>
@@ -415,13 +410,13 @@ $(shortcuts)
 EOF
 
 # ---- sign-in -------------------------------------------------------------------
-$P examples/aae/signin.html "Mockup" "Sign-in" "The landing page for someone not signed in: nothing of the page is served, only a way in through the deployment's identity provider (OIDC)." mockup <<EOF
+$P examples/aae/signin.html "Mockup" "Sign-in" "The landing page for someone not signed in: nothing of the page is served, only one way in: a Sign in button." mockup <<EOF
 <main class="app-plain">
   <div class="stack center" data-width="narrow" data-gap="lg">
     <article class="card">
       <header><div class="cluster">$I_LOGO<h1 class="text-lg">Agents</h1></div><p>Bruce's agents: raise a task, talk to it, answer what it asks.</p></header>
       <section class="stack" data-gap="sm">
-        <a class="btn" data-variant="primary" data-size="lg" href="/login">$I_KEY Sign in with authentik</a>
+        <a class="btn" data-variant="primary" data-size="lg" href="/login">$I_KEY Sign in</a>
         <p class="muted text-xs">You'll come back here after signing in. Deciding a high-risk request asks for your passkey again.</p>
       </section>
     </article>

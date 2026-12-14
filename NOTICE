@@ -13,8 +13,14 @@ Basecoat (basecoat-css 1.4.5), https://basecoat.dev
 
 shadcn/ui, https://ui.shadcn.com
   Copyright (c) 2023 shadcn. MIT licence.
-  The token model and names (background/foreground pairs, --radius, the
-  neutral palette's oklch values, light and dark) and the components' look.
+  The token model and names (background/foreground pairs, --radius) and the
+  components' look. The colour values are shadcn/ui's default theme with the
+  "neutral" base colour (Tailwind v4 / oklch, ui.shadcn.com/docs/theming),
+  light and dark, and its default radius 0.625rem, unchanged except:
+  muted-foreground is oklch(0.5 0 0) in light, not 0.556, for 4.5:1 contrast
+  on muted surfaces (still zero chroma). CCPEED's additions success, warning
+  and info follow Tailwind's green, amber and blue (warning moved to hue 85,
+  amber not orange); their foregrounds are neutral.
 
 Oat (@knadh/oat 1.1.0), https://github.com/knadh/oat
   Copyright (c) 2026 Kailash Nadh. MIT licence.

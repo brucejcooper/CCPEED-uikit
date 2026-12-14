@@ -75,7 +75,6 @@
       </li>
       <li class="msg" data-by="system" id="e31"><span>Working · run started</span></li>
       <li class="msg" data-by="agent" id="e32">
-        <div class="msg-avatar" aria-hidden="true">A</div>
         <div class="msg-meta"><span class="msg-author">Agent</span> <ccp-time><time datetime="2026-12-14T01:31:00Z">09:31</time></ccp-time></div>
         <div class="msg-body"><p>I'll restate the ask: find why last night's backup report e-mail didn't reach you, and what would fix it. I'll start with PBS's own logs.</p></div>
       </li>
@@ -88,14 +87,12 @@ Dec 14 02:41:18 pbs postfix/smtp[1290]: connect to email-smtp.ap-southeast-2.ama
         </details>
       </li>
       <li class="msg" data-by="agent" id="e36">
-        <div class="msg-avatar" aria-hidden="true">A</div>
         <div class="msg-meta"><span class="msg-author">Agent</span> <ccp-time><time datetime="2026-12-14T01:43:00Z">09:43</time></ccp-time></div>
         <div class="msg-body"><p>The backup finished at 02:41. The job's own e-mail didn't leave PBS: postfix timed out connecting to SES on port 587. Before I chase that: there are two reports, and I want to be sure which one you mean.</p></div>
       </li>
       <li class="msg" id="e37">
         <article class="question" aria-labelledby="q1-title">
-          <header><span class="badge" data-state="needs-input">Needs input</span><h3 id="q1-title">The agent asks</h3><ccp-time><time datetime="2026-12-14T01:44:00Z">09:44</time></ccp-time></header>
-          <p class="question-text">PBS's job e-mail (every night), or the weekly summary the runner sends on Mondays?</p>
+          <header><p class="question-meta"><span class="badge" data-state="needs-input">Needs input</span> Question from the agent <ccp-time><time datetime="2026-12-14T01:44:00Z">09:44</time></ccp-time></p><h3 id="q1-title">PBS's job e-mail (every night), or the weekly summary the runner sends on Mondays?</h3></header>
           <form method="post" action="/t/t-01JF3K2Q8ZB7/answer" class="question-choices">
             <input type="hidden" name="question" value="q-01">
             <button name="answer" value="PBS's job e-mail">PBS's job e-mail</button>
@@ -104,7 +101,6 @@ Dec 14 02:41:18 pbs postfix/smtp[1290]: connect to email-smtp.ap-southeast-2.ama
         </article>
       </li>
       <li class="msg" data-by="agent" id="e41" aria-busy="true">
-        <div class="msg-avatar" aria-hidden="true">A</div>
         <div class="msg-meta"><span class="msg-author">Agent</span> <span>writing…</span></div>
         <div class="msg-body"><p class="plain">While you decide, I'm checking whether anything else on PBS reached SES last night. The relay's last successful delivery was</p></div>
       </li>

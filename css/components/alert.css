@@ -23,32 +23,29 @@
 .alert > :is(p, div, ul) a { color: inherit; text-decoration: underline; }
 .alert > .actions, .alert > footer { grid-column: 1 / -1; margin-top: 0.5rem; }
 .alert:has(> svg, > .alert-icon) > :is(.actions, footer) { grid-column: 2; }
-.alert[data-variant] {
-  border-color: color-mix(in oklab, var(--tone) 30%, var(--border));
-  background: color-mix(in oklab, var(--tone) 6%, var(--card));
-}
-.alert[data-variant] > :is(strong, h2, h3, h4) { color: color-mix(in oklab, var(--tone) 80%, var(--foreground)); }
-.alert[data-variant] > :is(p, div, ul) { color: color-mix(in oklab, var(--tone) 35%, var(--foreground)); }
+/* Variants keep the neutral surface: the icon takes the colour, and only
+   destructive colours its text (as shadcn's). No tinted wash, no side bar. */
 .alert[data-variant="destructive"] { --tone: var(--destructive); }
+.alert[data-variant="destructive"] > :is(strong, h2, h3, h4, p, div, ul) { color: var(--destructive); }
 .alert[data-variant="warning"] { --tone: var(--warning); }
 .alert[data-variant="info"] { --tone: var(--info); }
 .alert[data-variant="success"] { --tone: var(--success); }
 
 .banner {
-  --tone: var(--warning);
+  --tone: var(--muted-foreground);
   grid-column: 1 / -1;
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem;
   padding: 0.5rem 1rem;
-  background: color-mix(in oklab, var(--tone) 14%, var(--background));
-  color: color-mix(in oklab, var(--tone) 40%, var(--foreground));
-  border-bottom: 1px solid color-mix(in oklab, var(--tone) 35%, transparent);
+  background: var(--muted); color: var(--foreground);
+  border-bottom: 1px solid var(--border);
   font-size: var(--text-sm);
 }
-.banner > strong { color: color-mix(in oklab, var(--tone) 75%, var(--foreground)); }
-.banner > :is(svg, .alert-icon) { width: 1rem; height: 1rem; flex-shrink: 0; color: color-mix(in oklab, var(--tone) 75%, var(--foreground)); }
+.banner > strong { font-weight: 600; }
+.banner > :is(svg, .alert-icon) { width: 1rem; height: 1rem; flex-shrink: 0; color: var(--tone); }
 .banner > .actions { margin-inline-start: auto; }
 .banner[data-variant="destructive"] { --tone: var(--destructive); }
 .banner[data-variant="info"] { --tone: var(--info); }
+.banner[data-variant="warning"] { --tone: var(--warning); }
 .app > .banner { grid-area: banner; }
 .app:has(> .banner) { grid-template-rows: auto auto 1fr auto; grid-template-areas: "banner" "header" "main" "aside"; }
 @media (width >= 64rem) {
