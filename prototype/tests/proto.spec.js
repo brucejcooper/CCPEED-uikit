@@ -234,7 +234,7 @@ test("auto-scroll follows the stream until the reader scrolls up", async ({ page
   await expect(page.locator("#jump")).toBeVisible();
   const stayed = await page.locator("#log").evaluate((l) => l.scrollTop);
   expect(stayed).toBeLessThan(5);
-  await page.locator("#jump").click();
+  if (isPhone(info)) await page.locator("#jump").tap(); else await page.locator("#jump").click();
   await expect(page.locator("#log .msg").last()).toContainText("word60", { timeout: 10000 });
   await page.waitForTimeout(100);
   const back = await page.locator("#log").evaluate((l) => l.scrollHeight - l.scrollTop - l.clientHeight < 4);

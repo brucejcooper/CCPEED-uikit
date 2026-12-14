@@ -128,25 +128,27 @@ addEventListener("pageshow", (e) => { if (e.persisted) reconnect("pageshow"); })
 addEventListener("online", () => reconnect("online"));
 
 // ---- stick to the bottom --------------------------------------------------
-const sentinel = document.createElement("li");
-sentinel.className = "sentinel";
-sentinel.setAttribute("aria-hidden", "true");
-log.append(sentinel);
+// The reader is "stuck" while within 64px of the end. A scroll listener, not
+// an IntersectionObserver sentinel: in WebKit the observer's late delivery
+// raced with "jump to latest" and unstuck the log after it.
+// Scroll events arrive a frame late, after more text may have grown the log,
+// so only a scroll above the position we pinned to unsticks.
 let stuck = true;
 let unseen = 0;
-new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    stuck = e.isIntersecting;
-    if (stuck) { unseen = 0; jump.hidden = true; }
-  }
-}, { root: log, rootMargin: "0px 0px 64px 0px" }).observe(sentinel);
-
-function append(node) { log.insertBefore(node, sentinel); }
+let pinned = 0;
+const near = () => log.scrollHeight - log.scrollTop - log.clientHeight < 64;
+const pin = () => { log.scrollTop = log.scrollHeight; pinned = log.scrollTop; };
+log.addEventListener("scroll", () => {
+  if (stuck && log.scrollTop >= pinned - 2) return;
+  stuck = near();
+  if (stuck) { unseen = 0; jump.hidden = true; }
+}, { passive: true });
+function append(node) { log.append(node); }
 function follow() {
-  if (stuck) log.scrollTop = log.scrollHeight;
+  if (stuck) pin();
   else { unseen++; jump.hidden = false; jump.textContent = `Jump to latest (${unseen} new)`; }
 }
-jump.addEventListener("click", () => { stuck = true; unseen = 0; jump.hidden = true; log.scrollTop = log.scrollHeight; });
+jump.addEventListener("click", () => { stuck = true; unseen = 0; jump.hidden = true; pin(); });
 
 // ---- the composer ---------------------------------------------------------
 const fine = matchMedia("(pointer: fine)");
@@ -200,3 +202,27 @@ if (window.visualViewport) {
 }
 
 connect();
+
+// ---- dialog exit transitions everywhere --------------------------------------
+// Firefox and WebKit drop a closing dialog out of the top layer at once (no
+// `overlay`), so CSS alone animates the exit only in Chromium. Intercept the
+// close (invoker command, Escape), play the exit, then close for real.
+function closeAnimated(d) {
+  if (d.hasAttribute("data-closing")) return;
+  d.setAttribute("data-closing", "");
+  const done = () => { clearTimeout(t); d.removeEventListener("transitionend", onEnd); d.removeAttribute("data-closing"); d.close(); };
+  const onEnd = (e) => { if (e.target === d) done(); };
+  const t = setTimeout(done, 400);
+  d.addEventListener("transitionend", onEnd);
+}
+document.addEventListener("command", (e) => {
+  const d = e.target;
+  if (d instanceof HTMLDialogElement && d.matches(".sheet") && (e.command === "close" || e.command === "request-close")) {
+    e.preventDefault();
+    closeAnimated(d);
+  }
+}, true);
+document.addEventListener("cancel", (e) => {
+  const d = e.target;
+  if (d instanceof HTMLDialogElement && d.matches(".sheet")) { e.preventDefault(); closeAnimated(d); }
+}, true);

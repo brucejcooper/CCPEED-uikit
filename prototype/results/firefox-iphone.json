@@ -1,0 +1,68 @@
+{
+  "features": {
+    "pointerFine": false,
+    "pointerCoarse": true,
+    "hover": false,
+    "anyPointerCoarse": true,
+    "width": 390,
+    "invokerCommands": true,
+    "anchorPositioning": true,
+    "positionArea": true,
+    "fieldSizing": true,
+    "startingStyle": true,
+    "popoverHint": true,
+    "interestFor": false,
+    "closedby": true,
+    "scope": true,
+    "containerStyleQueries": true,
+    "lightDark": true,
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0"
+  },
+  "navDrawerNarrow": "pass",
+  "implicitAnchor": "pass",
+  "explicitAnchorViaCSSOM": "pass",
+  "sheet": {
+    "invokerOpened": true,
+    "modal": true,
+    "focusInside": true,
+    "enterTransition": "animating",
+    "exitTransition": "animating",
+    "hiddenAfter": true
+  },
+  "toast": "pass",
+  "cssom": {
+    "violations": [
+      {
+        "directive": "style-src-attr",
+        "sample": "",
+        "blocked": "inline"
+      },
+      {
+        "directive": "style-src-elem",
+        "sample": "",
+        "blocked": "inline"
+      }
+    ],
+    "styleElement": "blocked",
+    "styleAttribute": "blocked",
+    "setAttributeStyle": "blocked",
+    "styleSetProperty": "applied",
+    "cssText": "applied",
+    "adoptedStyleSheets": "applied",
+    "insertRule": "applied",
+    "shadowAdopted": "applied",
+    "shadowStyleElement": "blocked"
+  },
+  "sse": {
+    "watchdogReason": "watchdog",
+    "reconnects": 3,
+    "events": 25,
+    "dupesDropped": 0,
+    "lastId": 25
+  },
+  "autoscroll": "pass",
+  "composer": {
+    "grows": "yes (44 → 140 px)",
+    "enter": "newline"
+  }
+}
