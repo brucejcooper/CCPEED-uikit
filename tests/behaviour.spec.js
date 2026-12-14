@@ -90,16 +90,16 @@ test("tooltip: on hover and focus with a mouse; never by touch", async ({ page }
   await expect(tip).toBeVisible();
 });
 
-test("toast: shown with role=status, hides itself", async ({ page }, info) => {
+test("toast: shown, announced politely, hides itself", async ({ page }, info) => {
   await open(page, "examples/toast/toast.html");
   await page.clock.install({ time: new Date("2026-12-14T02:00:00Z") });
   await tapOrClick(info, page.locator("#show-toast"));
-  const t = page.locator("ccp-toaster");
+  const t = page.locator('ccp-toaster .toast[data-front]');
   await expect(t).toBeVisible();
-  await expect(t).toHaveAttribute("role", "status");
   await expect(t).toContainText("Answer sent.");
-  await page.clock.runFor(6000);
-  await expect(t).toBeHidden();
+  await expect(page.locator('ccp-toaster [role="status"]')).toHaveText("Answer sent.");
+  await page.clock.runFor(8000);
+  await expect(page.locator("ccp-toaster .toast", { hasText: "Answer sent." })).toHaveCount(0);
 });
 
 test("sortable table: sorts and says how", async ({ page }, info) => {

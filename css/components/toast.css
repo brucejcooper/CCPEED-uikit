@@ -1,26 +1,79 @@
 /*
- * Toast: a passing message in a manual popover, role="status".
- *   <ccp-toaster></ccp-toaster>   (a manual popover, role="status", class="toast")
- * toast("Saved.") from js/toast.js shows a message in it and hides it after a few seconds;
- * a server-rendered toast with data-open is shown on load.
+ * Toasts (after shadcn's Sonner): <ccp-toaster> is the region, a manual
+ * popover (so it sits above the page and later dialogs) holding a list.
+ *   <ccp-toaster position="bottom-right" max="3"></ccp-toaster>
+ * toast("Saved.") from js/toast.js adds an <li class="toast">; the newest
+ * is in front, the others piled behind it, spread into a list on hover or
+ * focus. Positions are custom properties written by the element (--y, --i,
+ * --h, --front-h); colour is only the small icon: no tinted surface.
  */
-.toast[popover] {
-  margin: 0; border: 0;
-  inset: auto 1rem max(1rem, env(safe-area-inset-bottom)) auto;
-  width: min(22rem, calc(100vw - 2rem));
-  display: none; align-items: flex-start; gap: 0.75rem;
-  padding: 1rem;
+ccp-toaster[popover] {
+  --toaster-edge: 1rem;
+  margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible;
+  inset: auto var(--toaster-edge) max(var(--toaster-edge), env(safe-area-inset-bottom)) auto;
+  width: min(22rem, calc(100vw - 2 * var(--toaster-edge)));
+  pointer-events: none;
+}
+ccp-toaster:popover-open { display: block; }
+ccp-toaster[position="bottom-left"] { inset: auto auto max(var(--toaster-edge), env(safe-area-inset-bottom)) var(--toaster-edge); }
+ccp-toaster[position="bottom-center"] { inset: auto 0 max(var(--toaster-edge), env(safe-area-inset-bottom)) 0; margin-inline: auto; }
+ccp-toaster[position="top-right"] { inset: max(var(--toaster-edge), env(safe-area-inset-top)) var(--toaster-edge) auto auto; }
+ccp-toaster[position="top-left"] { inset: max(var(--toaster-edge), env(safe-area-inset-top)) auto auto var(--toaster-edge); }
+ccp-toaster[position="top-center"] { inset: max(var(--toaster-edge), env(safe-area-inset-top)) 0 auto 0; margin-inline: auto; }
+/* Phones: bottom-centre, the width of the screen, above the home indicator. */
+@media (width < 40rem) {
+  ccp-toaster[popover]:not([position^="top"]) { inset: auto 0 max(var(--toaster-edge), env(safe-area-inset-bottom)) 0; margin-inline: auto; }
+}
+
+.toaster-list {
+  list-style: none; margin: 0; padding: 0;
+  position: relative; height: var(--h, 0px);
+  transition: height var(--duration-normal);
+}
+.toast {
+  --dir: -1; /* bottom: the pile grows upward */
+  position: absolute; inset-inline: 0; bottom: 0;
+  pointer-events: auto; touch-action: pan-y;
   border-radius: var(--radius-lg);
   background: var(--popover); color: var(--popover-foreground);
   box-shadow: var(--shadow-lg), 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
   font-size: var(--text-sm);
-  opacity: 0; translate: 0 0.5rem;
-  transition: opacity var(--duration-normal), translate var(--duration-normal), overlay var(--duration-normal) allow-discrete, display var(--duration-normal) allow-discrete;
+  z-index: calc(100 - var(--i, 0));
+  transform-origin: 50% 100%;
+  translate: var(--swipe, 0px) calc(var(--dir) * var(--y, 0px));
+  scale: calc(1 - var(--i, 0) * 0.05);
+  opacity: 1;
+  transition: translate var(--duration-normal) ease, scale var(--duration-normal) ease, opacity var(--duration-normal), height var(--duration-normal), visibility var(--duration-normal) allow-discrete;
 }
-.toast:popover-open { display: flex; opacity: 1; translate: 0 0; }
-@starting-style { .toast:popover-open { opacity: 0; translate: 0 0.5rem; } }
-.toast > p { flex: 1; }
-.toast > strong { display: block; }
-.toast[data-variant="destructive"] { color: var(--destructive); }
-.toast[data-variant="success"]::before { content: "✓"; color: var(--success); font-weight: 700; }
-@media (width < 40rem) { .toast[popover] { inset: auto 1rem max(1rem, env(safe-area-inset-bottom)) 1rem; width: auto; } }
+ccp-toaster[position^="top"] .toast { --dir: 1; bottom: auto; top: 0; transform-origin: 50% 0; }
+.toast:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+/* A bridge over the gap below each, so the list stays open under the pointer. */
+.toast::after { content: ""; position: absolute; inset-inline: 0; top: 100%; height: 12px; }
+ccp-toaster[position^="top"] .toast::after { top: auto; bottom: 100%; }
+/* Collapsed: the ones behind are the front one's height, content hidden. */
+ccp-toaster:not([data-expanded]) .toast:not([data-front]) { height: var(--front-h); overflow: clip; }
+ccp-toaster:not([data-expanded]) .toast:not([data-front]) > .toast-inner { opacity: 0; }
+ccp-toaster[data-expanded] .toast { scale: 1; }
+.toast[data-hidden] { opacity: 0; visibility: hidden; pointer-events: none; }
+.toast[data-swiping] { transition: none; opacity: 0.8; }
+@starting-style { .toast { opacity: 0; translate: 0 calc(-1 * var(--dir) * 100%); } }
+.toast[data-removed] { opacity: 0; translate: var(--swipe, 0px) calc(-1 * var(--dir) * 50%); pointer-events: none; }
+.toast[data-removed][data-swiped] { translate: calc(var(--swipe, 0px) * 3) calc(var(--dir) * var(--y, 0px)); }
+
+.toast-inner { display: flex; align-items: flex-start; gap: 0.625rem; padding: 0.875rem 1rem; transition: opacity var(--duration-fast); }
+.toast-icon { flex-shrink: 0; display: flex; margin-top: 0.125rem; }
+.toast[data-variant="success"] .toast-icon { color: var(--success); }
+.toast[data-variant="warning"] .toast-icon { color: var(--warning); }
+.toast[data-variant="error"] .toast-icon { color: var(--destructive); }
+.toast[data-variant="info"] .toast-icon { color: var(--info); }
+.toast-body { flex: 1; min-width: 0; display: grid; gap: 0.125rem; }
+.toast-title { font-weight: 500; }
+.toast-title > strong { font-weight: 600; }
+.toast-description { color: var(--muted-foreground); }
+.toast-actions { display: flex; gap: 0.375rem; align-self: center; flex-shrink: 0; }
+.toast-close { flex-shrink: 0; margin: -0.25rem -0.5rem -0.25rem 0; color: var(--muted-foreground); }
+
+@media (prefers-reduced-motion: reduce) {
+  .toaster-list, .toast, .toast-inner { transition: none; }
+  @starting-style { .toast { opacity: 1; translate: 0 calc(var(--dir) * var(--y, 0px)); } }
+}

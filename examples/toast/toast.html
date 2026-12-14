@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <title>Toast: Toast · CCPEED-uikit</title>
-<meta name="description" content="A passing message: toast(&quot;Saved.&quot;) from js/toast.js, shown in the page's <ccp-toaster> (a manual popover with role=status). It hides itself; never use one for something the person must act on.">
+<meta name="description" content="Passing messages after shadcn's Sonner: toast() from js/toast.js in the page's <ccp-toaster>. Several stack (newest in front, spread on hover or focus, at most three shown); each closes by its button, Escape or a swipe; timed ones pause on hover; variants, a description, an action and a cancel, persistent and loading forms. Never the only place something important is said.">
 <meta name="ccp-component" content="Toast">
 <link rel="stylesheet" href="../../dist/ccpeed.css">
 <link rel="stylesheet" href="../../examples/example.css">
@@ -14,10 +14,23 @@
 <script type="module" src="../../examples/example.js"></script>
 </head>
 <body class="example">
-<div class="actions">
-  <button type="button" data-demo-toast="Answer sent." data-toast-variant="success" id="show-toast">Show a toast</button>
-  <button type="button" data-demo-toast="Not sent: the scheduler did not answer." data-variant="destructive">An error</button>
+<div class="stack" data-gap="lg">
+  <div class="actions">
+    <button type="button" data-demo-toast="Answer sent." id="show-toast">Default</button>
+    <button type="button" data-demo-toast="Task queued" data-toast-variant="success" data-toast-description="homelab · Rotate the mail relay's DKIM key" id="toast-success">Success</button>
+    <button type="button" data-demo-toast="The runner is busy" data-toast-variant="warning" data-toast-description="Your deploy starts after the current one." id="toast-warning">Warning</button>
+    <button type="button" data-demo-toast="Not sent: the scheduler did not answer." data-toast-variant="error" id="toast-error">Error</button>
+    <button type="button" data-demo-toast="Reopened" data-toast-variant="info" data-toast-description="It is back in Working." id="toast-info">Info</button>
+  </div>
+  <div class="actions">
+    <button type="button" data-demo-toast="Task queued" data-toast-action="Undo" data-toast-cancel="Keep" id="toast-action">With an action and a cancel</button>
+    <button type="button" data-demo-toast="Approval needed" data-toast-description="Stays until you close it." data-toast-persist id="toast-persist">Persistent</button>
+    <button type="button" data-demo-promise="ok" id="toast-promise">Loading, then done</button>
+    <button type="button" data-demo-promise="fail" id="toast-promise-fail">Loading, then failed</button>
+    <button type="button" data-demo-dismiss data-variant="ghost" id="toast-dismiss">Close them all</button>
+  </div>
+  <p class="muted text-sm">Several at once pile up behind the newest; hover or focus spreads them out, and pauses their timers. Escape closes the focused one; Alt+T goes to the newest.</p>
 </div>
-<ccp-toaster id="static-toast"><p><strong>Task raised.</strong> It is on the board homelab.</p></ccp-toaster>
+<ccp-toaster><div data-toast data-persist><strong>Task raised.</strong> It is on the board homelab.</div></ccp-toaster>
 </body>
 </html>

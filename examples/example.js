@@ -2,8 +2,22 @@
 import { toast } from "../dist/js/toast.js";
 
 document.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-demo-toast]");
-  if (b) toast(b.dataset.demoToast, { variant: b.dataset.variant === "destructive" ? "destructive" : b.dataset.toastVariant });
+  const b = e.target.closest("[data-demo-toast], [data-demo-promise], [data-demo-dismiss]");
+  if (!b) return;
+  if (b.hasAttribute("data-demo-dismiss")) { toast.dismiss(); return; }
+  if (b.dataset.demoPromise) {
+    const ok = b.dataset.demoPromise === "ok";
+    toast.promise(new Promise((resolve, reject) => setTimeout(() => (ok ? resolve("homelab") : reject(new Error("the runner is offline"))), 1500)), {
+      loading: "Deploying…", success: (board) => `Deployed to ${board}`, error: (err) => `Not deployed: ${err.message}`,
+    }).catch(() => {});
+    return;
+  }
+  const d = b.dataset;
+  const opts = { variant: d.variant === "destructive" ? "error" : d.toastVariant, description: d.toastDescription };
+  if (d.toastAction) opts.action = { label: d.toastAction, onClick: () => toast("Undone.") };
+  if (d.toastCancel) opts.cancel = { label: d.toastCancel };
+  if ("toastPersist" in d) opts.persist = true;
+  toast(d.demoToast, opts);
 });
 
 // Example forms go nowhere.

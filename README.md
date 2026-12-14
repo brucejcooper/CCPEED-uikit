@@ -46,9 +46,9 @@ Link the CSS, and the module of each custom element the page uses (no
 more), from the same origin:
 
 ```html
-<link rel="stylesheet" href="/ui/v0/ccpeed.css">
-<script type="module" src="/ui/v0/js/shell.js"></script>
-<script type="module" src="/ui/v0/js/time.js"></script>
+<link rel="stylesheet" href="/ui/0.5.0/ccpeed.css">
+<script type="module" src="/ui/0.5.0/js/shell.js"></script>
+<script type="module" src="/ui/0.5.0/js/time.js"></script>
 ```
 
 Each component's docs page shows its exact script lines; each module
@@ -61,16 +61,20 @@ AGENTS.md.
 As a JS package the kit is `@ccpeed/uikit` (`package.json`; not published
 to npm), and its modules are `@ccpeed/uikit/<module>.js`.
 
-From Go, serve the embedded files:
+The kit is served at its exact version (`/ui/0.5.0/`) and cached forever;
+a build that isn't a tagged release is `0.5.0+<shortrev>` at a path of its
+own. From Go, serve the embedded files and give the page its import map:
 
 ```go
 import uikit "git.8bitcloud.com/bruce/CCPEED-uikit"
 
-mux.Handle("/ui/v0/", http.StripPrefix("/ui/v0", uikit.Handler()))
+base := uikit.Mount(mux, "/ui/")   // "/ui/0.5.0/", immutable cache headers
+tag, hash := uikit.ImportMap(base) // <script type="importmap"> for the head; 'sha256-…' for script-src
 ```
 
-From Nix, `packages.default` is `dist/`. Versions are semver tags; serve
-each major version under its own path.
+From Nix, `packages.default` is `dist/` (with `importmap.json`, base left
+as `{base}`). The docs site's "From a Go server" and "With plain script
+tags" pages say the rest.
 
 Start from `examples/shell/app.html`, and read [AGENTS.md](AGENTS.md): it is
 the rules, for people as much as for agents. The built site's component

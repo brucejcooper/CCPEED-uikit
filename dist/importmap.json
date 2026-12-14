@@ -44,7 +44,7 @@
     "{base}/js/stream.js": "sha384-T+XtzG5/lJAwsV4+psBDl17jqUrWBQgeCihDGE3kRTAB4c4WSqaH6LcXz+lo+/8c",
     "{base}/js/tags.js": "sha384-0qMsCllNjdjWGl91eLVa3dJ4kuloTmLbIWbZFged1RvbHbi1GjMBlY7NEIHL7v7l",
     "{base}/js/time.js": "sha384-ouKvOeZuEnnoe2giN2YdSq8+ZivXNZiAXFzbYi3kg245OBhg97ixh4OtzV39X3W7",
-    "{base}/js/toast.js": "sha384-v9+1CvNavvoB0MQrk4NEFWdnGC3Q8wZGtho1h60Mu8/wTZoyPZBXluN2qI9qBlLL",
+    "{base}/js/toast.js": "sha384-thSC8GtmygQLcTatZMayrQzdnUCGZ/uCQtJK0VeG3bxNbiTQsK/fwuvGG+PGRgNa",
     "{base}/js/tooltip.js": "sha384-2jbiyk750GBlvlBl2QVcqrP/Z91o4aB+5AoqxlJaPGcrsQwQhG1DkqRm5z1iHfOT"
   }
 }

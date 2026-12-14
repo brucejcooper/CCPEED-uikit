@@ -14,10 +14,10 @@ every element, attribute and event.
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="/ui/v0/ccpeed.css">
+<link rel="stylesheet" href="/ui/0.5.0/ccpeed.css">
 <!-- one line per custom element (or opt-in attribute) the page uses: -->
-<script type="module" src="/ui/v0/js/shell.js"></script>
-<script type="module" src="/ui/v0/js/time.js"></script>
+<script type="module" src="/ui/0.5.0/js/shell.js"></script>
+<script type="module" src="/ui/0.5.0/js/time.js"></script>
 </head>
 <body>…</body>
 </html>
@@ -33,11 +33,20 @@ module: it is for trying the kit out, not for apps.
 **Names under `@ccpeed/`.** Every JS package or module name the kit (or an
 app's tooling) uses is under the `@ccpeed` scope: the package is
 `@ccpeed/uikit` (`package.json`, private: it is not published to npm), and
-a module's specifier is `@ccpeed/uikit/dialog.js`. Pages still load the
-served paths (`/ui/v0/js/dialog.js`) under `script-src 'self'`; an import
-map (`{"imports": {"@ccpeed/uikit/": "/ui/v0/js/"}}`) is an inline script,
-so it needs its hash in the CSP: use one only if the app already does. The
-Go module stays `git.8bitcloud.com/bruce/CCPEED-uikit`.
+a module's specifier is `@ccpeed/uikit/dialog.js`. The Go module stays
+`git.8bitcloud.com/bruce/CCPEED-uikit`.
+
+**Served at its exact version.** The kit's path names its version
+(`/ui/0.5.0/`), its files are cached forever (`Cache-Control: public,
+max-age=31536000, immutable`), and only the page changes with a release.
+Never serve it at a path without the version, and never put two builds at
+one path: a build that isn't the tagged release is `0.5.0+<shortrev>`
+(`-dirty`), at a path of its own. From Go: `base := uikit.Mount(mux,
+"/ui/")`, then `tag, hash := uikit.ImportMap(base)` in the page's head
+before any module, and `hash` in the CSP's `script-src`. The import map
+names every module `@ccpeed/uikit/<module>.js` with its integrity (which
+covers the modules they import too). With plain script tags no import map
+is needed: the modules import each other by relative paths.
 
 Served with at least `Content-Security-Policy: default-src 'self';
 script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self';
@@ -95,7 +104,7 @@ base-uri 'none'; form-action 'self'`. If the page sets
 - No ARIA `role="menu"` on the popover menu: it holds plain buttons and links
   (Tab moves; Escape and a click outside close).
 - No information only in a tooltip, a colour, or a hover: touch has none.
-- No toast for something the person must act on (use an alert or a dialog).
+- No toast for something the person must act on, and never a toast as the only place something is said (use an alert, the page, or a dialog). A toast's action is a shortcut (Undo, View), never the only way.
 - No sideways scroll at any width: long words wrap (`overflow-wrap: anywhere`
   on code), tables stack (`.table-wrap[data-stack]`).
 - No `position: fixed` bars on a phone except the composer (it follows the
@@ -195,7 +204,7 @@ globals). Without script, each degrades to the native markup inside it.
 | `<ccp-carousel class="carousel">` | `carousel.js` | prev and next buttons, "2 of 5" |
 | `<ccp-resizable class="resizable">` | `resizable.js` | drag or arrow its `.resize-handle`s |
 | `<ccp-dropzone>` | `dropzone.js` | around a `label.dropzone`: highlight on drag, list the files in its `.dropzone-files` |
-| `<ccp-toaster>` | `toast.js` | the toast region; `toast(message, {variant, timeout})`; `open` shows a server-rendered message |
+| `<ccp-toaster>` | `toast.js` | the toast region (`position`, `max`): stacked, closable, pausing toasts; `toast(message, {variant, description, duration, persist, action, cancel, id})`, `toast.success/warning/error/info/loading`, `toast.promise`, `toast.dismiss`; `[data-toast]` children are server-rendered toasts |
 | `<ccp-stream>` | `stream.js` | SSE conversation: `src`, `last-event-id`, `heartbeat`; events `append`, `replace`, `delta`, `remove` |
 | `<ccp-composer>` | `composer.js` | Enter sends with a keyboard, newline by touch; `data-fetch` posts without a reload; pads for the iOS keyboard |
 | `<ccp-copy>` | `copy.js` | `for` or `value` |

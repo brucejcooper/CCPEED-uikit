@@ -2410,60 +2410,219 @@
     }
   }
 
-  .toast[popover] {
-    inset: auto 1rem max(1rem, env(safe-area-inset-bottom)) auto;
-    border-radius: var(--radius-lg);
-    background: var(--popover);
-    width: min(22rem, 100vw - 2rem);
-    color: var(--popover-foreground);
-    box-shadow: var(--shadow-lg), 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
-    font-size: var(--text-sm);
-    opacity: 0;
-    transition: opacity var(--duration-normal), translate var(--duration-normal), overlay var(--duration-normal) allow-discrete, display var(--duration-normal) allow-discrete;
+  ccp-toaster[popover] {
+    --toaster-edge: 1rem;
+    color: inherit;
+    inset: auto var(--toaster-edge) max(var(--toaster-edge), env(safe-area-inset-bottom)) auto;
+    width: min(22rem, calc(100vw - 2 * var(--toaster-edge)));
+    pointer-events: none;
+    background: none;
     border: 0;
-    align-items: flex-start;
-    gap: .75rem;
     margin: 0;
-    padding: 1rem;
-    display: none;
-    translate: 0 .5rem;
+    padding: 0;
+    overflow: visible;
   }
 
-  .toast:popover-open {
-    opacity: 1;
-    display: flex;
-    translate: 0;
-  }
-
-  @starting-style {
-    .toast:popover-open {
-      opacity: 0;
-      translate: 0 .5rem;
-    }
-  }
-
-  .toast > p {
-    flex: 1;
-  }
-
-  .toast > strong {
+  ccp-toaster:popover-open {
     display: block;
   }
 
-  .toast[data-variant="destructive"] {
-    color: var(--destructive);
+  ccp-toaster[position="bottom-left"] {
+    inset: auto auto max(var(--toaster-edge), env(safe-area-inset-bottom)) var(--toaster-edge);
   }
 
-  .toast[data-variant="success"]:before {
-    content: "✓";
-    color: var(--success);
-    font-weight: 700;
+  ccp-toaster[position="bottom-center"] {
+    inset: auto 0 max(var(--toaster-edge), env(safe-area-inset-bottom)) 0;
+    margin-inline: auto;
+  }
+
+  ccp-toaster[position="top-right"] {
+    inset: max(var(--toaster-edge), env(safe-area-inset-top)) var(--toaster-edge) auto auto;
+  }
+
+  ccp-toaster[position="top-left"] {
+    inset: max(var(--toaster-edge), env(safe-area-inset-top)) auto auto var(--toaster-edge);
+  }
+
+  ccp-toaster[position="top-center"] {
+    inset: max(var(--toaster-edge), env(safe-area-inset-top)) 0 auto 0;
+    margin-inline: auto;
   }
 
   @media (width < 40rem) {
-    .toast[popover] {
-      inset: auto 1rem max(1rem, env(safe-area-inset-bottom)) 1rem;
-      width: auto;
+    ccp-toaster[popover]:not([position^="top"]) {
+      inset: auto 0 max(var(--toaster-edge), env(safe-area-inset-bottom)) 0;
+      margin-inline: auto;
+    }
+  }
+
+  .toaster-list {
+    height: var(--h, 0px);
+    transition: height var(--duration-normal);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    position: relative;
+  }
+
+  .toast {
+    --dir: -1;
+    inset-inline: 0;
+    pointer-events: auto;
+    touch-action: pan-y;
+    border-radius: var(--radius-lg);
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: var(--shadow-lg), 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
+    font-size: var(--text-sm);
+    z-index: calc(100 - var(--i, 0));
+    transform-origin: 50% 100%;
+    translate: var(--swipe, 0px) calc(var(--dir) * var(--y, 0px));
+    scale: calc(1 - var(--i, 0) * .05);
+    opacity: 1;
+    transition: translate var(--duration-normal) ease, scale var(--duration-normal) ease, opacity var(--duration-normal), height var(--duration-normal), visibility var(--duration-normal) allow-discrete;
+    position: absolute;
+    bottom: 0;
+  }
+
+  ccp-toaster[position^="top"] .toast {
+    --dir: 1;
+    transform-origin: 50% 0;
+    top: 0;
+    bottom: auto;
+  }
+
+  .toast:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .toast:after {
+    content: "";
+    inset-inline: 0;
+    height: 12px;
+    position: absolute;
+    top: 100%;
+  }
+
+  ccp-toaster[position^="top"] .toast:after {
+    top: auto;
+    bottom: 100%;
+  }
+
+  ccp-toaster:not([data-expanded]) .toast:not([data-front]) {
+    height: var(--front-h);
+    overflow: clip;
+  }
+
+  ccp-toaster:not([data-expanded]) .toast:not([data-front]) > .toast-inner {
+    opacity: 0;
+  }
+
+  ccp-toaster[data-expanded] .toast {
+    scale: 1;
+  }
+
+  .toast[data-hidden] {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .toast[data-swiping] {
+    opacity: .8;
+    transition: none;
+  }
+
+  @starting-style {
+    .toast {
+      opacity: 0;
+      translate: 0 calc(-1 * var(--dir) * 100%);
+    }
+  }
+
+  .toast[data-removed] {
+    opacity: 0;
+    translate: var(--swipe, 0px) calc(-1 * var(--dir) * 50%);
+    pointer-events: none;
+  }
+
+  .toast[data-removed][data-swiped] {
+    translate: calc(var(--swipe, 0px) * 3) calc(var(--dir) * var(--y, 0px));
+  }
+
+  .toast-inner {
+    transition: opacity var(--duration-fast);
+    align-items: flex-start;
+    gap: .625rem;
+    padding: .875rem 1rem;
+    display: flex;
+  }
+
+  .toast-icon {
+    flex-shrink: 0;
+    margin-top: .125rem;
+    display: flex;
+  }
+
+  .toast[data-variant="success"] .toast-icon {
+    color: var(--success);
+  }
+
+  .toast[data-variant="warning"] .toast-icon {
+    color: var(--warning);
+  }
+
+  .toast[data-variant="error"] .toast-icon {
+    color: var(--destructive);
+  }
+
+  .toast[data-variant="info"] .toast-icon {
+    color: var(--info);
+  }
+
+  .toast-body {
+    flex: 1;
+    gap: .125rem;
+    min-width: 0;
+    display: grid;
+  }
+
+  .toast-title {
+    font-weight: 500;
+  }
+
+  .toast-title > strong {
+    font-weight: 600;
+  }
+
+  .toast-description {
+    color: var(--muted-foreground);
+  }
+
+  .toast-actions {
+    flex-shrink: 0;
+    align-self: center;
+    gap: .375rem;
+    display: flex;
+  }
+
+  .toast-close {
+    color: var(--muted-foreground);
+    flex-shrink: 0;
+    margin: -.25rem -.5rem -.25rem 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toaster-list, .toast, .toast-inner {
+      transition: none;
+    }
+
+    @starting-style {
+      .toast {
+        opacity: 1;
+        translate: 0 calc(var(--dir) * var(--y, 0px));
+      }
     }
   }
 

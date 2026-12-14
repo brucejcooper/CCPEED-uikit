@@ -451,35 +451,40 @@
           "name": "CcpToaster",
           "tagName": "ccp-toaster",
           "customElement": true,
-          "description": "The page's toast region: a manual popover with role=status (and class toast), set on connect. With open, shows its server-rendered content on load and hides it after data-timeout ms (5000).",
+          "description": "The page's toast region (after shadcn's Sonner): a manual popover holding a stack of toasts, newest in front, spread into a list on hover or focus; at most max shown, the rest wait. Each toast has a close button; Escape closes the focused one, a sideways swipe closes it by touch, Alt+T focuses the newest. Timed toasts pause while hovered or focused and while the page is hidden. Announced politely (errors assertively); focus is never moved. Children with data-toast are shown on load.",
           "attributes": [
             {
-              "name": "open",
+              "name": "position",
               "type": {
-                "text": "boolean"
+                "text": "'bottom-right' | 'bottom-left' | 'bottom-center' | 'top-right' | 'top-left' | 'top-center'"
               },
-              "description": "Show the server-rendered message on load."
+              "description": "Where the stack sits (default bottom-right; bottom-centre on phones)."
             },
             {
-              "name": "data-timeout",
+              "name": "max",
               "type": {
                 "text": "number"
               },
-              "description": "How long a server-rendered message stays, in ms."
+              "description": "How many are shown at once (default 3)."
             }
           ],
           "members": [
             {
               "kind": "method",
               "name": "show",
-              "description": "show(message, {variant?, timeout?})."
+              "description": "show(message, {variant?, description?, duration?, persist?, id?, action?, cancel?, dismissible?, onDismiss?}): returns the id; the same id updates a toast."
+            },
+            {
+              "kind": "method",
+              "name": "dismiss",
+              "description": "dismiss(id?): close one, or all."
             }
           ]
         },
         {
           "kind": "function",
           "name": "toast",
-          "description": "toast(message, {variant?: 'success'|'destructive', timeout?: ms}): show a passing message in the page's <ccp-toaster> (one is added to the body if there is none)."
+          "description": "toast(message, options): show a toast in the page's <ccp-toaster> (one is added if there is none); returns its id. Also toast.success/warning/error/info/loading(message, options), toast.promise(promise, {loading, success, error}), toast.dismiss(id?). variant: success | warning | error | info | loading; duration in ms or Infinity (persist: true); action/cancel: {label, onClick(event)} or {label, href}."
         }
       ],
       "exports": [

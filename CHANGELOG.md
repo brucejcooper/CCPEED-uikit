@@ -1,5 +1,53 @@
 # Changelog
 
+## v0.5.0 (2026-12-14)
+
+- **Served at its exact version.** No more `/ui/v0/`: the kit lives at
+  `/ui/0.5.0/`, cached forever (`public, max-age=31536000, immutable`);
+  only the page and its import map change with a release. A build that
+  isn't the tagged release is `0.5.0+<shortrev>` (`-dirty`, or `+dev` when
+  the build doesn't say), at a path of its own, so it can't overwrite a
+  cached release.
+- **`dist/importmap.json`**, made in the build by `cmd/ccpeed-importmap`
+  (Go, no Node): `@ccpeed/uikit/<module>.js` for every module, with each
+  one's sha384 integrity, under a `{base}` placeholder. Every module is
+  listed, so the integrity covers those reached by relative import too
+  (a browser test checks a wrong integrity on `roving.js` stops
+  `contextmenu.js`). Modules still import each other by relative paths:
+  plain script tags work as before.
+- **Go API** (package `uikit`): `Version`, `BuildVersion()`, `Path(prefix)`,
+  `Mount(mux, prefix)`, `Handler()` (immutable cache header, nosniff) and
+  `ImportMap(base) (tag template.HTML, cspHash string)`, the inline import
+  map and its `'sha256-…'` for the CSP. Tests: the hash is of the tag's
+  exact content, the integrity values are the embedded files', every URL
+  resolves under the mount, the version agrees with package.json and the
+  flake. `ccpeed-serve` serves the kit this way at `/test/importmap`.
+- **Docs:** "Using the kit from a Go server" (mount, import map, CSP with
+  the hash, cache headers, the API) and "Using it with plain script tags";
+  component pages show their script lines at `/ui/0.5.0/`.
+- **The shell:** on a wide screen the sidebar now stays in place at the
+  viewport's height and scrolls only its own list (its `top: 0` was being
+  reset by `inset: auto`, so it scrolled away with the page while the
+  header stayed); the header stays at the top of the main column and the
+  document scrolls under it (iOS toolbar collapse, scroll restoration and
+  find-in-page keep working); the inspector column stays put the same way.
+  Phones keep the drawer. `tests/shell.spec.js` checks it with a long nav
+  and long content in all three engines.
+- **Toasts, after shadcn's Sonner.** `<ccp-toaster position max>` stacks
+  them: newest in front, the others piled behind it, spread into a list on
+  hover or focus; at most three shown, the rest wait. Every toast has a
+  close button; Escape closes the focused one, a sideways swipe closes it
+  by touch, Alt+T goes to the newest. Timed toasts pause while hovered or
+  focused and while the page is hidden; `duration: Infinity` or
+  `persist: true` stays. Variants success, warning, error, info (colour
+  only on the small icon), a description, an action and a cancel,
+  `toast.promise` (spinner, then the result), updating by `id`. Announced
+  politely (errors assertively), focus never taken. Enter, exit and the
+  pile's reflow are CSS transitions, off under reduced motion. Bottom-right
+  on a desktop, bottom-centre on a phone above the home indicator. The
+  `open` attribute is gone: server-rendered toasts are `[data-toast]`
+  children. `tests/toast.spec.js`.
+
 ## v0.4.0 (2026-12-14)
 
 Bruce: the JS looked "old school" (global). Now every behaviour is a
