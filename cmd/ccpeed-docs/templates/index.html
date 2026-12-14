@@ -14,6 +14,7 @@
 
   <section class="stack">
     <h2>Components</h2>
+    <p class="muted">{{len .Components}} components, {{.Native}} of them with no script at all. The <a href="components/index.html">component index</a> says what each needs; all the modules together are {{.Total.KB}} ({{.Total.GzKB}} gzipped, <a href="components/index.html#budget">the JS budget</a>).</p>
     <div class="grid" data-min="sm">{{range .Components}}
       <a class="card" data-size="sm" href="components/{{.Slug}}.html"><header><h3>{{.Name}}</h3><p>{{(index .Examples 0).Description}}</p></header></a>{{end}}
     </div>

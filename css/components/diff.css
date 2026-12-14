@@ -1,0 +1,16 @@
+/*
+ * Diff view: a server-rendered unified diff. Each line says what it is in
+ * a marker column (+, -, space), not only by colour.
+ *   <figure class="diff"><figcaption>hosts/mail/default.nix</figcaption>
+ *     <pre><span data-op="hunk">@@ -12,3 +12,4 @@</span>
+ *     <span data-op="ctx"> a</span><span data-op="del">-b</span><span data-op="add">+c</span></pre></figure>
+ */
+.diff { margin: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--card); }
+.diff > figcaption { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.875rem; border-bottom: 1px solid var(--border); background: var(--muted); font-family: var(--font-mono); font-size: var(--text-xs); }
+.diff > figcaption > .diff-stat { margin-inline-start: auto; font-family: var(--font-sans); color: var(--muted-foreground); }
+.diff > pre { margin: 0; padding: 0.5rem 0; font-size: 0.8125rem; line-height: 1.55; overflow-x: auto; }
+.diff > pre > span { display: block; padding-inline: 0.875rem; white-space: pre; min-width: max-content; }
+.diff [data-op="add"] { background: color-mix(in oklab, var(--success) 12%, transparent); }
+.diff [data-op="del"] { background: color-mix(in oklab, var(--destructive) 12%, transparent); }
+.diff [data-op="hunk"] { color: var(--muted-foreground); background: var(--muted); }
+.diff [data-op="ctx"] { color: var(--muted-foreground); }

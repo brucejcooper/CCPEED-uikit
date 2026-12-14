@@ -125,3 +125,24 @@
 .input-group > :not(:first-child) { border-start-start-radius: 0; border-end-start-radius: 0; }
 .input-group > :not(:last-child) { border-start-end-radius: 0; border-end-end-radius: 0; margin-inline-end: -1px; }
 .input-group > :focus-visible { z-index: 1; }
+
+/* Addons: text or an icon joined to the field. */
+.input-group > .addon {
+  display: inline-flex; align-items: center; gap: 0.375rem; padding: 0 0.75rem; flex-shrink: 0;
+  border: 1px solid var(--input); background: var(--muted); color: var(--muted-foreground);
+  font-size: var(--text-sm); white-space: nowrap; border-radius: var(--radius-md);
+}
+.input-group > .addon > svg { width: 1rem; height: 1rem; }
+.input-group > :is(input, select, textarea) { flex: 1; min-width: 0; }
+/* An icon inside the field: <span class="input-icon"><svg…/><input …></span> */
+.input-icon { position: relative; display: block; }
+.input-icon > svg { position: absolute; inset-inline-start: 0.75rem; top: 50%; translate: 0 -50%; width: 1rem; height: 1rem; color: var(--muted-foreground); pointer-events: none; }
+.input-icon > input { padding-inline-start: 2.25rem; width: 100%; }
+/* Field layouts: a fieldset of fields; horizontal label beside control. */
+.fieldset { display: grid; gap: 1.25rem; border: 0; padding: 0; margin: 0; }
+.fieldset > legend { font-size: var(--text-base); font-weight: 600; margin-bottom: 0.25rem; padding: 0; }
+.fieldset > legend + p { color: var(--muted-foreground); font-size: var(--text-sm); margin-top: -1rem; }
+.field[data-orientation="horizontal"] { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr); align-items: start; column-gap: 1.5rem; }
+.field[data-orientation="horizontal"] > label { padding-top: 0.5rem; }
+.field[data-orientation="horizontal"] > :not(label) { grid-column: 2; }
+@container (width < 32rem) { .field[data-orientation="horizontal"] { grid-template-columns: minmax(0, 1fr); } .field[data-orientation="horizontal"] > :not(label) { grid-column: 1; } .field[data-orientation="horizontal"] > label { padding-top: 0; } }

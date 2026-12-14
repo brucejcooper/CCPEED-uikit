@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Field: Form layout · CCPEED-uikit</title>
+<meta name="description" content="Fieldsets of fields with descriptions and errors; horizontal fields that stack in a narrow container.">
+<meta name="ccp-component" content="Field">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<form class="cq stack center" data-gap="xl" novalidate>
+  <fieldset class="fieldset"><legend>Board</legend><p>Where its tasks run and who sees them.</p>
+    <div class="field" data-orientation="horizontal"><label for="fl-name">Name</label><input id="fl-name" value="homelab"><p>Lower case, no spaces.</p></div>
+    <div class="field" data-orientation="horizontal"><label for="fl-repo">Repository</label><input id="fl-repo" value="bruce/homelab"></div>
+    <div class="field" data-orientation="horizontal"><label for="fl-limit">Tasks at once</label><input id="fl-limit" type="number" value="0" min="1" required><p class="error">At least 1.</p></div>
+  </fieldset>
+  <fieldset class="fieldset"><legend>Notifications</legend>
+    <label class="cluster" data-justify="between"><span>Matrix</span><input type="checkbox" role="switch" checked></label>
+    <label class="cluster" data-justify="between"><span>E-mail</span><input type="checkbox" role="switch"></label>
+  </fieldset>
+  <div class="actions"><button type="reset">Reset</button><button data-variant="primary">Save</button></div>
+</form>
+</body>
+</html>

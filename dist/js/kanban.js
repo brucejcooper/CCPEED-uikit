@@ -1,0 +1,140 @@
+// <ccp-kanban move-action="/t/move"> around a .kanban board (see
+// css/components/kanban.css). Moving a card:
+//   - drag it to another cell (HTML drag and drop);
+//   - or focus it, Space to pick up, arrow keys to move (←/→ a column,
+//     ↑/↓ within the cell, past the ends into the next lane), Space to drop,
+//     Escape to put it back;
+//   - or its own Move form (a select and a button), which works without JS.
+// A move fires ccp-move {id, column, lane, index}; with move-action, it is
+// also POSTed (card, column, lane, index) and undone if the post fails.
+// WIP counts (.kanban-wip[data-limit]) and lane counts follow.
+
+export class CcpKanban extends HTMLElement {
+  connectedCallback() {
+    if (this._ready) return;
+    this._ready = true;
+    this.live = document.createElement("div");
+    this.live.className = "sr-only";
+    this.live.setAttribute("aria-live", "assertive");
+    this.append(this.live);
+    for (const c of this.cards()) { c.draggable = true; if (!c.hasAttribute("tabindex")) c.tabIndex = 0; }
+    this.addEventListener("dragstart", (e) => {
+      const card = e.target.closest?.(".kanban-card");
+      if (!card) return;
+      this.dragging = card; this.origin = this.place(card);
+      card.setAttribute("data-dragging", "");
+      e.dataTransfer.effectAllowed = "move";
+      e.dataTransfer.setData("text/plain", card.dataset.id || "");
+    });
+    this.addEventListener("dragend", () => { this.dragging?.removeAttribute("data-dragging"); this.dragging = null; this.clearOver(); });
+    this.addEventListener("dragover", (e) => {
+      const cell = e.target.closest?.(".kanban-cell");
+      if (!cell || !this.dragging) return;
+      e.preventDefault();
+      if (!cell.hasAttribute("data-over")) { this.clearOver(); cell.setAttribute("data-over", ""); }
+    });
+    this.addEventListener("drop", (e) => {
+      const cell = e.target.closest?.(".kanban-cell");
+      if (!cell || !this.dragging) return;
+      e.preventDefault();
+      const after = [...cell.querySelectorAll(".kanban-card:not([data-dragging])")].find((c) => e.clientY < c.getBoundingClientRect().top + c.offsetHeight / 2);
+      cell.insertBefore(this.dragging, after || null);
+      this.commit(this.dragging, this.origin);
+      this.clearOver();
+    });
+    this.addEventListener("keydown", (e) => this.key(e));
+    this.update();
+  }
+
+  cards() { return [...this.querySelectorAll(".kanban-card")]; }
+  clearOver() { for (const c of this.querySelectorAll(".kanban-cell[data-over]")) c.removeAttribute("data-over"); }
+  say(m) { this.live.textContent = m; }
+  name(card) { return card.querySelector("strong")?.textContent.trim() || "card"; }
+  where(cell) { return cell.getAttribute("aria-label") || `${cell.dataset.lane ?? ""} ${cell.dataset.column ?? ""}`; }
+  place(card) { const cell = card.closest(".kanban-cell"); return { cell, next: card.nextElementSibling }; }
+  cellAt(lane, col) { return this.querySelector(`.kanban-lane[data-lane="${CSS.escape(lane)}"] .kanban-cell[data-column="${CSS.escape(col)}"]`); }
+
+  key(e) {
+    const card = e.target.closest?.(".kanban-card");
+    if (!card || e.target !== card) return;
+    const grabbed = this.grabbed === card;
+    if ((e.key === " " || e.key === "Enter") && !grabbed) {
+      e.preventDefault();
+      this.grabbed = card; this.origin = this.place(card);
+      card.setAttribute("data-grabbed", ""); card.setAttribute("aria-pressed", "true");
+      this.say(`Picked up ${this.name(card)} in ${this.where(this.origin.cell)}. Arrow keys move it, Space drops it, Escape cancels.`);
+      return;
+    }
+    if (!grabbed) return;
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); this.drop(card); return; }
+    if (e.key === "Escape") {
+      e.preventDefault();
+      this.origin.cell.insertBefore(card, this.origin.next);
+      this.release(card); card.focus();
+      this.say(`Cancelled. ${this.name(card)} is back in ${this.where(this.origin.cell)}.`);
+      return;
+    }
+    const cell = card.closest(".kanban-cell");
+    const lanes = [...this.querySelectorAll(".kanban-lane")];
+    const lane = cell.closest(".kanban-lane");
+    const cols = [...lane.querySelectorAll(".kanban-cell")];
+    let target = null, before = null;
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      target = cols[cols.indexOf(cell) + (e.key === "ArrowLeft" ? -1 : 1)];
+    } else if (e.key === "ArrowUp") {
+      const prev = card.previousElementSibling;
+      if (prev) { target = cell; before = prev; }
+      else { const l = lanes[lanes.indexOf(lane) - 1]; if (l) { l.open = true; target = this.cellAt(l.dataset.lane, cell.dataset.column); } }
+    } else if (e.key === "ArrowDown") {
+      const next = card.nextElementSibling;
+      if (next) { target = cell; before = next.nextElementSibling; }
+      else { const l = lanes[lanes.indexOf(lane) + 1]; if (l) { l.open = true; target = this.cellAt(l.dataset.lane, cell.dataset.column); before = target?.firstElementChild ?? null; } }
+    } else return;
+    e.preventDefault();
+    if (!target) return;
+    target.insertBefore(card, before);
+    card.focus();
+    this.say(`${this.where(target)}, position ${[...target.children].indexOf(card) + 1} of ${target.children.length}.`);
+  }
+
+  drop(card) { const origin = this.origin; this.release(card); card.focus(); this.commit(card, origin); }
+  release(card) { this.grabbed = null; card.removeAttribute("data-grabbed"); card.removeAttribute("aria-pressed"); }
+
+  async commit(card, origin) {
+    const cell = card.closest(".kanban-cell");
+    const detail = { id: card.dataset.id, column: cell.dataset.column, lane: cell.closest(".kanban-lane")?.dataset.lane, index: [...cell.children].indexOf(card) };
+    this.update();
+    const sel = card.querySelector(".kanban-move select");
+    if (sel) sel.value = `${detail.column}|${detail.lane}`;
+    if (origin && origin.cell === cell && origin.next === card.nextElementSibling) return;
+    this.say(`Moved ${this.name(card)} to ${this.where(cell)}.`);
+    this.dispatchEvent(new CustomEvent("ccp-move", { bubbles: true, detail }));
+    const action = this.getAttribute("move-action");
+    if (!action) return;
+    const body = new FormData();
+    body.set("card", detail.id ?? ""); body.set("column", detail.column ?? ""); body.set("lane", detail.lane ?? ""); body.set("index", String(detail.index));
+    try {
+      const res = await fetch(action, { method: "POST", body, headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error(String(res.status));
+    } catch {
+      origin.cell.insertBefore(card, origin.next);
+      this.update();
+      this.say(`Couldn't move ${this.name(card)}; it is back in ${this.where(origin.cell)}.`);
+    }
+  }
+
+  update() {
+    for (const wip of this.querySelectorAll(".kanban-wip[data-column]")) {
+      const n = this.querySelectorAll(`.kanban-cell[data-column="${CSS.escape(wip.dataset.column)}"] > .kanban-card`).length;
+      const limit = Number(wip.dataset.limit) || 0;
+      wip.textContent = limit ? `${n} / ${limit}` : String(n);
+      wip.toggleAttribute("data-over", !!limit && n > limit);
+      wip.setAttribute("aria-label", limit ? `${n} of a limit of ${limit}${n > limit ? ", over the limit" : ""}` : `${n} cards`);
+    }
+    for (const lane of this.querySelectorAll(".kanban-lane")) {
+      const c = lane.querySelector(":scope > summary > .count");
+      if (c) c.textContent = String(lane.querySelectorAll(".kanban-card").length);
+    }
+  }
+}
+if (!customElements.get("ccp-kanban")) customElements.define("ccp-kanban", CcpKanban);

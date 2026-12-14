@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Drawer: Drawer · CCPEED-uikit</title>
+<meta name="description" content="A sheet from the bottom with a grab handle: the phone's natural panel. A <dialog class="sheet" data-side="bottom">, opened by an invoker command.">
+<meta name="ccp-component" content="Drawer">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<button type="button" commandfor="drawer" command="show-modal" id="open-drawer">Move task</button>
+<dialog id="drawer" class="sheet" data-side="bottom" closedby="any" aria-labelledby="dr-title">
+  <div>
+    <div class="drawer-handle" aria-hidden="true"></div>
+    <h2 id="dr-title">Move to a board</h2>
+    <form method="post" action="/example/t/t-01/move" class="stack">
+      <fieldset class="radio-group"><legend class="sr-only">Board</legend>
+        <label><input type="radio" name="board" value="homelab" checked> homelab</label>
+        <label><input type="radio" name="board" value="mc"> melissacameron.net</label>
+      </fieldset>
+      <div class="actions"><button type="button" commandfor="drawer" command="close">Cancel</button><button data-variant="primary">Move</button></div>
+    </form>
+  </div>
+</dialog>
+</body>
+</html>

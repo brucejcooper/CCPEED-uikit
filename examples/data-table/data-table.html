@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Data table: Data table · CCPEED-uikit</title>
+<meta name="description" content="A server-rendered table with sorting, a filter, pages, row selection (real checkboxes, posted by the form) and column visibility (<ccp-data-table>, <ccp-sortable-table>).">
+<meta name="ccp-component" content="Data table">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<form method="post" action="/example/tasks/bulk">
+<ccp-data-table page-size="5">
+  <div class="data-table-toolbar">
+    <input type="search" data-table-filter aria-label="Filter tasks" placeholder="Filter tasks">
+    <button type="button" popovertarget="dt-cols" data-size="sm">Columns <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div popover id="dt-cols" class="menu" data-align="end"><div class="menu-label">Show columns</div><label><input type="checkbox" data-column="2" checked> State</label><label><input type="checkbox" data-column="3" checked> Host</label><label><input type="checkbox" data-column="4" checked> Time</label></div>
+    <span data-selected-count aria-live="polite"></span>
+  </div>
+  <ccp-sortable-table><div class="table-wrap" data-stack>
+  <table>
+    <thead><tr><th scope="col"><input type="checkbox" data-select-all aria-label="Select all shown"></th><th scope="col" data-sort="text">Task</th><th scope="col" data-sort="text">State</th><th scope="col" data-sort="text">Host</th><th scope="col" data-sort="number">Time</th></tr></thead>
+    <tbody>
+<tr><td><input type="checkbox" data-select-row name="task" value="t1" aria-label="Select Why did the nightly backup report not arrive?"></td><td data-label="Task">Why did the nightly backup report not arrive?</td><td data-label="State" data-value="needs-input"><span class="badge" data-state="needs-input">Needs input</span></td><td data-label="Host">pbs</td><td data-label="Time" data-value="30">30 min</td></tr>
+<tr><td><input type="checkbox" data-select-row name="task" value="t2" aria-label="Select Add a DNS record for wp.8bitcloud.com"></td><td data-label="Task">Add a DNS record for wp.8bitcloud.com</td><td data-label="State" data-value="needs-input"><span class="badge" data-state="needs-input">Needs input</span></td><td data-label="Host">unifi</td><td data-label="Time" data-value="52">52 min</td></tr>
+<tr><td><input type="checkbox" data-select-row name="task" value="t3" aria-label="Select Rotate the mail relay's DKIM key"></td><td data-label="Task">Rotate the mail relay's DKIM key</td><td data-label="State" data-value="working"><span class="badge" data-state="working">Working</span></td><td data-label="Host">mail</td><td data-label="Time" data-value="14">14 min</td></tr>
+<tr><td><input type="checkbox" data-select-row name="task" value="t4" aria-label="Select Upgrade Immich to 2.4"></td><td data-label="Task">Upgrade Immich to 2.4</td><td data-label="State" data-value="working"><span class="badge" data-state="working">Working</span></td><td data-label="Host">immich</td><td data-label="Time" data-value="48">48 min</td></tr>
+<tr><td><input type="checkbox" data-select-row name="task" value="t5" aria-label="Select Renew the certificate for aae.8bitcloud.com"></td><td data-label="Task">Renew the certificate for aae.8bitcloud.com</td><td data-label="State" data-value="done-accepted"><span class="badge" data-state="done-accepted">Done</span></td><td data-label="Host">runner</td><td data-label="Time" data-value="9">9 min</td></tr>
+<tr><td><input type="checkbox" data-select-row name="task" value="t6" aria-label="Select Try Ionic for the page"></td><td data-label="Task">Try Ionic for the page</td><td data-label="State" data-value="done-abandoned"><span class="badge" data-state="done-abandoned">Abandoned</span></td><td data-label="Host">agents</td><td data-label="Time" data-value="75">75 min</td></tr>
+<tr><td><input type="checkbox" data-select-row name="task" value="t7" aria-label="Select Tune the ZFS write throttle"></td><td data-label="Task">Tune the ZFS write throttle</td><td data-label="State" data-value="done-accepted"><span class="badge" data-state="done-accepted">Done</span></td><td data-label="Host">pve</td><td data-label="Time" data-value="120">120 min</td></tr>
+<tr><td><input type="checkbox" data-select-row name="task" value="t8" aria-label="Select Move Frigate to the Coral TPU"></td><td data-label="Task">Move Frigate to the Coral TPU</td><td data-label="State" data-value="done-accepted"><span class="badge" data-state="done-accepted">Done</span></td><td data-label="Host">nvr</td><td data-label="Time" data-value="95">95 min</td></tr>
+    </tbody>
+  </table>
+  </div></ccp-sortable-table>
+  <div class="data-table-footer"><span data-table-summary></span><nav class="pagination" data-table-pages aria-label="Pages"></nav></div>
+</ccp-data-table>
+<div class="actions"><button name="action" value="close">Close selected</button></div>
+</form>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{{template "head" .}}
+<div class="center stack" data-width="wide" data-gap="xl">
+  <section class="stack">
+    <p class="lede">Every component, with what it needs. <strong>Native only</strong>: HTML and the CSS, nothing else. <strong>Native, enhanced by JS</strong>: works with no script; a module makes it better. <strong>Needs JS</strong>: a module does the work. {{len .Components}} components; {{.Native}} need no script at all.</p>
+  </section>
+  <section class="stack">
+    <h2>Components</h2>
+    <ccp-data-table page-size="200">
+    <div class="data-table-toolbar"><input type="search" data-table-filter aria-label="Filter components" placeholder="Filter components"><span data-table-summary class="muted text-sm"></span></div>
+    <ccp-sortable-table><div class="table-wrap" data-stack>
+    <table>
+      <thead><tr><th data-sort="text">Component</th><th data-sort="text">Status</th><th>Modules</th><th>Examples</th></tr></thead>
+      <tbody>{{range .Components}}
+        <tr><td data-label="Component"><a href="{{.Slug}}.html">{{.Name}}</a></td><td data-label="Status" data-value="{{.Status}}"><span class="badge" data-variant="{{if eq .Status "js"}}secondary{{else}}outline{{end}}">{{.StatusLabel}}</span></td><td data-label="Modules"><code class="text-xs">{{.Modules}}</code></td><td data-label="Examples">{{range $i, $e := .Examples}}{{if $i}}, {{end}}<a href="../{{$e.Path}}">{{$e.Title}}</a>{{end}}</td></tr>{{end}}
+      </tbody>
+    </table>
+    </div></ccp-sortable-table>
+    </ccp-data-table>
+  </section>
+  <section class="stack" id="budget">
+    <h2>JS budget</h2>
+    <p class="muted">Every module, unminified, and gzipped (what crosses the wire). A page loads only the modules it imports; <code>ccpeed.js</code> imports them all.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Module</th><th>Size</th><th>Gzipped</th></tr></thead>
+      <tbody>{{range .Modules}}<tr><td><code>{{.Name}}</code></td><td>{{.KB}}</td><td>{{.GzKB}}</td></tr>{{end}}</tbody>
+      <tfoot><tr><th>{{.Total.Name}}</th><th>{{.Total.KB}}</th><th>{{.Total.GzKB}}</th></tr></tfoot>
+    </table>
+    </div>
+  </section>
+</div>
+{{template "foot" .}}

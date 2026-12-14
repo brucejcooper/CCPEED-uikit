@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Badge: Counts, dots and icons · CCPEED-uikit</title>
+<meta name="description" content="A count (data-count), a bare dot with its word for screen readers, and a badge with an icon.">
+<meta name="ccp-component" content="Badge">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<div class="stack">
+  <div class="cluster"><span>Waiting on me</span><span class="badge" data-count>3</span><span>Inbox</span><span class="badge" data-count data-variant="secondary">128</span><span>Failed</span><span class="badge" data-count data-variant="destructive">2</span></div>
+  <div class="cluster"><span class="dot" data-state="needs-input"></span><span>Needs input</span><span class="dot" data-state="working"></span><span>Working</span><span class="dot" data-state="done-accepted"></span><span>Done</span></div>
+  <div class="cluster"><span class="badge" data-variant="outline"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 8v8M18 10c0 4-6 3-10 7"/></svg> main</span><span class="badge" data-variant="secondary"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 14 min</span><span class="badge" data-variant="success">Healthy</span><span class="badge" data-variant="info">Beta</span><span class="badge" data-variant="warning">Stale</span></div>
+</div>
+</body>
+</html>

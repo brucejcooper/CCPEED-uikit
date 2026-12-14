@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Input group: Prefix, suffix and addons · CCPEED-uikit</title>
+<meta name="description" content="A field joined to text, an icon or a button: .input-group with .addon spans and buttons.">
+<meta name="ccp-component" content="Input group">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<div class="stack center" data-width="narrow">
+  <div class="field"><label for="ig-url">Site</label><div class="input-group"><span class="addon">https://</span><input id="ig-url" value="wp.8bitcloud.com"></div></div>
+  <div class="field"><label for="ig-mem">Memory</label><div class="input-group"><input id="ig-mem" type="number" value="4"><span class="addon">GB</span></div></div>
+  <div class="field"><label for="ig-key">Public key</label><div class="input-group"><input id="ig-key" value="ssh-ed25519 AAAAC3Nza…" readonly><button type="button" data-size="icon" aria-label="Copy"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button></div></div>
+  <div class="field"><label for="ig-q">Search</label><div class="input-group"><span class="addon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr-only">Search</span></span><input id="ig-q" type="search" placeholder="hosts, tasks…"><button type="button">Go</button></div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+/*
+ * Toggle and toggle group: native checkboxes and radios dressed as
+ * buttons, so they work in a form with no script.
+ *   <label class="toggle"><input type="checkbox" name="bold"> Bold</label>
+ *   <div class="toggle-group" role="group" aria-label="Align">
+ *     <label class="toggle"><input type="radio" name="align" value="left" checked> Left</label>…</div>
+ * Button group: buttons joined in a row. A split button is a button group
+ * whose last button opens a menu.
+ *   <div class="button-group" role="group" aria-label="…"><button>…</button><button>…</button></div>
+ */
+.toggle {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  height: var(--control-height); min-width: var(--control-height); padding: 0 0.625rem;
+  border: 1px solid transparent; border-radius: var(--radius-md);
+  font-size: var(--text-sm); font-weight: 500; cursor: pointer; user-select: none;
+  transition: background var(--duration-fast), color var(--duration-fast);
+}
+.toggle > input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; appearance: none; border: 0; width: 100%; height: 100%; }
+.toggle > svg { width: 1rem; height: 1rem; }
+.toggle:hover { background: var(--muted); color: var(--foreground); }
+.toggle:has(> input:checked) { background: var(--accent); color: var(--accent-foreground); }
+.toggle:has(> input:focus-visible) { box-shadow: var(--ring-shadow); border-color: var(--ring); }
+.toggle:has(> input:disabled) { opacity: 0.5; pointer-events: none; }
+.toggle[data-variant="outline"] { border-color: var(--input); box-shadow: var(--shadow-xs); }
+.toggle-group { display: inline-flex; align-items: center; gap: 0.125rem; }
+.toggle-group[data-variant="outline"] { gap: 0; }
+.toggle-group[data-variant="outline"] > .toggle { border-color: var(--input); border-radius: 0; margin-inline-start: -1px; }
+.toggle-group[data-variant="outline"] > .toggle:first-child { border-start-start-radius: var(--radius-md); border-end-start-radius: var(--radius-md); margin-inline-start: 0; }
+.toggle-group[data-variant="outline"] > .toggle:last-child { border-start-end-radius: var(--radius-md); border-end-end-radius: var(--radius-md); }
+@media (pointer: coarse) { .toggle { height: var(--touch-target); min-width: var(--touch-target); } }
+
+.button-group { display: inline-flex; align-items: stretch; }
+.button-group > :is(button, .btn) { border-radius: 0; box-shadow: none; }
+.button-group > :is(button, .btn) + :is(button, .btn) { margin-inline-start: -1px; }
+.button-group > :is(button, .btn):first-child { border-start-start-radius: var(--radius-md); border-end-start-radius: var(--radius-md); }
+.button-group > :is(button, .btn):last-child { border-start-end-radius: var(--radius-md); border-end-end-radius: var(--radius-md); }
+.button-group > :is(button, .btn):focus-visible { z-index: 1; }
+/* Joined solid buttons get a hairline between them. */
+.button-group > [data-variant="primary"] + [data-variant="primary"] { margin-inline-start: 0; border-inline-start: 1px solid color-mix(in oklab, var(--primary-foreground) 25%, transparent); }

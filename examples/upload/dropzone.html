@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>File upload: Dropzone · CCPEED-uikit</title>
+<meta name="description" content="A real file input inside a label: click, keyboard or drop files on it (js/dropzone.js highlights and lists them).">
+<meta name="ccp-component" content="File upload">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<form class="stack center" data-width="narrow" method="post" enctype="multipart/form-data" action="/example/t/t-01/attach">
+  <label class="dropzone" data-files="dz-files"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><strong>Drop files here, or choose them</strong><span>Logs and screenshots, up to 20 MB each</span><input type="file" name="files" multiple></label>
+  <ul id="dz-files" class="dropzone-files" aria-label="Chosen files"></ul>
+  <div class="actions"><button data-variant="primary">Attach</button></div>
+</form>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Breadcrumb: Breadcrumb · CCPEED-uikit</title>
+<meta name="description" content="Where this page sits, as an ordered list of links; the last item is the page itself (aria-current).">
+<meta name="ccp-component" content="Breadcrumb">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<div class="stack">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#">Home</a></li><li><a href="#">Boards</a></li><li><a href="#">homelab</a></li><li><a aria-current="page">Why did the nightly backup report not arrive?</a></li></ol></nav>
+  <nav class="breadcrumb" aria-label="Breadcrumb, shortened"><ol><li><a href="#">Home</a></li><li><span class="breadcrumb-ellipsis" aria-label="2 more levels">…</span></li><li><a href="#">homelab</a></li><li><a aria-current="page">Settings</a></li></ol></nav>
+</div>
+</body>
+</html>

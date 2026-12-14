@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Notification list: Inbox · CCPEED-uikit</title>
+<meta name="description" content="Notifications: unread ones carry a dot and a bolder title (and say so to screen readers); each is a link to what it is about.">
+<meta name="ccp-component" content="Notification list">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<ul class="inbox center" data-width="narrow">
+  <li data-unread><a href="#"><span class="inbox-title"><span class="sr-only">Unread: </span>The agent asks which report you meant</span><ccp-time><time datetime="2026-12-14T01:44:00Z">09:44</time></ccp-time><span class="inbox-body">Why did the nightly backup report not arrive?</span></a></li>
+  <li data-unread><a href="#"><span class="inbox-title"><span class="sr-only">Unread: </span>Approval needed: restart postfix on mail</span><ccp-time><time datetime="2026-12-14T01:55:00Z">09:55</time></ccp-time><span class="inbox-body">High risk · as root</span></a></li>
+  <li><a href="#"><span class="inbox-title">Done: Renew the certificate for aae.8bitcloud.com</span><ccp-time><time datetime="2026-12-13T09:00:00Z">13 Dec</time></ccp-time><span class="inbox-body">Accepted by Bruce.</span></a></li>
+</ul>
+</body>
+</html>

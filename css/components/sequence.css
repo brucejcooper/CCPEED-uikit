@@ -1,0 +1,58 @@
+/*
+ * Sequences: timeline/activity feed, stepper, tree view.
+ * Connectors are 1px lines drawn by pseudo-elements, never a side border.
+ */
+/* Timeline: <ol class="timeline"><li><span class="timeline-marker"></span><div>…</div></li></ol> */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; font-size: var(--text-sm); }
+.timeline > li { position: relative; display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); column-gap: 0.75rem; padding-bottom: 1.25rem; }
+.timeline > li:not(:last-child)::before { content: ""; position: absolute; inset-block: 1.5rem 0; inset-inline-start: calc(0.75rem - 0.5px); width: 1px; background: var(--border); }
+.timeline-marker { grid-row: span 3; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--border); background: var(--background); color: var(--muted-foreground); z-index: 0; }
+.timeline-marker > svg { width: 0.75rem; height: 0.75rem; }
+.timeline-marker[data-state] { border-color: transparent; }
+.timeline-marker[data-state]::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--tone, var(--muted-foreground)); }
+.timeline-marker[data-state="needs-input"] { --tone: var(--warning); }
+.timeline-marker[data-state="working"] { --tone: var(--info); }
+.timeline-marker[data-state="done-accepted"] { --tone: var(--success); }
+.timeline-title { font-weight: 500; line-height: 1.5rem; }
+.timeline-title > :is(ccp-time, time) { font-weight: 400; color: var(--muted-foreground); font-size: var(--text-xs); margin-inline-start: 0.5rem; }
+.timeline > li > :not(.timeline-marker) { grid-column: 2; }
+.timeline-body { color: var(--muted-foreground); margin-top: 0.125rem; }
+
+/* Stepper: <ol class="stepper"><li data-state="done">…</li><li aria-current="step">…</li><li>…</li></ol> */
+.stepper { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.5rem; font-size: var(--text-sm); counter-reset: step; }
+.stepper > li { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.5rem; counter-increment: step; color: var(--muted-foreground); }
+.stepper > li::before {
+  content: counter(step); flex-shrink: 0; width: 1.75rem; height: 1.75rem; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid var(--border); font-size: var(--text-xs); font-weight: 600; background: var(--background);
+}
+.stepper > li:not(:last-child)::after { content: ""; flex: 1; min-width: 1rem; height: 1px; background: var(--border); }
+.stepper > li[data-state="done"] { color: var(--foreground); }
+.stepper > li[data-state="done"]::before { content: "✓"; background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.stepper > li[aria-current="step"] { color: var(--foreground); font-weight: 500; }
+.stepper > li[aria-current="step"]::before { border-color: var(--primary); color: var(--foreground); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 35%, transparent); }
+.stepper > li > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Vertical by choice, or when its container (a .cq, a card) is narrow. */
+.stepper[data-orientation="vertical"] { flex-direction: column; gap: 0.75rem; }
+.stepper[data-orientation="vertical"] > li::after { display: none; }
+@container (width < 36rem) {
+  .stepper { flex-direction: column; gap: 0.75rem; }
+  .stepper > li::after { display: none; }
+}
+
+/* Tree view: nested lists of <details> (branches) and links (leaves).
+   Native disclosure: Enter/Space opens; Tab moves. */
+.tree, .tree ul { list-style: none; margin: 0; padding: 0; font-size: var(--text-sm); }
+.tree ul { position: relative; padding-inline-start: 1rem; margin-inline-start: 0.625rem; }
+.tree ul::before { content: ""; position: absolute; inset-block: 0.25rem; inset-inline-start: 0; width: 1px; background: var(--border); }
+.tree :is(summary, a, .tree-leaf) {
+  display: flex; align-items: center; gap: 0.375rem; min-height: 1.875rem; padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-sm); color: inherit; text-decoration: none; cursor: pointer; list-style: none;
+}
+.tree summary::-webkit-details-marker { display: none; }
+.tree summary::before { content: ""; width: 0.375rem; height: 0.375rem; border: solid var(--muted-foreground); border-width: 0 1.5px 1.5px 0; rotate: -45deg; margin-inline: 0.125rem 0.25rem; transition: rotate var(--duration-fast); }
+.tree details[open] > summary::before { rotate: 45deg; }
+.tree a::before, .tree .tree-leaf::before { content: ""; width: 0.375rem; margin-inline: 0.125rem 0.25rem; }
+.tree :is(summary, a):hover { background: var(--accent); }
+.tree a[aria-current="page"] { background: var(--accent); font-weight: 500; }
+.tree svg { width: 1rem; height: 1rem; color: var(--muted-foreground); flex-shrink: 0; }
+@media (pointer: coarse) { .tree :is(summary, a, .tree-leaf) { min-height: var(--touch-target); } }

@@ -1,0 +1,269 @@
+// Behaviour of the v0.3 components, by mouse and keyboard on a desktop and
+// by touch on a phone.
+const { test, expect } = require("@playwright/test");
+const { open, isPhone, engine } = require("./helpers");
+
+const press = (info, loc) => (isPhone(info) ? loc.tap() : loc.click());
+const desktopOnly = (info, why) => test.skip(isPhone(info), why);
+
+test("accordion: one open at a time, natively", async ({ page }, info) => {
+  await open(page, "examples/accordion/accordion.html");
+  const d = page.locator(".accordion > details");
+  await expect(d.nth(0)).toHaveAttribute("open", "");
+  await press(info, d.nth(1).locator("summary"));
+  await expect(d.nth(1)).toHaveAttribute("open", "");
+  await expect(d.nth(0)).not.toHaveAttribute("open", "");
+});
+
+test("toggle and toggle group are form controls", async ({ page }, info) => {
+  await open(page, "examples/toggle/toggle-group.html");
+  const centre = page.locator('input[name="align"][value="c"]');
+  await press(info, centre.locator(".."));
+  await expect(centre).toBeChecked();
+  await expect(page.locator('input[name="align"][value="l"]')).not.toBeChecked();
+});
+
+test("command palette: Ctrl+K opens, typing filters, Enter runs", async ({ page }, info) => {
+  desktopOnly(info, "a keyboard shortcut");
+  await open(page, "examples/command/command.html");
+  await page.keyboard.press("Control+k");
+  const dialog = page.locator("#cmdk");
+  await expect(dialog).toBeVisible();
+  const input = dialog.locator("input");
+  await expect(input).toBeFocused();
+  await input.fill("board");
+  // "homelab" and "melissacameron.net" carry no "board" in their text, the Boards group label does not count
+  await input.fill("melissa");
+  await expect(dialog.locator('[role="option"]:visible')).toHaveCount(1);
+  await expect(dialog.locator('[role="group"]:visible')).toHaveCount(1);
+  await input.fill("zzz");
+  await expect(dialog.locator(".command-empty")).toBeVisible();
+  await input.fill("inbox"); // matched by its keywords
+  await expect(dialog.locator('[role="option"]:visible')).toHaveText(/Waiting on me/);
+  await input.press("Enter");
+  await expect(page).toHaveURL(/#waiting$/);
+  await expect(dialog).toBeHidden();
+});
+
+test("command palette: opened by its button too", async ({ page }, info) => {
+  await open(page, "examples/command/command.html");
+  await press(info, page.locator("#open-command"));
+  await expect(page.locator("#cmdk")).toBeVisible();
+});
+
+test("combobox: filter, arrow, Enter picks; the hidden field gets the value", async ({ page }, info) => {
+  await open(page, "examples/combobox/combobox.html");
+  const input = page.locator("#cb-host");
+  await press(info, input);
+  await input.fill("ma");
+  const list = page.locator(".combobox-list");
+  await expect(list).toBeVisible();
+  await expect(list.locator('[role="option"]:visible')).toHaveCount(2); // mail, matrix
+  if (isPhone(info)) await list.locator('[role="option"]', { hasText: "matrix" }).tap();
+  else { await input.press("ArrowDown"); await input.press("Enter"); }
+  await expect(list).toBeHidden();
+  const want = isPhone(info) ? "matrix" : "matrix";
+  await expect(input).toHaveValue(want);
+  await expect(page.locator('input[type="hidden"][name="host"]')).toHaveValue(want);
+});
+
+test("calendar: arrows move one tab stop; picking fills the input", async ({ page }, info) => {
+  await open(page, "examples/calendar/calendar.html");
+  const day = (d) => page.locator(`button[data-date="${d}"]`);
+  await expect(day("2026-12-18")).toHaveAttribute("tabindex", "0");
+  if (!isPhone(info)) {
+    await day("2026-12-18").focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(day("2026-12-19")).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await expect(day("2026-12-26")).toBeFocused();
+  }
+  await press(info, day("2026-12-22"));
+  await expect(day("2026-12-22")).toHaveAttribute("aria-pressed", "true");
+  await expect(day("2026-12-18")).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator("#cal-day")).toHaveValue("2026-12-22");
+});
+
+test("date picker: the popover calendar fills the field and closes", async ({ page }, info) => {
+  await open(page, "examples/date-picker/date-picker.html");
+  await press(info, page.locator('[popovertarget="dp-pop"]'));
+  const pop = page.locator("#dp-pop");
+  await expect(pop).toBeVisible();
+  await press(info, pop.locator('button[data-date="2026-12-24"]'));
+  await expect(pop).toBeHidden();
+  await expect(page.locator("#dp-due")).toHaveValue("2026-12-24");
+});
+
+test("carousel: next and previous, with its position", async ({ page }, info) => {
+  await open(page, "examples/carousel/carousel.html");
+  const prev = page.locator('[data-carousel="prev"]'), next = page.locator('[data-carousel="next"]');
+  await expect(prev).toBeDisabled();
+  await press(info, next);
+  await expect(page.locator(".carousel-status")).toHaveText(/^2 of 4$/);
+  await expect(prev).toBeEnabled();
+});
+
+test("context menu: right-click opens at the pointer; Shift+F10 at the element", async ({ page }, info) => {
+  desktopOnly(info, "right-click and Shift+F10");
+  await open(page, "examples/context-menu/context-menu.html");
+  const area = page.locator("#ctx-area");
+  const box = await area.boundingBox();
+  await page.mouse.click(box.x + 100, box.y + 30, { button: "right" });
+  const menu = page.locator("#ctx");
+  await expect(menu).toBeVisible();
+  const m = await menu.boundingBox();
+  expect(Math.abs(m.x - (box.x + 100))).toBeLessThan(3);
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await area.focus();
+  await page.keyboard.press("Shift+F10");
+  await expect(menu).toBeVisible();
+  await expect(menu.locator("button").first()).toBeFocused();
+});
+
+test("menubar: arrows move between menus and inside them", async ({ page }, info) => {
+  desktopOnly(info, "keyboard movement");
+  await open(page, "examples/menubar/menubar.html");
+  const file = page.locator('[popovertarget="mb-file"]');
+  await file.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator('[popovertarget="mb-edit"]')).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.locator("#mb-edit")).toBeVisible();
+  await expect(page.locator("#mb-edit button").first()).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.locator("#mb-edit button").nth(1)).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#mb-edit")).toBeHidden();
+  await expect(page.locator("#mb-view")).toBeVisible();
+});
+
+test("resizable: arrow keys move the divider", async ({ page }, info) => {
+  desktopOnly(info, "keyboard; dragging is the same code");
+  await open(page, "examples/resizable/resizable.html");
+  const h = page.locator(".resize-handle").first();
+  const first = page.locator(".resizable").first().locator("section").first();
+  const w0 = (await first.boundingBox()).width;
+  await h.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(h).toHaveAttribute("aria-valuenow", "40");
+  expect((await first.boundingBox()).width).toBeGreaterThan(w0);
+  await page.keyboard.press("End");
+  await expect(h).toHaveAttribute("aria-valuenow", "80");
+});
+
+test("data table: pages, filter, selection, columns", async ({ page }, info) => {
+  await open(page, "examples/data-table/data-table.html");
+  const rows = page.locator("tbody tr:visible");
+  await expect(rows).toHaveCount(5);
+  await expect(page.locator("[data-table-summary]")).toHaveText("1–5 of 8");
+  await press(info, page.locator('[data-table-pages] button[aria-label="Page 2"]'));
+  await expect(rows).toHaveCount(3);
+  await page.locator("input[data-table-filter]").fill("dkim");
+  await expect(rows).toHaveCount(1);
+  await press(info, page.locator("input[data-select-all]"));
+  await expect(page.locator("[data-selected-count]")).toHaveText("1 selected");
+  await page.locator("input[data-table-filter]").fill("");
+  await expect(page.locator("input[data-select-all]")).toHaveJSProperty("indeterminate", true);
+  await press(info, page.locator('[popovertarget="dt-cols"]'));
+  await press(info, page.locator('input[data-column="3"]'));
+  await expect(page.locator("thead th").nth(3)).toBeHidden();
+});
+
+test("tag input: Enter adds, Backspace removes, each posts", async ({ page }, info) => {
+  await open(page, "examples/tags/tags.html");
+  const input = page.locator("#tg-in");
+  await input.fill("zfs");
+  await input.press("Enter");
+  await expect(page.locator(".tag")).toHaveCount(3);
+  await expect(page.locator('input[type="hidden"][name="labels"][value="zfs"]')).toHaveCount(1);
+  await expect(input).not.toHaveAttribute("name", /.+/);
+  await input.press("Backspace");
+  await expect(page.locator(".tag")).toHaveCount(2);
+  await press(info, page.locator('.tag button[aria-label="Remove nixos"]'));
+  await expect(page.locator(".tag")).toHaveCount(1);
+});
+
+test("kanban: keyboard pick up, move, drop; WIP follows", async ({ page }, info) => {
+  desktopOnly(info, "the keyboard path; touch uses the Move form");
+  await open(page, "examples/kanban/swimlanes.html");
+  const wip = page.locator('.kanban-wip[data-column="working"]');
+  await expect(wip).toHaveText("4 / 3");
+  await expect(wip).toHaveAttribute("data-over", "");
+  const card = page.locator('.kanban-card[data-id="k1"]');
+  await card.focus();
+  await page.keyboard.press("Space");
+  await expect(card).toHaveAttribute("data-grabbed", "");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Space");
+  await expect(page.locator('[data-lane="bruce"] .kanban-cell[data-column="working"] .kanban-card[data-id="k1"]')).toHaveCount(1);
+  await expect(wip).toHaveText("5 / 3");
+  await expect(card).toBeFocused();
+  // Escape puts it back
+  await page.keyboard.press("Space");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Escape");
+  await expect(page.locator('[data-lane="bruce"] .kanban-cell[data-column="working"] .kanban-card[data-id="k1"]')).toHaveCount(1);
+});
+
+test("kanban: drag and drop", async ({ page }, info) => {
+  desktopOnly(info, "mouse drag");
+  test.skip(engine(info) === "webkit", "Playwright's WebKit does not deliver HTML drag and drop");
+  await open(page, "examples/kanban/swimlanes.html");
+  await page.locator('.kanban-card[data-id="k5"]').dragTo(page.locator('[data-lane="melissa"] .kanban-cell[data-column="review"]'));
+  await expect(page.locator('[data-lane="melissa"] .kanban-cell[data-column="review"] .kanban-card[data-id="k5"]')).toHaveCount(1);
+  await expect(page.locator('.kanban-wip[data-column="review"]')).toHaveText("3 / 2");
+});
+
+test("kanban: the Move form is there for touch and no-script", async ({ page }) => {
+  await open(page, "examples/kanban/swimlanes.html");
+  await expect(page.locator('.kanban-card[data-id="k1"] form.kanban-move select')).toHaveValue("todo|bruce");
+});
+
+test("sidebar: collapses to icons and remembers", async ({ page }, info) => {
+  desktopOnly(info, "the sidebar is a drawer on a phone");
+  await open(page, "examples/sidebar/sidebar.html");
+  const nav = page.locator("#app-nav");
+  expect((await nav.boundingBox()).width).toBeGreaterThan(200);
+  await page.locator("[data-sidebar-toggle]").click();
+  await expect(page.locator(".app")).toHaveAttribute("data-sidebar", "icons");
+  await expect(page.locator("[data-sidebar-toggle]")).toHaveAttribute("aria-pressed", "true");
+  expect((await nav.boundingBox()).width).toBeLessThan(64);
+  await expect(nav.locator('a[aria-current="page"]')).toHaveAttribute("title", /Waiting on me/);
+  await page.reload();
+  await expect(page.locator(".app")).toHaveAttribute("data-sidebar", "icons");
+});
+
+test("sidebar: a drawer on a phone, with nested groups", async ({ page }, info) => {
+  test.skip(!isPhone(info), "phone layout");
+  await open(page, "examples/sidebar/sidebar.html");
+  await page.locator(".app-menu").tap();
+  await expect(page.locator("#app-nav")).toBeVisible();
+  await expect(page.locator("#app-nav details")).toHaveAttribute("open", "");
+});
+
+test("hover card: on hover, and stays while the pointer is in it", async ({ page }, info) => {
+  desktopOnly(info, "hover");
+  await open(page, "examples/hover-card/hover-card.html");
+  await page.locator("#hc-link").hover();
+  const card = page.locator("#hc-bruce");
+  await expect(card).toBeVisible();
+  await card.hover();
+  await page.waitForTimeout(400);
+  await expect(card).toBeVisible();
+  await page.mouse.move(5, 600);
+  await expect(card).toBeHidden();
+});
+
+test("dropzone: lists the chosen files", async ({ page }) => {
+  await open(page, "examples/upload/dropzone.html");
+  await page.locator('.dropzone input[type="file"]').setInputFiles([{ name: "pbs-journal.txt", mimeType: "text/plain", buffer: Buffer.from("x".repeat(2048)) }]);
+  await expect(page.locator("#dz-files li")).toHaveText(/pbs-journal\.txt\s*2 KB/);
+});
+
+test("alert dialog: focus on the safe choice", async ({ page }, info) => {
+  await open(page, "examples/dialog/alert-dialog.html");
+  await press(info, page.locator("#open-alert"));
+  await expect(page.locator("#confirm-delete")).toBeVisible();
+  await expect(page.locator('#confirm-delete button:has-text("Cancel")')).toBeFocused();
+});

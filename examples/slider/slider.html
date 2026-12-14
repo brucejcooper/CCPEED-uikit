@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Slider: Slider · CCPEED-uikit</title>
+<meta name="description" content="<input type="range"> with its value in an <output>.">
+<meta name="ccp-component" content="Slider">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<div class="stack center" data-width="narrow">
+  <div class="slider-field"><label for="sl-1">Budget per task</label><output for="sl-1" id="sl-1-out">$2.00</output><input id="sl-1" type="range" min="0" max="10" step="0.5" value="2" aria-describedby="sl-1-out"></div>
+  <div class="slider-field"><label for="sl-2">Turns before asking</label><output for="sl-2">20</output><input id="sl-2" type="range" min="5" max="50" value="20"></div>
+  <div class="slider-field"><label for="sl-3">Disabled</label><output for="sl-3">3</output><input id="sl-3" type="range" min="0" max="10" value="3" disabled></div>
+</div>
+</body>
+</html>

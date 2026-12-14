@@ -1,4 +1,4 @@
-// Desktop hover tooltips. An element with data-tooltip="id" shows the
+// Desktop hover tooltips and hover cards. An element with data-tooltip="id" shows the
 // popover="manual" with that id on hover (after a short delay) and on
 // keyboard focus, and hides it on leave, blur or Escape; only where there
 // is a mouse: (hover: hover) and (pointer: fine). Touch gets no tooltip;
@@ -46,13 +46,19 @@ document.addEventListener("pointerover", (e) => {
   const el = e.target.closest("[data-tooltip]");
   if (el) show(el, 400);
 });
+// A hover card (.hover-card) stays open while the pointer is over it.
 document.addEventListener("pointerout", (e) => {
-  const el = e.target.closest("[data-tooltip]");
-  if (el && !el.contains(e.relatedTarget)) hide();
+  const el = e.target.closest("[data-tooltip], .hover-card:popover-open");
+  if (!el || el.contains(e.relatedTarget)) return;
+  const to = e.relatedTarget instanceof Element ? e.relatedTarget : null;
+  if (shown?.matches(".hover-card") && (to?.closest(".hover-card") === shown || to?.closest("[data-tooltip]")?.dataset.tooltip === shown.id)) return;
+  if (shown?.matches(".hover-card")) { clearTimeout(timer); timer = setTimeout(hide, 200); return; }
+  hide();
 });
+document.addEventListener("pointerover", (e) => { if (shown?.matches(".hover-card") && e.target.closest?.(".hover-card") === shown) clearTimeout(timer); });
 document.addEventListener("focusin", (e) => {
   const el = e.target.closest("[data-tooltip]");
   if (el && el.matches(":focus-visible")) show(el, 0);
 });
-document.addEventListener("focusout", (e) => { if (e.target.closest("[data-tooltip]")) hide(); });
+document.addEventListener("focusout", (e) => { if (e.target.closest("[data-tooltip]") && !(shown?.matches(".hover-card") && shown.contains(e.relatedTarget))) hide(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });

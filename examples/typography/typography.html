@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Typography: Prose · CCPEED-uikit</title>
+<meta name="description" content="Long text in <article class="prose">: headings, a lead, lists, quotes, code, tables, links.">
+<meta name="ccp-component" content="Typography">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<article class="prose center">
+  <h1>Running agents safely</h1>
+  <p class="lead">Every task gets its own VM, its own credentials, and a person who decides what it may touch.</p>
+  <h2>The boundary</h2>
+  <p>An agent can read what its task needs. To change anything outside its VM it asks, and the request says <strong>what</strong>, <strong>where</strong> and <strong>why</strong>. See <a href="#">the design</a>.</p>
+  <blockquote><p>A grant that nobody remembers giving is a grant nobody can revoke.</p></blockquote>
+  <h3>What a request holds</h3>
+  <ul><li>The command, exactly as it will run.</li><li>The host and the user it runs as.</li><li>How long the grant lasts.</li></ul>
+  <p>Grants are checked by the broker, not the agent: <code>broker check --task t-01</code>.</p>
+  <table><thead><tr><th>Risk</th><th>Decided by</th></tr></thead><tbody><tr><td>Low</td><td>A rule</td></tr><tr><td>High</td><td>A person, with a passkey</td></tr></tbody></table>
+  <p class="small muted">Last changed 14 December 2026.</p>
+</article>
+</body>
+</html>

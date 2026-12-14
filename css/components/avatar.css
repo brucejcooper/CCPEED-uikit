@@ -1,0 +1,36 @@
+/*
+ * Avatar: an image, or initials when there is none (or it fails: put the
+ * initials in the element and the <img> over them). Sizes sm, (md), lg, xl.
+ * A status dot with data-status=online|busy|away|offline (say it in words
+ * too: the alt text or an sr-only span). A group overlaps them.
+ *   <span class="avatar"><img src="…" alt="Bruce Cooper"></span>
+ *   <span class="avatar" role="img" aria-label="Bruce Cooper">BC</span>
+ *   <span class="avatar-group"><span class="avatar">…</span>…<span class="avatar" data-more>+3</span></span>
+ */
+.avatar {
+  --size: 2rem;
+  position: relative; display: inline-grid; place-items: center; flex-shrink: 0;
+  width: var(--size); height: var(--size); border-radius: 50%;
+  background: var(--muted); color: var(--muted-foreground);
+  font-size: calc(var(--size) * 0.38); font-weight: 500; line-height: 1; text-transform: uppercase;
+  user-select: none;
+}
+.avatar > img { grid-area: 1 / 1; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.avatar[data-size="sm"] { --size: 1.5rem; }
+.avatar[data-size="lg"] { --size: 2.5rem; }
+.avatar[data-size="xl"] { --size: 4rem; }
+.avatar[data-shape="square"] { border-radius: var(--radius-md); }
+.avatar[data-status]::after {
+  content: ""; position: absolute; inset-inline-end: 0; inset-block-end: 0;
+  width: max(0.5rem, calc(var(--size) * 0.28)); height: max(0.5rem, calc(var(--size) * 0.28));
+  border-radius: 50%; box-shadow: 0 0 0 2px var(--background);
+  background: var(--muted-foreground);
+}
+.avatar[data-status="online"]::after { background: var(--success); }
+.avatar[data-status="busy"]::after { background: var(--destructive); }
+.avatar[data-status="away"]::after { background: var(--warning); }
+.avatar[data-status="offline"]::after { background: var(--background); box-shadow: 0 0 0 2px var(--background), inset 0 0 0 1.5px var(--muted-foreground); }
+.avatar-group { display: inline-flex; flex-direction: row-reverse; justify-content: flex-end; }
+.avatar-group > .avatar { box-shadow: 0 0 0 2px var(--background); }
+.avatar-group > .avatar + .avatar { margin-inline-end: calc(var(--size) * -0.25); }
+.avatar[data-more] { background: var(--secondary); color: var(--secondary-foreground); text-transform: none; }

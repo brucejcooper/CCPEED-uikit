@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Label: Label · CCPEED-uikit</title>
+<meta name="description" content="Every control has a <label>: for= or wrapping; required and optional said in words.">
+<meta name="ccp-component" content="Label">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<form class="stack center" data-width="narrow">
+  <div class="field"><label for="lb-1">Name <span class="muted">(required)</span></label><input id="lb-1" required></div>
+  <div class="field"><label for="lb-2">Note <span class="muted">(optional)</span></label><input id="lb-2"></div>
+  <label class="cluster"><input type="checkbox"> Wrapping label</label>
+</form>
+</body>
+</html>

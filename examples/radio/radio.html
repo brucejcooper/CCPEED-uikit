@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Radio group: Radio group and choice cards · CCPEED-uikit</title>
+<meta name="description" content="A fieldset of radios, and the same choice as cards: the whole card is the target; checked shows by a stronger border and the control.">
+<meta name="ccp-component" content="Radio group">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<form class="stack center" data-width="narrow">
+  <fieldset class="radio-group"><legend>Risk</legend>
+    <label><input type="radio" name="risk" value="low" checked> Low: read-only</label>
+    <label><input type="radio" name="risk" value="medium"> Medium: changes a service</label>
+    <label><input type="radio" name="risk" value="high"> High: root, or mail stops</label>
+  </fieldset>
+  <fieldset class="radio-group"><legend>VM size</legend>
+  <div class="choice-cards">
+    <label class="choice-card"><input type="radio" name="vm" value="s" checked><span><strong>Small</strong><span>2 vCPU, 4 GB</span></span></label>
+    <label class="choice-card"><input type="radio" name="vm" value="m"><span><strong>Medium</strong><span>4 vCPU, 8 GB</span></span></label>
+    <label class="choice-card"><input type="radio" name="vm" value="l"><span><strong>Large</strong><span>8 vCPU, 16 GB</span></span></label>
+  </div></fieldset>
+</form>
+</body>
+</html>

@@ -20,3 +20,7 @@
   animation: ccp-spin 0.7s linear infinite;
 }
 @keyframes ccp-spin { to { rotate: 1turn; } }
+.spinner[data-size="sm"] { width: 0.75rem; height: 0.75rem; border-width: 1.5px; }
+.spinner[data-size="lg"] { width: 1.5rem; height: 1.5rem; }
+.spinner[data-size="xl"] { width: 2.5rem; height: 2.5rem; border-width: 3px; }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }

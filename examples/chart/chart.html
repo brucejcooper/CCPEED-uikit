@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Chart: Bar, line and bar list · CCPEED-uikit</title>
+<meta name="description" content="Charts without a library: server-rendered SVG (geometry in attributes, colour from the tokens), each with a text alternative, and a bar list of native <meter>s.">
+<meta name="ccp-component" content="Chart">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<div class="grid" data-min="lg">
+  <figure class="chart card"><figcaption>Tasks per day</figcaption>
+    <svg viewBox="0 0 320 160" role="img" aria-labelledby="bc-desc"><desc id="bc-desc">Tasks per day, Monday to Sunday: 3, 5, 2, 6, 4, 1, 2.</desc>
+      <g class="grid"><line x1="24" x2="320" y1="10" y2="10"/><line x1="24" x2="320" y1="53" y2="53"/><line x1="24" x2="320" y1="97" y2="97"/><line x1="24" x2="320" y1="140" y2="140"/></g>
+      <g class="axis"><text x="0" y="14">6</text><text x="0" y="57">4</text><text x="0" y="101">2</text><text x="0" y="144">0</text></g>
+      <rect class="bar" x="34" y="75" width="28" height="65" rx="3"/><rect class="bar" x="76" y="32" width="28" height="108" rx="3"/><rect class="bar" x="118" y="97" width="28" height="43" rx="3"/><rect class="bar" x="160" y="10" width="28" height="130" rx="3"/><rect class="bar" x="202" y="53" width="28" height="87" rx="3"/><rect class="bar" x="244" y="118" width="28" height="22" rx="3"/><rect class="bar" x="286" y="97" width="28" height="43" rx="3"/>
+      <g class="axis"><text x="40" y="156">Mon</text><text x="82" y="156">Tue</text><text x="124" y="156">Wed</text><text x="166" y="156">Thu</text><text x="209" y="156">Fri</text><text x="252" y="156">Sat</text><text x="292" y="156">Sun</text></g>
+    </svg></figure>
+  <figure class="chart card"><figcaption>Spend this week</figcaption>
+    <svg viewBox="0 0 320 160" role="img" aria-labelledby="lc-desc"><desc id="lc-desc">Spend per day rising from $0.80 on Monday to $4.10 on Sunday.</desc>
+      <g class="grid"><line x1="0" x2="320" y1="20" y2="20"/><line x1="0" x2="320" y1="80" y2="80"/><line x1="0" x2="320" y1="140" y2="140"/></g>
+      <path class="area" d="M0 130 L53 120 L107 124 L160 96 L213 100 L267 62 L320 34 L320 140 L0 140 Z"/>
+      <polyline class="line" points="0,130 53,120 107,124 160,96 213,100 267,62 320,34"/>
+      <circle class="dot" cx="320" cy="34" r="3.5"/>
+    </svg></figure>
+  <figure class="chart card"><figcaption>Time by host</figcaption>
+    <div class="bar-list"><span>mail</span><meter min="0" max="100" value="80" aria-label="mail: 48 minutes">80</meter><span>48 min</span><span>runner</span><meter min="0" max="100" value="45" aria-label="runner: 27 minutes">45</meter><span>27 min</span><span>agents</span><meter min="0" max="100" value="20" aria-label="agents: 12 minutes">20</meter><span>12 min</span></div>
+  </figure>
+</div>
+</body>
+</html>

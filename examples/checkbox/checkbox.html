@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Checkbox: Checkbox · CCPEED-uikit</title>
+<meta name="description" content="Native checkboxes: with a label and description, checked, indeterminate-looking groups, disabled.">
+<meta name="ccp-component" content="Checkbox">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<fieldset class="radio-group center" data-width="narrow">
+  <legend>Notify me</legend>
+  <label><input type="checkbox" name="n" value="ask" checked> When an agent asks a question</label>
+  <label><input type="checkbox" name="n" value="done" checked> When a task finishes</label>
+  <label><input type="checkbox" name="n" value="grant"> When a grant is used</label>
+  <label><input type="checkbox" disabled> When the scheduler restarts (always on)</label>
+</fieldset>
+</body>
+</html>

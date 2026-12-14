@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Diff view: Diff · CCPEED-uikit</title>
+<meta name="description" content="A unified diff, server-rendered: each line marked +, - or space (not only by colour), hunks muted, the file and its counts above.">
+<meta name="ccp-component" content="Diff view">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<figure class="diff">
+  <figcaption>hosts/mail/postfix.nix <span class="diff-stat">+2 −1</span></figcaption>
+  <pre tabindex="0" aria-label="Changes to hosts/mail/postfix.nix"><span data-op="hunk">@@ -12,6 +12,7 @@ services.postfix = {</span>
+<span data-op="ctx">   enable = true;</span>
+<span data-op="ctx">   hostname = "mail.8bitcloud.com";</span>
+<span data-op="del">-  relayHost = "email-smtp.us-east-1.amazonaws.com";</span>
+<span data-op="add">+  relayHost = "email-smtp.ap-southeast-2.amazonaws.com";</span>
+<span data-op="add">+  relayPort = 587;</span>
+<span data-op="ctx">   config.smtp_tls_security_level = "encrypt";</span></pre>
+</figure>
+</body>
+</html>

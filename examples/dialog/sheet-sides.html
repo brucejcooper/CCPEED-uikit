@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Sheet: Every side · CCPEED-uikit</title>
+<meta name="description" content="A sheet from each edge: data-side="top", "right" (the default), "bottom" or "left".">
+<meta name="ccp-component" content="Sheet">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<div class="cluster">
+  <button type="button" commandfor="s-top" command="show-modal">Top</button>
+  <button type="button" commandfor="s-right" command="show-modal">Right</button>
+  <button type="button" commandfor="s-bottom" command="show-modal">Bottom</button>
+  <button type="button" commandfor="s-left" command="show-modal">Left</button>
+</div>
+<dialog id="s-top" class="sheet" data-side="top" closedby="any" aria-label="Top sheet"><div><h2>From the top</h2><p class="muted">Search, or a notice.</p><div class="actions"><button type="button" commandfor="s-top" command="close">Close</button></div></div></dialog>
+<dialog id="s-right" class="sheet" data-side="right" closedby="any" aria-label="Right sheet"><div><h2>From the right</h2><p class="muted">Detail beside the page.</p><div class="actions"><button type="button" commandfor="s-right" command="close">Close</button></div></div></dialog>
+<dialog id="s-bottom" class="sheet" data-side="bottom" closedby="any" aria-label="Bottom sheet"><div><h2>From the bottom</h2><p class="muted">The phone's panel.</p><div class="actions"><button type="button" commandfor="s-bottom" command="close">Close</button></div></div></dialog>
+<dialog id="s-left" class="sheet" data-side="left" closedby="any" aria-label="Left sheet"><div><h2>From the left</h2><p class="muted">Navigation.</p><div class="actions"><button type="button" commandfor="s-left" command="close">Close</button></div></div></dialog>
+</body>
+</html>

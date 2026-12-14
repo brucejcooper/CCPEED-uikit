@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Stepper: Stepper · CCPEED-uikit</title>
+<meta name="description" content="Steps of a process as an ordered list: done, the current one (aria-current="step"), and to come. Vertical in a narrow container.">
+<meta name="ccp-component" content="Stepper">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<div class="cq stack" data-gap="xl">
+  <ol class="stepper" aria-label="Deploy"><li data-state="done"><span>Build</span></li><li data-state="done"><span>Switch</span></li><li aria-current="step"><span>Health check</span></li><li><span>Release</span></li></ol>
+  <ol class="stepper" data-orientation="vertical" aria-label="Set up a board"><li data-state="done"><span>Name it</span></li><li aria-current="step"><span>Connect its repository</span></li><li><span>Invite people</span></li></ol>
+</div>
+</body>
+</html>

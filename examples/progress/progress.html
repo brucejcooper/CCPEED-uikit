@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Progress: Progress and meter · CCPEED-uikit</title>
+<meta name="description" content="The native <progress> (with a value, and indeterminate) and <meter> (a measure in a range, coloured by its optimum).">
+<meta name="ccp-component" content="Progress">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<div class="stack center" data-width="narrow">
+  <div><div class="progress-label"><label for="pr-1">Uploading report.pdf</label><span>40%</span></div><progress id="pr-1" max="100" value="40">40%</progress></div>
+  <div><div class="progress-label"><label for="pr-2">Starting the VM</label><span>…</span></div><progress id="pr-2">Starting</progress></div>
+  <div><div class="progress-label"><label for="me-1">Disk on tank2</label><span>62%</span></div><meter id="me-1" min="0" max="100" low="70" high="90" optimum="20" value="62">62%</meter></div>
+  <div><div class="progress-label"><label for="me-2">Budget used</label><span>94%</span></div><meter id="me-2" min="0" max="100" low="70" high="90" optimum="20" value="94">94%</meter></div>
+</div>
+</body>
+</html>

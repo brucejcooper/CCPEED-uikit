@@ -1,0 +1,37 @@
+/*
+ * Accordion and collapsible: <details>. Exclusive accordions share a name
+ * (<details name="faq">): the browser closes the others. No script.
+ *   <div class="accordion"><details name="faq"><summary>Question</summary><div>Answer</div></details>…</div>
+ *   <details class="collapsible"><summary>Show 3 more</summary>…</details>
+ */
+.accordion { display: flex; flex-direction: column; border-block: 1px solid var(--border); }
+.accordion > details + details { border-top: 1px solid var(--border); }
+:is(.accordion > details, details.collapsible) > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem 0; cursor: pointer; list-style: none;
+  font-size: var(--text-sm); font-weight: 500;
+  border-radius: var(--radius-sm);
+}
+details.collapsible > summary { padding: 0.5rem 0; justify-content: flex-start; gap: 0.5rem; }
+:is(.accordion > details, details.collapsible) > summary::-webkit-details-marker { display: none; }
+:is(.accordion > details, details.collapsible) > summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+:is(.accordion > details, details.collapsible) > summary::after {
+  content: ""; flex-shrink: 0; width: 0.5rem; height: 0.5rem; margin-inline: 0.25rem;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -0.125rem;
+  color: var(--muted-foreground); transition: rotate var(--duration-normal), translate var(--duration-normal);
+}
+details.collapsible > summary::after { order: -1; rotate: -45deg; translate: 0 0; }
+:is(.accordion > details, details.collapsible)[open] > summary::after { rotate: 225deg; translate: 0 0.125rem; }
+details.collapsible[open] > summary::after { rotate: 45deg; translate: 0 -0.125rem; }
+.accordion > details > :not(summary) { padding-bottom: 1rem; font-size: var(--text-sm); }
+details.collapsible > :not(summary) { padding-block: 0.25rem 0.5rem; }
+@media (pointer: coarse) { :is(.accordion > details, details.collapsible) > summary { min-height: var(--touch-target); } }
+/* The open/close animates where ::details-content and interpolate-size exist. */
+@supports (interpolate-size: allow-keywords) {
+  :is(.accordion > details, details.collapsible) { interpolate-size: allow-keywords; }
+  :is(.accordion > details, details.collapsible)::details-content {
+    block-size: 0; overflow: clip;
+    transition: block-size var(--duration-normal), content-visibility var(--duration-normal) allow-discrete;
+  }
+  :is(.accordion > details, details.collapsible)[open]::details-content { block-size: auto; }
+}

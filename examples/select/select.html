@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Select: Select · CCPEED-uikit</title>
+<meta name="description" content="The native <select>, styled (and the customisable base-select where the browser has it); single, with groups, and disabled.">
+<meta name="ccp-component" content="Select">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<div class="stack center" data-width="narrow">
+  <div class="field"><label for="se-b">Board</label><select id="se-b"><option>homelab</option><option>melissacameron.net</option><option>CCPEED-uikit</option></select></div>
+  <div class="field"><label for="se-h">Host</label><select id="se-h"><optgroup label="Web"><option>caddy</option><option>wordpress</option></optgroup><optgroup label="Data"><option>fileserver</option><option>mail</option></optgroup></select></div>
+  <div class="field"><label for="se-d">Model</label><select id="se-d" disabled><option>claude-opus-5-5</option></select></div>
+</div>
+</body>
+</html>

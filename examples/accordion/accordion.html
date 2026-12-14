@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Accordion: Accordion · CCPEED-uikit</title>
+<meta name="description" content="Stacked <details> sharing a name, so opening one closes the others. No script; the open and close animate where the browser can.">
+<meta name="ccp-component" content="Accordion">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<div class="accordion center" data-width="narrow">
+  <details name="faq" open><summary>What does an agent run as?</summary><div><p>Its own VM, as an unprivileged user, with only the grants the task has been given.</p></div></details>
+  <details name="faq"><summary>Can it touch production?</summary><div><p>Only through an approval: what, where and why, decided by a person.</p></div></details>
+  <details name="faq"><summary>What happens when it finishes?</summary><div><p>It says so and waits. Close accepts the work and destroys its VM; a reply sends it back.</p></div></details>
+</div>
+</body>
+</html>

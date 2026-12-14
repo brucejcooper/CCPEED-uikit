@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Timeline: Activity feed · CCPEED-uikit</title>
+<meta name="description" content="An ordered list of what happened, newest last: a marker (an icon, or a state dot), a title with its time, and detail.">
+<meta name="ccp-component" content="Timeline">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<ol class="timeline center" data-width="narrow">
+  <li><span class="timeline-marker"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div class="timeline-title">Raised by Bruce <ccp-time><time datetime="2026-12-14T01:30:00Z">09:30</time></ccp-time></div><div class="timeline-body">Why did the nightly backup report not arrive?</div></li>
+  <li><span class="timeline-marker" data-state="working"></span><div class="timeline-title">Working <ccp-time><time datetime="2026-12-14T01:31:00Z">09:31</time></ccp-time></div><div class="timeline-body">Run 1 started on a fresh VM.</div></li>
+  <li><span class="timeline-marker"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg></span><div class="timeline-title">Read PBS's journal <ccp-time><time datetime="2026-12-14T01:35:00Z">09:35</time></ccp-time></div><div class="timeline-body"><code>journalctl -u proxmox-backup</code></div></li>
+  <li><span class="timeline-marker" data-state="needs-input"></span><div class="timeline-title">Asked a question <ccp-time><time datetime="2026-12-14T01:44:00Z">09:44</time></ccp-time></div><div class="timeline-body">PBS's job e-mail, or the weekly summary?</div></li>
+</ol>
+</body>
+</html>

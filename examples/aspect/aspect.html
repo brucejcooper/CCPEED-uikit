@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Aspect ratio: Aspect ratio · CCPEED-uikit</title>
+<meta name="description" content="A box of a fixed shape (data-ratio 16/9 by default, 4/3, 1/1, 3/4, 21/9); its image or video covers it.">
+<meta name="ccp-component" content="Aspect ratio">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<div class="grid" data-min="sm">
+  <figure class="stack" data-gap="xs"><div class="aspect"><svg viewBox="0 0 160 90" role="img" aria-label="A 16 by 9 placeholder"><rect width="160" height="90" fill="currentColor" opacity="0.08"/><path d="M0 70l40-30 30 20 40-35 50 45v20H0z" fill="currentColor" opacity="0.15"/></svg></div><figcaption class="muted text-sm">16/9</figcaption></figure>
+  <figure class="stack" data-gap="xs"><div class="aspect" data-ratio="4/3"><svg viewBox="0 0 120 90" role="img" aria-label="A 4 by 3 placeholder"><rect width="120" height="90" fill="currentColor" opacity="0.08"/><circle cx="40" cy="35" r="12" fill="currentColor" opacity="0.15"/></svg></div><figcaption class="muted text-sm">4/3</figcaption></figure>
+  <figure class="stack" data-gap="xs"><div class="aspect" data-ratio="1/1"><svg viewBox="0 0 90 90" role="img" aria-label="A square placeholder"><rect width="90" height="90" fill="currentColor" opacity="0.08"/></svg></div><figcaption class="muted text-sm">1/1</figcaption></figure>
+</div>
+</body>
+</html>

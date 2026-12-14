@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Input OTP: One-time code · CCPEED-uikit</title>
+<meta name="description" content="One real input (autocomplete="one-time-code", inputmode numeric) drawn as six boxes, so paste, autofill and SMS codes just work.">
+<meta name="ccp-component" content="Input OTP">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<form class="stack center" data-width="narrow">
+  <div class="field"><label for="otp">Code from your authenticator</label><input id="otp" class="otp" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" value="4821"><p>6 digits.</p></div>
+  <button data-variant="primary">Verify</button>
+</form>
+</body>
+</html>
