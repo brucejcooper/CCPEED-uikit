@@ -1,0 +1,35 @@
+{{template "head" .}}
+<div class="center stack" data-gap="xl">
+  <section class="stack">
+    <p class="lede">The Cooper Cameron Partnership for Enacting Exciting Design: a native-first, framework-agnostic design system. Plain CSS in cascade layers on the browser's own elements, shadcn/ui's tokens and look, and a few light-DOM custom elements where the platform falls short. No framework, no shadow DOM, no CDN; it works under <code>script-src 'self'; style-src 'self'</code>.</p>
+    <div class="actions"><a class="btn" data-variant="primary" href="examples/aae/index.html">See the mockups</a><a class="btn" href="components/shell.html">Start with the shell</a></div>
+  </section>
+
+  <section class="stack">
+    <h2>Use it</h2>
+    <figure class="code"><figcaption>html</figcaption><pre><code>&lt;link rel="stylesheet" href="/ui/v0/ccpeed.css"&gt;
+&lt;script type="module" src="/ui/v0/js/ccpeed.js"&gt;&lt;/script&gt;</code></pre></figure>
+    <p>From Go: <code>import uikit "git.8bitcloud.com/bruce/CCPEED-uikit"</code>, then <code>mux.Handle("/ui/v0/", http.StripPrefix("/ui/v0", uikit.Handler()))</code>. From Nix: the flake's <code>packages.default</code> is <code>dist/</code>.</p>
+  </section>
+
+  <section class="stack">
+    <h2>Components</h2>
+    <div class="grid" data-min="sm">{{range .Components}}
+      <a class="card" data-size="sm" href="components/{{.Slug}}.html"><header><h3>{{.Name}}</h3><p>{{(index .Examples 0).Description}}</p></header></a>{{end}}
+    </div>
+  </section>
+
+  <section class="stack">
+    <h2>Tokens</h2>
+    <p class="muted">shadcn/ui's names, so its themes and agents' habits carry over. The source is DTCG JSON in <code>tokens/</code>; <a href="dist/tokens.json">tokens.json</a> is the flat list for agents.</p>
+    <div class="table-wrap" data-stack>
+    <table>
+      <thead><tr><th>Token</th><th>Light</th><th>Dark</th><th>Use</th></tr></thead>
+      <tbody>{{range .Tokens}}{{if eq .Type "color"}}
+        <tr><td data-label="Token"><span class="swatch {{swatch .Name}}" aria-hidden="true"></span><code>{{.Name}}</code></td><td data-label="Light"><code class="text-xs">{{.Light}}</code></td><td data-label="Dark"><code class="text-xs">{{.Dark}}</code></td><td data-label="Use" class="muted">{{.Description}}</td></tr>{{end}}{{end}}
+      </tbody>
+    </table>
+    </div>
+  </section>
+</div>
+{{template "foot" .}}

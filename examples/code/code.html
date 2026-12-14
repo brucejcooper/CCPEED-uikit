@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Code: Code block with copy · CCPEED-uikit</title>
+<meta name="description" content="A code block with a copy button (ccp-copy). Highlighting, if any, comes from Go (Chroma's classes), never inline styles.">
+<meta name="ccp-component" content="Code">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<figure class="code">
+  <figcaption>bash <ccp-copy for="cmd"><button type="button" data-size="icon-sm" data-variant="ghost" aria-label="Copy the command" data-tooltip="tip-cc" id="copy-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button></ccp-copy></figcaption>
+  <pre id="cmd"><code>journalctl -u backup --since yesterday --no-pager | tail -n 50</code></pre>
+</figure>
+<div popover="manual" id="tip-cc" class="tooltip" role="tooltip">Copy</div>
+<p class="mt-2">Inline: run <code>scripts/build.sh</code>, then press <kbd>?</kbd>.</p>
+</body>
+</html>

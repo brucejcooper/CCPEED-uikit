@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Mockup: A task's conversation · CCPEED-uikit</title>
+<meta name="description" content="A task: the agent's text streaming in, a tool call collapsed, a question waiting for an answer in place, and the composer. Facts and measures beside it on a wide screen, in a sheet on a phone.">
+<meta name="ccp-component" content="Mockup">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="mockup">
+<div class="app">
+  <a class="skip-link btn" href="#main">Skip to content</a>
+  <nav popover id="app-nav" class="app-nav" aria-label="Main">
+    <header><svg class="logo" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> <span>Agents</span></header>
+    <section>
+      <ul>
+        <li><a href="waiting.html" data-shortcut="w"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></svg> <span>Waiting on me</span> <span class="badge" data-state="needs-input">3</span></a></li>
+      </ul>
+    </section>
+    <section>
+      <h3>Boards</h3>
+      <ul>
+        <li><a href="tasks.html" data-shortcut="t"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg> <span>homelab</span> <span class="count">6</span></a></li>
+        <li><a href="board.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg> <span>homelab as a board</span></a></li>
+        <li><a href="tasks.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg> <span>melissacameron.net</span> <span class="count">1</span></a></li>
+      </ul>
+    </section>
+    <section>
+      <h3>Recent</h3>
+      <ul>
+        <li><a href="task.html" aria-current="page"><span class="badge" data-state="needs-input"><span class="sr-only">Needs input</span></span> <span>Why did the nightly backup report not arrive?</span></a></li>
+        <li><a href="finished.html"><span class="badge" data-state="needs-input"><span class="sr-only">Needs input</span></span> <span>Add a DNS record for wp.8bitcloud.com</span></a></li>
+        <li><a href="tasks.html"><span class="badge" data-state="working"><span class="sr-only">Working</span></span> <span>Rotate the mail relay's DKIM key</span></a></li>
+      </ul>
+    </section>
+    <footer>
+      <ul>
+        <li><button type="button" commandfor="shortcuts" command="show-modal" class="only-keyboard"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg> <span>Keyboard shortcuts</span> <kbd>?</kbd></button></li>
+        <li><a href="signin.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg> <span>Bruce · Sign out</span></a></li>
+      </ul>
+    </footer>
+  </nav>
+  <header class="app-header">
+    <button type="button" class="app-menu" data-variant="ghost" data-size="icon" commandfor="app-nav" command="toggle-popover" aria-label="Open navigation"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <h1>Why did the nightly backup report not arrive?</h1>
+    <div class="app-actions"><span class="badge" data-state="needs-input">Needs input</span><button type="button" class="only-narrow" data-variant="ghost" data-size="icon" commandfor="facts" command="show-modal" aria-label="Facts and measures"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg></button><button type="button" data-variant="ghost" data-size="icon" popovertarget="task-menu" aria-label="Task actions" data-tooltip="tip-actions"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+<div popover="manual" id="tip-actions" class="tooltip" role="tooltip">Task actions</div>
+<div popover id="task-menu" class="menu" data-align="end">
+  <div class="menu-label">t-01JF3K2Q8ZB7</div>
+  <ccp-copy value="t-01JF3K2Q8ZB7"><button type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg> Copy the id</button></ccp-copy>
+  <a href="#">Crossings and grants</a>
+  <hr>
+  <button type="button" data-variant="destructive" commandfor="abandon" command="show-modal">Abandon…</button>
+</div>
+<dialog id="abandon" aria-labelledby="abandon-title" closedby="any">
+  <form method="post" action="/t/t-01JF3K2Q8ZB7/abandon">
+    <header><h2 id="abandon-title">Abandon this task?</h2><p>It ends as Done · abandoned, its VM is destroyed, and the agent is told why.</p></header>
+    <div class="field"><label for="why">Why</label><textarea id="why" name="why" rows="2" required></textarea></div>
+    <footer><button type="button" commandfor="abandon" command="close">Keep it</button><button data-variant="destructive">Abandon</button></footer>
+  </form>
+</dialog></div>
+  </header>
+  <main class="app-main" id="main">
+    <ccp-stream last-event-id="41">
+    <ol class="thread" role="log" aria-label="Conversation">
+      <li class="msg" data-by="person" id="e30">
+        <div class="msg-meta"><span class="msg-author">Bruce</span> <ccp-time><time datetime="2026-12-14T01:30:00Z">09:30</time></ccp-time></div>
+        <div class="msg-body">Why did the nightly backup report not arrive this morning?</div>
+      </li>
+      <li class="msg" data-by="system" id="e31"><span>Working · run started</span></li>
+      <li class="msg" data-by="agent" id="e32">
+        <div class="msg-avatar" aria-hidden="true">A</div>
+        <div class="msg-meta"><span class="msg-author">Agent</span> <ccp-time><time datetime="2026-12-14T01:31:00Z">09:31</time></ccp-time></div>
+        <div class="msg-body"><p>I'll restate the ask: find why last night's backup report e-mail didn't reach you, and what would fix it. I'll start with PBS's own logs.</p></div>
+      </li>
+      <li class="msg" data-by="tool" id="e33">
+        <details>
+          <summary><span class="tool-name">ssh</span> <span class="tool-arg">pbs: journalctl -u proxmox-backup --since yesterday</span> <span class="tool-status">ok · 1.2 s</span></summary>
+          <pre>Dec 14 02:00:01 pbs proxmox-backup[812]: starting job 'nightly'
+Dec 14 02:41:17 pbs proxmox-backup[812]: job 'nightly' finished: OK
+Dec 14 02:41:18 pbs postfix/smtp[1290]: connect to email-smtp.ap-southeast-2.amazonaws.com[3.24.1.9]:587: Connection timed out</pre>
+        </details>
+      </li>
+      <li class="msg" data-by="agent" id="e36">
+        <div class="msg-avatar" aria-hidden="true">A</div>
+        <div class="msg-meta"><span class="msg-author">Agent</span> <ccp-time><time datetime="2026-12-14T01:43:00Z">09:43</time></ccp-time></div>
+        <div class="msg-body"><p>The backup finished at 02:41. The job's own e-mail didn't leave PBS: postfix timed out connecting to SES on port 587. Before I chase that: there are two reports, and I want to be sure which one you mean.</p></div>
+      </li>
+      <li class="msg" id="e37">
+        <article class="question" aria-labelledby="q1-title">
+          <header><span class="badge" data-state="needs-input">Needs input</span><h3 id="q1-title">The agent asks</h3><ccp-time><time datetime="2026-12-14T01:44:00Z">09:44</time></ccp-time></header>
+          <p class="question-text">PBS's job e-mail (every night), or the weekly summary the runner sends on Mondays?</p>
+          <form method="post" action="/t/t-01JF3K2Q8ZB7/answer" class="question-choices">
+            <input type="hidden" name="question" value="q-01">
+            <button name="answer" value="PBS's job e-mail">PBS's job e-mail</button>
+            <button name="answer" value="The weekly summary">The weekly summary</button>
+          </form>
+        </article>
+      </li>
+      <li class="msg" data-by="agent" id="e41" aria-busy="true">
+        <div class="msg-avatar" aria-hidden="true">A</div>
+        <div class="msg-meta"><span class="msg-author">Agent</span> <span>writing…</span></div>
+        <div class="msg-body"><p class="plain">While you decide, I'm checking whether anything else on PBS reached SES last night. The relay's last successful delivery was</p></div>
+      </li>
+    </ol>
+    </ccp-stream>
+    <ccp-composer>
+    <form class="composer" method="post" action="/t/t-01JF3K2Q8ZB7/say">
+      <div class="composer-box">
+        <p class="composer-note">What you send now answers the agent's question.</p>
+        <label for="say" class="sr-only">Your answer</label>
+        <textarea id="say" name="text" rows="1" enterkeyhint="send" placeholder="Your answer" data-shortcut="/"></textarea>
+        <div class="composer-bar">
+          <span class="composer-hint" data-keyboard>Enter to send · Shift+Enter for a new line</span>
+          <button data-variant="primary" data-size="icon" aria-label="Send"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        </div>
+      </div>
+    </form>
+    </ccp-composer>
+  </main>
+  <aside class="app-aside only-wide" aria-label="Facts and measures">
+<section class="stack">
+  <article class="card" data-size="sm">
+    <header><h3>Status</h3><p><ccp-time><time datetime="2026-12-14T01:44:00Z">09:44</time></ccp-time></p></header>
+    <div class="stack" data-gap="sm">
+      <p>Asked which report was meant; waiting for the answer.</p>
+      <dl><dt>Doing</dt><dd>Reading PBS's mail log</dd><dt>Waiting on</dt><dd>Bruce</dd></dl>
+    </div>
+  </article>
+  <details class="card" data-size="sm">
+    <summary class="text-sm"><strong>The ask</strong>, and as the agent restated it</summary>
+    <div class="stack" data-gap="sm">
+      <p class="muted">Why did the nightly backup report not arrive this morning?</p>
+      <p><strong>Restated:</strong> find why last night's backup report e-mail didn't reach Bruce, and what would fix it.</p>
+      <p><strong>Done looks like:</strong> a cause, and a fix proposed or made.</p>
+    </div>
+  </details>
+  <article class="card" data-size="sm">
+    <header><h3>Measures</h3></header>
+    <dl><dt>Working</dt><dd>14 min</dd><dt>Needs input</dt><dd>16 min</dd><dt>Runs</dt><dd>1</dd><dt>Turns</dt><dd>9</dd><dt>Questions</dt><dd>1</dd><dt>Tokens</dt><dd>in 18,233 · out 4,120</dd><dt>Cost</dt><dd>$0.41</dd></dl>
+  </article>
+</section>
+  </aside>
+</div>
+<dialog id="facts" class="sheet" data-side="bottom" aria-labelledby="facts-title" closedby="any">
+  <div>
+    <header><h2 id="facts-title">Facts and measures</h2></header>
+<section class="stack">
+  <article class="card" data-size="sm">
+    <header><h3>Status</h3><p><ccp-time><time datetime="2026-12-14T01:44:00Z">09:44</time></ccp-time></p></header>
+    <div class="stack" data-gap="sm">
+      <p>Asked which report was meant; waiting for the answer.</p>
+      <dl><dt>Doing</dt><dd>Reading PBS's mail log</dd><dt>Waiting on</dt><dd>Bruce</dd></dl>
+    </div>
+  </article>
+  <details class="card" data-size="sm">
+    <summary class="text-sm"><strong>The ask</strong>, and as the agent restated it</summary>
+    <div class="stack" data-gap="sm">
+      <p class="muted">Why did the nightly backup report not arrive this morning?</p>
+      <p><strong>Restated:</strong> find why last night's backup report e-mail didn't reach Bruce, and what would fix it.</p>
+      <p><strong>Done looks like:</strong> a cause, and a fix proposed or made.</p>
+    </div>
+  </details>
+  <article class="card" data-size="sm">
+    <header><h3>Measures</h3></header>
+    <dl><dt>Working</dt><dd>14 min</dd><dt>Needs input</dt><dd>16 min</dd><dt>Runs</dt><dd>1</dd><dt>Turns</dt><dd>9</dd><dt>Questions</dt><dd>1</dd><dt>Tokens</dt><dd>in 18,233 · out 4,120</dd><dt>Cost</dt><dd>$0.41</dd></dl>
+  </article>
+</section>
+    <footer><button type="button" commandfor="facts" command="close">Close</button></footer>
+  </div>
+</dialog>
+<dialog id="shortcuts" aria-labelledby="shortcuts-title" closedby="any">
+  <div>
+    <header><h2 id="shortcuts-title">Keyboard shortcuts</h2><p>With a keyboard, anywhere but in a text field.</p></header>
+    <dl><dt><kbd>w</kbd></dt><dd>Waiting on me</dd><dt><kbd>t</kbd></dt><dd>The board's tasks</dd><dt><kbd>n</kbd></dt><dd>A new task</dd><dt><kbd>/</kbd></dt><dd>Write to the task</dd><dt><kbd>?</kbd></dt><dd>This help</dd></dl>
+    <footer><button type="button" commandfor="shortcuts" command="close">Close</button></footer>
+  </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,15 @@
+/* Utilities: a few, for the gaps between components. Prefer a component. */
+.muted { color: var(--muted-foreground); }
+.text-xs { font-size: var(--text-xs); }
+.text-sm { font-size: var(--text-sm); }
+.text-lg { font-size: var(--text-lg); }
+.mono { font-family: var(--font-mono); }
+.truncate { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+.grow { flex: 1 1 auto; min-width: 0; }
+.ms-auto { margin-inline-start: auto; }
+.mt-0 { margin-top: 0; } .mt-1 { margin-top: 0.5rem; } .mt-2 { margin-top: 1rem; } .mt-3 { margin-top: 1.5rem; }
+.only-narrow { display: revert; }
+@media (width >= 64rem) { .only-narrow { display: none !important; } }
+@media (width < 64rem) { .only-wide { display: none !important; } }
+@media not ((hover: hover) and (pointer: fine)) { .only-keyboard { display: none !important; } }

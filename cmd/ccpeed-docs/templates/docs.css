@@ -1,0 +1,8 @@
+/* The docs site's own few rules; everything else is the kit. */
+.lede { font-size: var(--text-lg); color: var(--muted-foreground); max-width: 44rem; }
+.preview { width: 100%; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--background); display: block; }
+.preview.h-sm { height: 14rem; } .preview.h-md { height: 22rem; } .preview.h-lg { height: 34rem; } .preview.h-xl { height: 40rem; }
+.example-doc .code pre { max-height: 24rem; }
+.swatch { display: inline-block; width: 1rem; height: 1rem; border-radius: 4px; vertical-align: middle; margin-inline-end: 0.5rem; box-shadow: 0 0 0 1px var(--border); }
+.theme-switch > label { padding-inline: 0.5rem; font-size: var(--text-xs); }
+@media (width < 40rem) { .theme-switch { display: none; } }

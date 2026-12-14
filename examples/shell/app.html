@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Shell: App shell · CCPEED-uikit</title>
+<meta name="description" content="One nav element: the persistent sidebar on a wide screen (64rem and up) and a drawer (a popover) on a narrow one, opened by the menu button. Header, main, and an optional detail pane from 80rem.">
+<meta name="ccp-component" content="Shell">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body>
+<div class="app">
+  <a class="skip-link btn" href="#main">Skip to content</a>
+  <nav popover id="app-nav" class="app-nav" aria-label="Main">
+    <header><svg class="logo" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> <span>Agents</span></header>
+    <section>
+      <h3>Boards</h3>
+      <ul>
+        <li><a href="#" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg> <span>homelab</span> <span class="count">5</span></a></li>
+        <li><a href="#"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg> <span>melissacameron.net</span> <span class="count">1</span></a></li>
+      </ul>
+    </section>
+    <section>
+      <h3>You</h3>
+      <ul>
+        <li><a href="#"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></svg> <span>Waiting on me</span> <span class="badge" data-state="needs-input">2</span></a></li>
+        <li><a href="#"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg> <span>Standing decisions</span></a></li>
+      </ul>
+    </section>
+    <footer><ul><li><a href="#"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg> <span>Sign out</span></a></li></ul></footer>
+  </nav>
+  <header class="app-header">
+    <button type="button" class="app-menu" data-variant="ghost" data-size="icon" commandfor="app-nav" command="toggle-popover" aria-label="Open navigation" id="menu-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <h1>homelab</h1>
+    <div class="app-actions"><button type="button" data-variant="primary" data-size="sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> New task</button></div>
+  </header>
+  <main class="app-main" id="main">
+    <div class="page-header"><div><h2>Main</h2><p>The page's content. Widen and narrow the window: the nav moves between sidebar and drawer.</p></div></div>
+    <div class="grid"><article class="card"><header><h3>A card</h3><p>In the main column.</p></header></article><article class="card"><header><h3>Another</h3><p>Side by side when there is room.</p></header></article></div>
+  </main>
+  <aside class="app-aside" aria-label="Details"><h2 class="text-sm">Detail pane</h2><p class="muted">Beside main from 80rem; below it otherwise.</p></aside>
+</div>
+</body>
+</html>

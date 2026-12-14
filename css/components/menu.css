@@ -1,0 +1,49 @@
+/*
+ * Menus and popovers: the Popover API, anchored to the button that opens
+ * them (the invoker is the implicit anchor in every engine we support).
+ *
+ *   <button popovertarget="m" aria-haspopup="true">Actions</button>
+ *   <div popover id="m" class="menu">
+ *     <button type="button">Rename</button> <hr> <button data-variant="destructive">Abandon</button>
+ *   </div>
+ *
+ * Menus hold plain buttons and links, not ARIA menu widgets: Tab and the
+ * browser's own focus order work, Escape and a click outside close it.
+ * class="popover" is a free-form panel instead.
+ */
+:where(.menu, .popover)[popover] {
+  margin: 0; inset: auto;
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  margin-block: 0.25rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--popover); color: var(--popover-foreground);
+  box-shadow: var(--shadow-md), 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
+  font-size: var(--text-sm);
+  opacity: 0; scale: 0.96;
+  transition: opacity var(--duration-fast), scale var(--duration-fast), overlay var(--duration-fast) allow-discrete, display var(--duration-fast) allow-discrete;
+}
+:where(.menu, .popover):popover-open { opacity: 1; scale: 1; }
+@starting-style { :where(.menu, .popover):popover-open { opacity: 0; scale: 0.96; } }
+.menu[data-align="end"], .popover[data-align="end"] { position-area: block-end span-inline-start; }
+
+.menu { min-width: 12rem; padding: 0.25rem; flex-direction: column; }
+.menu:popover-open { display: flex; }
+.menu > :is(button, a) {
+  all: unset; box-sizing: border-box;
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.375rem 0.5rem; min-height: 2rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer; font-size: var(--text-sm);
+}
+@media (pointer: coarse) { .menu > :is(button, a) { min-height: var(--touch-target); font-size: var(--text-base); } }
+.menu > :is(button, a):is(:hover, :focus-visible) { background: var(--accent); color: var(--accent-foreground); }
+.menu > :is(button, a)[data-variant="destructive"] { color: var(--destructive); }
+.menu > :is(button, a)[data-variant="destructive"]:is(:hover, :focus-visible) { background: color-mix(in oklab, var(--destructive) 10%, transparent); }
+.menu > :is(button, a) > kbd { margin-inline-start: auto; background: none; }
+.menu > hr { margin: 0.25rem -0.25rem; }
+.menu > .menu-label { padding: 0.375rem 0.5rem; font-size: var(--text-xs); font-weight: 500; color: var(--muted-foreground); }
+
+.popover { width: 18rem; padding: 1rem; }
+.popover:popover-open { display: flex; flex-direction: column; gap: 0.75rem; }

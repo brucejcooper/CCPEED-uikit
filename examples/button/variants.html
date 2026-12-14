@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Button: Variants · CCPEED-uikit</title>
+<meta name="description" content="Every <button> is a button. A bare one is the outline variant; data-variant picks another, data-size a size. One primary per view.">
+<meta name="ccp-component" content="Button">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<h2 class="example-label">Variants</h2>
+<div class="actions">
+  <button type="button" data-variant="primary">Primary</button>
+  <button type="button">Outline (bare)</button>
+  <button type="button" data-variant="secondary">Secondary</button>
+  <button type="button" data-variant="ghost">Ghost</button>
+  <button type="button" data-variant="destructive">Destructive</button>
+  <button type="button" data-variant="link">Link</button>
+</div>
+<h2 class="example-label">Sizes</h2>
+<div class="actions">
+  <button type="button" data-size="sm">Small</button>
+  <button type="button">Default</button>
+  <button type="button" data-size="lg">Large</button>
+  <button type="button" data-size="icon" aria-label="Add"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button type="button" data-size="icon-sm" data-variant="ghost" aria-label="More"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+</div>
+<h2 class="example-label">With an icon, disabled, a link as a button</h2>
+<div class="actions">
+  <button type="button" data-variant="primary"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> New task</button>
+  <button type="button" disabled>Disabled</button>
+  <a class="btn" href="#">A link</a>
+  <a class="btn" data-variant="primary" href="#">A primary link</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Table: Sortable · CCPEED-uikit</title>
+<meta name="description" content="A server-rendered table. ccp-sortable-table makes th[data-sort] headers sort the rows and set aria-sort. In a narrow container, .table-wrap[data-stack] turns rows into label-and-value cards.">
+<meta name="ccp-component" content="Table">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<div class="table-wrap" data-stack>
+<ccp-sortable-table>
+<table>
+  <caption>Tokens by model, this task.</caption>
+  <thead><tr><th data-sort="text">Model</th><th data-sort="number" data-align="end">In</th><th data-sort="number" data-align="end">Out</th><th data-sort="number" data-align="end">Cache read</th><th data-sort="time">Last used</th></tr></thead>
+  <tbody>
+    <tr><td data-label="Model">claude-opus-5-5</td><td data-label="In" data-align="end" data-value="18233">18,233</td><td data-label="Out" data-align="end" data-value="4120">4,120</td><td data-label="Cache read" data-align="end" data-value="411904">411,904</td><td data-label="Last used"><time datetime="2026-12-14T01:52:00Z">14 Dec, 09:52</time></td></tr>
+    <tr><td data-label="Model">claude-haiku-5</td><td data-label="In" data-align="end" data-value="2210">2,210</td><td data-label="Out" data-align="end" data-value="380">380</td><td data-label="Cache read" data-align="end" data-value="0">0</td><td data-label="Last used"><time datetime="2026-12-14T00:31:00Z">14 Dec, 08:31</time></td></tr>
+    <tr><td data-label="Model">judge-small</td><td data-label="In" data-align="end" data-value="940">940</td><td data-label="Out" data-align="end" data-value="66">66</td><td data-label="Cache read" data-align="end" data-value="12000">12,000</td><td data-label="Last used"><time datetime="2026-12-13T23:05:00Z">14 Dec, 07:05</time></td></tr>
+  </tbody>
+</table>
+</ccp-sortable-table>
+</div>
+</body>
+</html>

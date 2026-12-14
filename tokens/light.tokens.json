@@ -1,0 +1,727 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "CCPEED-uikit tokens: shadcn/ui's names and default (neutral) values, light mode, plus the CCPEED additions marked as such.",
+  "color": {
+    "$type": "color",
+    "background": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "The page."
+    },
+    "foreground": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.145,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Text on the page."
+    },
+    "card": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "A card's surface."
+    },
+    "card-foreground": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.145,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Text on a card."
+    },
+    "popover": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Popovers, menus, dialogs, sheets, toasts."
+    },
+    "popover-foreground": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.145,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Text on a popover."
+    },
+    "primary": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.205,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "The one main action."
+    },
+    "primary-foreground": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.985,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Text on primary."
+    },
+    "secondary": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.97,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Secondary actions."
+    },
+    "secondary-foreground": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.205,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Text on secondary."
+    },
+    "muted": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.97,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Quiet surfaces: code, skeletons, tool calls."
+    },
+    "muted-foreground": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.556,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Secondary text: times, hints, descriptions."
+    },
+    "accent": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.97,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Hover and selection in lists and menus."
+    },
+    "accent-foreground": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.205,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Text on accent."
+    },
+    "destructive": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.577,
+          0.245,
+          27.325
+        ]
+      },
+      "$description": "Refusing, abandoning, errors."
+    },
+    "destructive-foreground": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.985,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Text on a solid destructive surface."
+    },
+    "success": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.527,
+          0.154,
+          150.069
+        ]
+      },
+      "$description": "Done and accepted; allowed. (CCPEED addition)"
+    },
+    "success-foreground": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.982,
+          0.018,
+          155.826
+        ]
+      },
+      "$description": "Text on a solid success surface. (CCPEED addition)"
+    },
+    "warning": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.555,
+          0.163,
+          48.998
+        ]
+      },
+      "$description": "Needs input; waiting on a person. (CCPEED addition)"
+    },
+    "warning-foreground": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.987,
+          0.022,
+          95.277
+        ]
+      },
+      "$description": "Text on a solid warning surface. (CCPEED addition)"
+    },
+    "info": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.488,
+          0.217,
+          264.376
+        ]
+      },
+      "$description": "Working; in progress. (CCPEED addition)"
+    },
+    "info-foreground": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.97,
+          0.014,
+          254.604
+        ]
+      },
+      "$description": "Text on a solid info surface. (CCPEED addition)"
+    },
+    "border": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.922,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Borders and dividers."
+    },
+    "input": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.922,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Form control borders."
+    },
+    "ring": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.708,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Focus rings."
+    },
+    "chart-1": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.646,
+          0.222,
+          41.116
+        ]
+      },
+      "$description": "Chart series 1."
+    },
+    "chart-2": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.6,
+          0.118,
+          184.704
+        ]
+      },
+      "$description": "Chart series 2."
+    },
+    "chart-3": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.398,
+          0.07,
+          227.392
+        ]
+      },
+      "$description": "Chart series 3."
+    },
+    "chart-4": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.828,
+          0.189,
+          84.429
+        ]
+      },
+      "$description": "Chart series 4."
+    },
+    "chart-5": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.769,
+          0.188,
+          70.08
+        ]
+      },
+      "$description": "Chart series 5."
+    },
+    "sidebar": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.985,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "The sidebar's surface."
+    },
+    "sidebar-foreground": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.145,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Text in the sidebar."
+    },
+    "sidebar-primary": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.205,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "The sidebar's main action."
+    },
+    "sidebar-primary-foreground": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.985,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Text on sidebar-primary."
+    },
+    "sidebar-accent": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.97,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "The current and hovered item in the sidebar."
+    },
+    "sidebar-accent-foreground": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.205,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Text on sidebar-accent."
+    },
+    "sidebar-border": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.922,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Borders in the sidebar."
+    },
+    "sidebar-ring": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.708,
+          0.0,
+          0.0
+        ]
+      },
+      "$description": "Focus rings in the sidebar."
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$description": "One base radius; sm, md, lg and xl derive from it.",
+    "base": {
+      "$value": {
+        "value": 0.625,
+        "unit": "rem"
+      },
+      "$description": "--radius"
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": [
+        "ui-sans-serif",
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif",
+        "Apple Color Emoji",
+        "Segoe UI Emoji"
+      ],
+      "$description": "--font-sans"
+    },
+    "mono": {
+      "$value": [
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "Monaco",
+        "Consolas",
+        "Liberation Mono",
+        "monospace"
+      ],
+      "$description": "--font-mono"
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "fast": {
+      "$value": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "$description": "--duration-fast: popovers, menus."
+    },
+    "normal": {
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "--duration-normal: dialogs, sheets, the drawer."
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "sidebar-width": {
+      "$value": {
+        "value": 16,
+        "unit": "rem"
+      },
+      "$description": "--sidebar-width: the persistent sidebar on a wide screen."
+    },
+    "drawer-width": {
+      "$value": {
+        "value": 18,
+        "unit": "rem"
+      },
+      "$description": "--drawer-width: the same navigation as a drawer on a narrow screen (capped at 85vw)."
+    },
+    "content-width": {
+      "$value": {
+        "value": 48,
+        "unit": "rem"
+      },
+      "$description": "--content-width: the longest comfortable line of a conversation or form."
+    },
+    "touch-target": {
+      "$value": {
+        "value": 2.75,
+        "unit": "rem"
+      },
+      "$description": "--touch-target: the minimum control height under (pointer: coarse); 44px."
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Tailwind's shadow scale, as shadcn uses it.",
+    "xs": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.05
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "--shadow-xs: buttons, inputs."
+    },
+    "sm": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.1
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 3,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.1
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -1,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "--shadow-sm: the selected segment."
+    },
+    "md": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.1
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 6,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -1,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.1
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 4,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -2,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "--shadow-md: menus, popovers."
+    },
+    "lg": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.1
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 10,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 15,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -3,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.1
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 6,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -4,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "--shadow-lg: dialogs, sheets, toasts."
+    }
+  }
+}

@@ -1,0 +1,48 @@
+# CCPEED-uikit
+
+> The Cooper Cameron Partnership for Enacting Exciting Design: a native-first, framework-agnostic design system. Plain CSS in cascade layers on the browser's own elements, shadcn/ui's token names, a few light-DOM custom elements. Works under script-src 'self'; style-src 'self'.
+
+Read AGENTS.md first: the rules (must, must not), invalid combinations, and the manual checks.
+
+## Reference
+
+- [AGENTS.md](AGENTS.md): rules for agents writing pages with the kit
+- [tokens.json](dist/tokens.json): every custom property, light and dark, with its use
+- [custom-elements.json](dist/custom-elements.json): the custom elements, attributes and events
+- [README.md](README.md): the name and the principles
+
+## Components (one canonical example each; the HTML is the documentation)
+
+- [Shell: App shell](examples/shell/app.html): One nav element: the persistent sidebar on a wide screen (64rem and up) and a drawer (a popover) on a narrow one, opened by the menu button. Header, main, and an optional detail pane from 80rem.
+- [Button: Variants](examples/button/variants.html): Every <button> is a button. A bare one is the outline variant; data-variant picks another, data-size a size. One primary per view.
+- [Form: Fields](examples/form/fields.html): Inputs, textarea, select, checkbox, radio and switch, classless. A .field groups label, control, description and error; errors show after the person has interacted (:user-invalid).
+- [Badge: Task states](examples/badge/task-states.html): A task's state as a badge: Working, Needs input, Done (accepted), Done (abandoned). The word is always there; colour only helps.
+- [Card: Card](examples/card/card.html): A card: header (title, description, an optional action), body sections, footer. Lays out by its own width.
+- [List: Task list](examples/list/tasks.html): A board's tasks: Needs input first, then Working, then Done, newest first in each. Each row's layout follows its container: one line when wide, stacked when narrow.
+- [Table: Sortable](examples/table/sortable.html): A server-rendered table. ccp-sortable-table makes th[data-sort] headers sort the rows and set aria-sort. In a narrow container, .table-wrap[data-stack] turns rows into label-and-value cards.
+- [Dialog: Dialog](examples/dialog/dialog.html): A native modal <dialog>, opened and closed by invoker commands (no script). It animates in with CSS and out with js/dialog.js; on a narrow screen it becomes a bottom sheet; closedby=any closes it on a click outside.
+- [Dialog: Sheet](examples/dialog/sheet.html): A dialog as a sheet from an edge (class="sheet", data-side=right, left or bottom). For detail beside the page: a task's facts, a grant.
+- [Menu: Menu and popover](examples/menu/menu.html): A popover anchored to the button that opens it (the implicit anchor; no anchor names). Plain buttons inside, not an ARIA menu: Tab moves, Escape and a click outside close.
+- [Tooltip: Tooltip](examples/tooltip/tooltip.html): A label shown on hover and keyboard focus, with a mouse only (js/tooltip.js). Nothing essential goes only in a tooltip; by touch the control's own label must do.
+- [Toast: Toast](examples/toast/toast.html): A passing message: toast("Saved.") from js/toast.js, in a manual popover with role=status. It hides itself; never use one for something the person must act on.
+- [Tabs: Segmented control and tabs](examples/tabs/tabs.html): Two native ways to switch, no script: a segmented control is a radio group (arrow keys move; it filters with its form or by :has()); page tabs are links with aria-current.
+- [Alert: Alert and banner](examples/alert/alert.html): An alert sits in the page; a banner spans the top of the shell for the state of the whole page. Say what is wrong and what fixes it.
+- [Empty: Empty state](examples/empty/empty.html): What is missing, why, and the one thing to do about it.
+- [Skeleton: Skeleton and spinner](examples/skeleton/skeleton.html): Placeholders while the last known state loads (it should paint within a second). The loading region is aria-busy; skeletons are aria-hidden.
+- [Code: Code block with copy](examples/code/code.html): A code block with a copy button (ccp-copy). Highlighting, if any, comes from Go (Chroma's classes), never inline styles.
+- [Time: Relative time](examples/time/relative.html): ccp-time shows a <time datetime> relative to now in the reader's language and zone, the full date as its title; the server's absolute text is the fallback.
+- [Chat: Composer](examples/chat/composer.html): The reply box: a textarea that grows with its text (field-sizing), pinned to the bottom. With a keyboard Enter sends and Shift+Enter is a new line; by touch Enter is a new line and the button sends. ccp-composer adds the Enter rule; the form posts without it.
+- [Chat: Thread](examples/chat/thread.html): The conversation: an append-only list (role=log) of server-rendered messages by a person, the agent, the system, and tool calls collapsed in <details>. A message still streaming is aria-busy and shows a caret.
+- [Question: A question to answer](examples/question/question.html): The agent asks; the person answers in place. Choices are submit buttons and a free answer is a textarea, in plain forms that work with JavaScript off.
+- [Approval: An approval request](examples/approval/approval.html): An agent asks to cross the boundary: what, where, for how long, the boundary's reason, and the agent's own words marked as such. The answers are plain form buttons; a presence-class request asks for a passkey.
+- [Board: Board](examples/board/board.html): Columns of cards by state, Needs input first: side by side while each has 16rem, stacked when not (an intrinsic grid, no query).
+
+## Mockups of the agents' page
+
+- [An approval request](examples/aae/approval.html): Waiting on me: an agent asks to cross the boundary. What, where, for how long, the boundary's reason, and the agent's own words, marked; Allow once, Allow for this task, Refuse, as plain form buttons.
+- [The board](examples/aae/board.html): A board as columns by state, Needs input first: side by side on a wide screen, one after another on a phone. The board's file could not be read, and the page says plainly why and what fixes it.
+- [A finished task](examples/aae/finished.html): The agent says it is finished: the task waits in Needs input with that reason, and offers Close (accept as done) beside the reply box. Replying sends it back to work.
+- [Scheduler down](examples/aae/scheduler-down.html): The page can't reach the scheduler: it shows the last known state at once and says so, and why, in a banner; raising waits.
+- [Sign-in](examples/aae/signin.html): The landing page for someone not signed in: nothing of the page is served, only a way in through the deployment's identity provider (OIDC).
+- [A task's conversation](examples/aae/task.html): A task: the agent's text streaming in, a tool call collapsed, a question waiting for an answer in place, and the composer. Facts and measures beside it on a wide screen, in a sheet on a phone.
+- [Task list](examples/aae/tasks.html): A board's tasks: states at a glance, Needs input first, then Working, then Done; raise a task at the top.

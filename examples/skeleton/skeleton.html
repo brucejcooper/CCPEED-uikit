@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Skeleton: Skeleton and spinner · CCPEED-uikit</title>
+<meta name="description" content="Placeholders while the last known state loads (it should paint within a second). The loading region is aria-busy; skeletons are aria-hidden.">
+<meta name="ccp-component" content="Skeleton">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<div class="stack" aria-busy="true" aria-label="Loading tasks">
+  <div class="cluster" aria-hidden="true"><span class="skeleton" data-shape="badge"></span><span class="skeleton" data-shape="title"></span></div>
+  <div class="stack" data-gap="sm" aria-hidden="true"><span class="skeleton" data-shape="line"></span><span class="skeleton" data-shape="line"></span><span class="skeleton" data-shape="line"></span></div>
+  <span class="skeleton" data-shape="block" aria-hidden="true"></span>
+</div>
+<h2 class="example-label">Spinner</h2>
+<div class="cluster"><span class="spinner" role="status" aria-label="Loading"></span><span class="muted">Connecting…</span><button type="button" disabled><span class="spinner" aria-hidden="true"></span> Sending</button></div>
+</body>
+</html>

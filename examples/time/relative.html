@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Time: Relative time · CCPEED-uikit</title>
+<meta name="description" content="ccp-time shows a <time datetime> relative to now in the reader's language and zone, the full date as its title; the server's absolute text is the fallback.">
+<meta name="ccp-component" content="Time">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<ul class="stack" data-gap="sm">
+  <li>Just now: <ccp-time><time datetime="2026-12-14T01:59:40Z">14 Dec, 09:59</time></ccp-time></li>
+  <li>Minutes: <ccp-time><time datetime="2026-12-14T01:47:00Z">14 Dec, 09:47</time></ccp-time></li>
+  <li>Hours: <ccp-time><time datetime="2026-12-13T22:00:00Z">14 Dec, 06:00</time></ccp-time></li>
+  <li>Days: <ccp-time><time datetime="2026-12-11T02:00:00Z">11 Dec, 10:00</time></ccp-time></li>
+  <li>As a date: <ccp-time format="datetime"><time datetime="2026-12-14T01:30:00Z">14 Dec 2026, 09:30</time></ccp-time></li>
+</ul>
+</body>
+</html>

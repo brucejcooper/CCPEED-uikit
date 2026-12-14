@@ -1,0 +1,53 @@
+{{define "head"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>{{.Title}} · CCPEED-uikit</title>
+<link rel="stylesheet" href="{{.Root}}dist/ccpeed.css">
+<link rel="stylesheet" href="{{.Root}}docs.css">
+<link rel="stylesheet" href="{{.Root}}swatches.css">
+<script type="module" src="{{.Root}}dist/js/ccpeed.js"></script>
+<script type="module" src="{{.Root}}docs.js"></script>
+</head>
+<body>
+<div class="app">
+  <a class="skip-link btn" href="#main">Skip to content</a>
+  <nav popover id="app-nav" class="app-nav" aria-label="Components">
+    <header><svg class="logo" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> <a href="{{.Root}}index.html">CCPEED-uikit</a></header>
+    <section>
+      <h3>Start</h3>
+      <ul>
+        <li><a href="{{.Root}}index.html"{{if eq .Title "CCPEED-uikit"}} aria-current="page"{{end}}><span>Overview and tokens</span></a></li>
+        <li><a href="{{.Root}}examples/aae/index.html"><span>Mockups: the agents' page</span></a></li>
+      </ul>
+    </section>
+    <section>
+      <h3>Components</h3>
+      <ul>{{$t := .Title}}{{$r := .Root}}{{range .Components}}
+        <li><a href="{{$r}}components/{{.Slug}}.html"{{if eq .Name $t}} aria-current="page"{{end}}><span>{{.Name}}</span> <span class="count">{{len .Examples}}</span></a></li>{{end}}
+      </ul>
+    </section>
+  </nav>
+  <header class="app-header">
+    <button type="button" class="app-menu" data-variant="ghost" data-size="icon" commandfor="app-nav" command="toggle-popover" aria-label="Open navigation"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <h1>{{.Title}}</h1>
+    <div class="app-actions">
+      <fieldset class="segmented theme-switch"><legend class="sr-only">Theme</legend>
+        <label><input type="radio" name="theme" value="system" checked> Auto</label>
+        <label><input type="radio" name="theme" value="light"> Light</label>
+        <label><input type="radio" name="theme" value="dark"> Dark</label>
+      </fieldset>
+    </div>
+  </header>
+  <main class="app-main" id="main">
+{{end}}
+
+{{define "foot"}}
+  </main>
+</div>
+</body>
+</html>
+{{end}}

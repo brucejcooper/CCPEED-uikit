@@ -1,0 +1,22 @@
+/*
+ * Skeleton: a placeholder while the last known state loads. Give the
+ * loading region aria-busy="true"; skeletons themselves are aria-hidden.
+ *   <div class="skeleton" data-shape="line"></div>  (line, title, circle, block)
+ * A spinner: <span class="spinner" role="status" aria-label="Loading"></span>
+ */
+.skeleton { display: block; border-radius: var(--radius-md); background: var(--muted); animation: ccp-skeleton 1.6s ease-in-out infinite; }
+.skeleton[data-shape="line"] { height: 0.875rem; width: 100%; }
+.skeleton[data-shape="line"]:nth-child(3n) { width: 70%; }
+.skeleton[data-shape="title"] { height: 1.25rem; width: 40%; }
+.skeleton[data-shape="circle"] { width: 2rem; height: 2rem; border-radius: 50%; }
+.skeleton[data-shape="block"] { height: 6rem; }
+.skeleton[data-shape="badge"] { height: 1.25rem; width: 5rem; border-radius: 999px; }
+@keyframes ccp-skeleton { 50% { opacity: 0.5; } }
+
+.spinner {
+  display: inline-block; width: 1rem; height: 1rem; flex-shrink: 0;
+  border: 2px solid color-mix(in oklab, currentColor 25%, transparent); border-top-color: currentColor;
+  border-radius: 50%;
+  animation: ccp-spin 0.7s linear infinite;
+}
+@keyframes ccp-spin { to { rotate: 1turn; } }

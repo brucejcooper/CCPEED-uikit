@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Chat: Thread · CCPEED-uikit</title>
+<meta name="description" content="The conversation: an append-only list (role=log) of server-rendered messages by a person, the agent, the system, and tool calls collapsed in <details>. A message still streaming is aria-busy and shows a caret.">
+<meta name="ccp-component" content="Chat">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<ol class="thread" role="log" aria-label="Conversation">
+  <li class="msg" data-by="person" id="m1">
+    <div class="msg-meta"><span class="msg-author">Bruce</span> <ccp-time><time datetime="2026-12-14T01:30:00Z">09:30</time></ccp-time></div>
+    <div class="msg-body">Why did the nightly backup report not arrive this morning?</div>
+  </li>
+  <li class="msg" data-by="system" id="m2"><span>Run started · Working</span></li>
+  <li class="msg" data-by="agent" id="m3">
+    <div class="msg-avatar" aria-hidden="true">A</div>
+    <div class="msg-meta"><span class="msg-author">Agent</span> <ccp-time><time datetime="2026-12-14T01:31:00Z">09:31</time></ccp-time></div>
+    <div class="msg-body"><p>I'll restate the ask: find why the report e-mail from last night's backup didn't reach you, and what would fix it. Done looks like a cause and a proposed fix.</p></div>
+  </li>
+  <li class="msg" data-by="tool" id="m4">
+    <details>
+      <summary><span class="tool-name">ssh</span> <span class="tool-arg">pbs: journalctl -u proxmox-backup --since yesterday</span> <span class="tool-status">ok · 1.2 s</span></summary>
+      <pre>Dec 14 02:00:01 pbs proxmox-backup[812]: starting job 'nightly'
+Dec 14 02:41:17 pbs proxmox-backup[812]: job 'nightly' finished: OK
+Dec 14 02:41:18 pbs postfix/smtp[1290]: connect to email-smtp.ap-southeast-2.amazonaws.com: Connection timed out</pre>
+    </details>
+  </li>
+  <li class="msg" data-by="tool" id="m5">
+    <details>
+      <summary><span class="tool-name">read_file</span> <span class="tool-arg">bruce/homelab: docs/DECISIONS.md</span> <span class="tool-status" data-tone="bad">denied</span></summary>
+      <p>The boundary refused: the repository is readable only through the forge adapter.</p>
+    </details>
+  </li>
+  <li class="msg" data-by="agent" id="m6" aria-busy="true">
+    <div class="msg-avatar" aria-hidden="true">A</div>
+    <div class="msg-meta"><span class="msg-author">Agent</span> <span>writing…</span></div>
+    <div class="msg-body"><p class="plain">The backup itself finished at 02:41. The mail didn't leave PBS: its postfix timed out connecting to SES on port 587, so</p></div>
+  </li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,21 @@
+/*
+ * Code block with a copy button. Highlighting, if any, is done in Go with
+ * Chroma's classes (never inline styles; style-src 'self' forbids them).
+ *   <figure class="code">
+ *     <figcaption>bash <ccp-copy for="c1"><button type="button" data-size="icon-sm" data-variant="ghost" aria-label="Copy">…</button></ccp-copy></figcaption>
+ *     <pre id="c1"><code>…</code></pre>
+ *   </figure>
+ */
+.code { margin: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: color-mix(in oklab, var(--muted) 60%, var(--background)); overflow: hidden; min-width: 0; }
+.code > figcaption {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  min-height: 2.5rem; padding: 0.25rem 0.25rem 0.25rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted-foreground);
+}
+.code > figcaption > ccp-copy { margin-inline-start: auto; }
+.code > pre { margin: 0; padding: 0.75rem 1rem; font-size: 0.8125rem; line-height: 1.6; overflow-x: auto; tab-size: 2; }
+.code > pre > code { background: none; padding: 0; font-size: inherit; }
+pre.code { padding: 0.75rem 1rem; font-size: 0.8125rem; line-height: 1.6; }
+ccp-copy { display: inline-flex; }
+ccp-copy[data-copied] button { color: var(--success); }

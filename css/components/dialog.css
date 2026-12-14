@@ -1,0 +1,97 @@
+/*
+ * Dialogs and sheets: the browser's <dialog>, opened with
+ * <button commandfor="id" command="show-modal">. The <dialog> itself is a
+ * transparent full-screen layer; its one child is the panel (after
+ * Basecoat), so a click on the dialog itself is a click outside.
+ *
+ *   <dialog id="x" aria-labelledby="x-title" closedby="any">
+ *     <div>  <header><h2 id="x-title">…</h2><p>…</p></header>
+ *            <section>…</section>
+ *            <footer><button commandfor="x" command="close">Cancel</button> …</footer>  </div>
+ *   </dialog>
+ *
+ * class="sheet" (data-side: right, left, bottom) slides from an edge. On a
+ * narrow screen a plain dialog becomes a bottom sheet. Enter transitions are
+ * CSS; exits need js/dialog.js in Firefox and Safari (data-closing).
+ */
+:where(dialog) {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: transparent; color: var(--popover-foreground);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--duration-normal) ease, overlay var(--duration-normal) allow-discrete, display var(--duration-normal) allow-discrete;
+}
+:where(dialog)[open] { display: grid; opacity: 1; }
+@starting-style { :where(dialog)[open] { opacity: 0; } }
+:where(dialog)[data-closing] { opacity: 0; }
+:where(dialog)::backdrop {
+  background: rgb(0 0 0 / 0%);
+  transition: background var(--duration-normal), backdrop-filter var(--duration-normal), overlay var(--duration-normal) allow-discrete, display var(--duration-normal) allow-discrete;
+}
+:where(dialog)[open]::backdrop { background: rgb(0 0 0 / 30%); backdrop-filter: blur(2px); }
+@starting-style { :where(dialog)[open]::backdrop { background: rgb(0 0 0 / 0%); backdrop-filter: none; } }
+:where(dialog)[data-closing]::backdrop { background: rgb(0 0 0 / 0%); backdrop-filter: none; }
+html:has(dialog[open]:modal) { overflow: hidden; }
+
+/* The panel: centred, after shadcn's dialog. */
+:where(dialog) > * {
+  place-self: center;
+  display: flex; flex-direction: column; gap: 1rem;
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: 1.5rem;
+  border-radius: var(--radius-xl);
+  background: var(--popover); color: var(--popover-foreground);
+  box-shadow: var(--shadow-lg), 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
+  font-size: var(--text-sm);
+  scale: 1;
+  transition: scale var(--duration-normal) ease, translate var(--duration-normal) ease;
+}
+:where(dialog)[open] > * { scale: 1; }
+@starting-style { :where(dialog)[open] > * { scale: 0.96; } }
+:where(dialog)[data-closing] > * { scale: 0.96; }
+:where(dialog) > * > header { display: flex; flex-direction: column; gap: 0.375rem; }
+:where(dialog) > * > header > :is(h2, h3) { font-size: var(--text-lg); font-weight: 600; line-height: 1.2; }
+:where(dialog) > * > header > p { color: var(--muted-foreground); }
+:where(dialog) > * > footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; }
+:where(dialog) > * > .dialog-close { position: absolute; top: 0.75rem; right: 0.75rem; }
+
+/* Narrow screens: a dialog is a sheet from the bottom, its buttons full width. */
+@media (width < 40rem) {
+  :where(dialog:not(.sheet)) > * {
+    place-self: end stretch;
+    width: 100%; max-height: 90dvh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+    translate: 0 0;
+  }
+  @starting-style { :where(dialog:not(.sheet))[open] > * { translate: 0 100%; scale: 1; } }
+  :where(dialog:not(.sheet))[data-closing] > * { translate: 0 100%; scale: 1; }
+  :where(dialog:not(.sheet)) > * > footer { flex-direction: column-reverse; align-items: stretch; }
+}
+
+/* Sheets: a panel along an edge. */
+.sheet > * {
+  --travel: 100%;
+  position: fixed; place-self: auto;
+  width: min(26rem, 90vw); max-height: none; height: 100dvh;
+  inset-block: 0; inset-inline-end: 0;
+  border-radius: 0;
+  padding-top: max(1.5rem, env(safe-area-inset-top));
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  box-shadow: var(--shadow-lg);
+  border-inline-start: 1px solid var(--border);
+  translate: 0 0; scale: 1;
+}
+@starting-style { .sheet[open] > * { translate: var(--travel) 0; scale: 1; } }
+.sheet[data-closing] > * { translate: var(--travel) 0; scale: 1; }
+.sheet[data-side="left"] > * { --travel: -100%; inset-inline: 0 auto; border-inline-start: 0; border-inline-end: 1px solid var(--border); }
+.sheet[data-side="bottom"] > * {
+  inset: auto 0 0 0; width: 100%; height: auto; max-height: 90dvh;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0; border: 0; border-top: 1px solid var(--border);
+}
+@starting-style { .sheet[data-side="bottom"][open] > * { translate: 0 100%; } }
+.sheet[data-side="bottom"][data-closing] > * { translate: 0 100%; }

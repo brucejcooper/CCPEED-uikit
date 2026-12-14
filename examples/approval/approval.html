@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Approval: An approval request · CCPEED-uikit</title>
+<meta name="description" content="An agent asks to cross the boundary: what, where, for how long, the boundary's reason, and the agent's own words marked as such. The answers are plain form buttons; a presence-class request asks for a passkey.">
+<meta name="ccp-component" content="Approval">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<article class="approval" data-risk="high" aria-labelledby="a1-title">
+  <header>
+    <div class="cluster"><span class="badge" data-variant="warning">Waiting on you</span><span class="badge" data-variant="destructive">High risk</span></div>
+    <h3 id="a1-title">Restart postfix on mail, as root</h3>
+    <p>Asked by the task <a href="#">Why did the nightly backup report not arrive?</a> · <ccp-time><time datetime="2026-12-14T01:55:00Z">09:55</time></ccp-time></p>
+  </header>
+  <dl class="approval-facts">
+    <dt>What</dt><dd><code>systemctl restart postfix</code></dd>
+    <dt>Where</dt><dd>mail (LXC 212), as root</dd>
+    <dt>For</dt><dd>20 minutes, then the certificate expires</dd>
+    <dt>Why asked</dt><dd>Restarts the mail relay; mail stops for some seconds.</dd>
+  </dl>
+  <blockquote class="agent-words"><p>Postfix on mail still has the old SES endpoint cached after the DNS change. A restart picks up the new one; then I'll resend last night's report.</p><footer>The agent's own words</footer></blockquote>
+  <form method="post" action="/example/crossings/c-01/decide" class="approval-actions">
+    <input type="hidden" name="request" value="c-01">
+    <button name="decision" value="once" data-variant="primary">Allow once</button>
+    <button name="decision" value="task">Allow for this task</button>
+    <button name="decision" value="refuse" data-variant="destructive">Refuse</button>
+    <details class="refuse-reason"><summary class="muted text-xs">Refuse with a reason</summary>
+      <div class="field mt-1"><label for="a1-reason" class="sr-only">Reason</label><textarea id="a1-reason" name="reason" rows="2" placeholder="Told to the agent, in words it can act on"></textarea></div>
+    </details>
+  </form>
+  <p class="approval-note"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg> Needs your passkey: you'll be asked to sign in again.</p>
+</article>
+</body>
+</html>

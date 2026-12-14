@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Dialog: Dialog · CCPEED-uikit</title>
+<meta name="description" content="A native modal <dialog>, opened and closed by invoker commands (no script). It animates in with CSS and out with js/dialog.js; on a narrow screen it becomes a bottom sheet; closedby=any closes it on a click outside.">
+<meta name="ccp-component" content="Dialog">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<button type="button" data-variant="destructive" commandfor="abandon" command="show-modal" id="open-dialog">Abandon…</button>
+<dialog id="abandon" aria-labelledby="abandon-title" aria-describedby="abandon-desc" closedby="any">
+  <form method="post" action="/example/abandon">
+    <header><h2 id="abandon-title">Abandon this task?</h2><p id="abandon-desc">It ends as Done · abandoned, its VM is destroyed, and the agent is told why.</p></header>
+    <div class="field"><label for="why">Why</label><textarea id="why" name="why" rows="2" required></textarea></div>
+    <footer><button type="button" commandfor="abandon" command="close">Keep it</button><button data-variant="destructive">Abandon</button></footer>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/*
+ * Tables, classless. Wrap in <div class="table-wrap"> to scroll sideways or,
+ * with data-stack, to become label-and-value cards in a narrow container
+ * (each <td data-label="…">). Sorting: <ccp-sortable-table>.
+ */
+.table-wrap { width: 100%; overflow-x: auto; container-type: inline-size; }
+:where(table) { width: 100%; border-collapse: collapse; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+:where(table) caption { caption-side: bottom; margin-top: 1rem; color: var(--muted-foreground); }
+:where(thead) tr { border-bottom: 1px solid var(--border); }
+:where(tbody) tr { border-bottom: 1px solid var(--border); transition: background-color var(--duration-fast); }
+:where(tbody) tr:last-child { border-bottom: 0; }
+@media (hover: hover) { :where(tbody) tr:hover { background: color-mix(in oklab, var(--muted) 50%, transparent); } }
+:where(th) { height: 2.5rem; padding: 0 0.5rem; text-align: start; font-weight: 500; white-space: nowrap; color: var(--foreground); }
+:where(td) { padding: 0.5rem; vertical-align: middle; }
+:where(tfoot) { border-top: 1px solid var(--border); background: color-mix(in oklab, var(--muted) 50%, transparent); font-weight: 500; }
+:where(th, td)[data-align="end"] { text-align: end; }
+
+/* Sortable headers (ccp-sortable-table renders a button in each). */
+th > button.sort {
+  all: unset; display: inline-flex; align-items: center; gap: 0.25rem; cursor: pointer;
+  border-radius: var(--radius-sm); padding: 0.125rem 0.25rem; margin-inline: -0.25rem;
+}
+th > button.sort:focus-visible { box-shadow: var(--ring-shadow); }
+th > button.sort::after { content: "↕"; font-size: 0.75em; color: var(--muted-foreground); }
+th[aria-sort="ascending"] > button.sort::after { content: "↑"; color: var(--foreground); }
+th[aria-sort="descending"] > button.sort::after { content: "↓"; color: var(--foreground); }
+
+@container (width < 32rem) {
+  .table-wrap[data-stack] thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table-wrap[data-stack] :is(tr, td) { display: block; }
+  .table-wrap[data-stack] tr { padding: 0.5rem 0; }
+  .table-wrap[data-stack] td { display: grid; grid-template-columns: 9rem 1fr; gap: 0.5rem; padding: 0.25rem 0.5rem; }
+  .table-wrap[data-stack] td::before { content: attr(data-label); color: var(--muted-foreground); }
+}

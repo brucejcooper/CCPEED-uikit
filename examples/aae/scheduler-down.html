@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Mockup: Scheduler down · CCPEED-uikit</title>
+<meta name="description" content="The page can't reach the scheduler: it shows the last known state at once and says so, and why, in a banner; raising waits.">
+<meta name="ccp-component" content="Mockup">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="mockup">
+<div class="app">
+  <div class="banner" data-variant="destructive" role="status"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 18h.01"/></svg><strong>Can't reach the scheduler.</strong><span>Showing what was known <ccp-time><time datetime="2026-12-14T01:41:00Z">at 09:41</time></ccp-time>. It said: connection refused. Retrying every 10 s.</span><div class="actions"><button type="button" data-size="sm">Retry now</button></div></div>
+  <a class="skip-link btn" href="#main">Skip to content</a>
+  <nav popover id="app-nav" class="app-nav" aria-label="Main">
+    <header><svg class="logo" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> <span>Agents</span></header>
+    <section>
+      <ul>
+        <li><a href="waiting.html" data-shortcut="w"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></svg> <span>Waiting on me</span> <span class="badge" data-state="needs-input">3</span></a></li>
+      </ul>
+    </section>
+    <section>
+      <h3>Boards</h3>
+      <ul>
+        <li><a href="tasks.html" aria-current="page" data-shortcut="t"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg> <span>homelab</span> <span class="count">6</span></a></li>
+        <li><a href="board.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg> <span>homelab as a board</span></a></li>
+        <li><a href="tasks.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg> <span>melissacameron.net</span> <span class="count">1</span></a></li>
+      </ul>
+    </section>
+    <section>
+      <h3>Recent</h3>
+      <ul>
+        <li><a href="task.html"><span class="badge" data-state="needs-input"><span class="sr-only">Needs input</span></span> <span>Why did the nightly backup report not arrive?</span></a></li>
+        <li><a href="finished.html"><span class="badge" data-state="needs-input"><span class="sr-only">Needs input</span></span> <span>Add a DNS record for wp.8bitcloud.com</span></a></li>
+        <li><a href="tasks.html"><span class="badge" data-state="working"><span class="sr-only">Working</span></span> <span>Rotate the mail relay's DKIM key</span></a></li>
+      </ul>
+    </section>
+    <footer>
+      <ul>
+        <li><button type="button" commandfor="shortcuts" command="show-modal" class="only-keyboard"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg> <span>Keyboard shortcuts</span> <kbd>?</kbd></button></li>
+        <li><a href="signin.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg> <span>Bruce · Sign out</span></a></li>
+      </ul>
+    </footer>
+  </nav>
+  <header class="app-header">
+    <button type="button" class="app-menu" data-variant="ghost" data-size="icon" commandfor="app-nav" command="toggle-popover" aria-label="Open navigation"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <h1>homelab</h1>
+    <div class="app-actions"></div>
+  </header>
+  <main class="app-main" id="main">
+    <div class="center stack" data-gap="lg">
+      <form class="card" data-size="sm" method="post" action="/tasks" aria-label="Raise a task">
+  <div class="stack" data-gap="sm">
+    <label for="ask" class="sr-only">The ask</label>
+    <textarea id="ask" name="text" rows="2" placeholder="What do you want done?" data-shortcut="n" disabled></textarea>
+    <div class="cluster" data-justify="between">
+      <span class="muted text-xs">On the board <strong>homelab</strong>. An agent starts within seconds.</span>
+      <button data-variant="primary" disabled>Raise</button>
+    </div>
+  </div>
+</form>
+      <ul class="list" role="list" aria-label="Tasks on homelab">
+  <li data-attention><a href="task.html">
+    <span class="badge" data-state="needs-input">Needs input</span>
+    <span class="list-title">Why did the nightly backup report not arrive?</span>
+    <ccp-time><time datetime="2026-12-14T01:44:00Z">09:44</time></ccp-time>
+    <span class="list-meta">Waiting for your answer: which of the two reports did you mean?</span>
+  </a></li>
+  <li data-attention><a href="finished.html">
+    <span class="badge" data-state="needs-input">Needs input</span>
+    <span class="list-title">Add a DNS record for wp.8bitcloud.com</span>
+    <ccp-time><time datetime="2026-12-14T01:20:00Z">09:20</time></ccp-time>
+    <span class="list-meta">The agent says it is finished. Close it, or reply.</span>
+  </a></li>
+  <li><a href="tasks.html">
+    <span class="badge" data-state="working">Working</span>
+    <span class="list-title">Rotate the mail relay's DKIM key</span>
+    <ccp-time><time datetime="2026-12-14T01:57:00Z">09:57</time></ccp-time>
+    <span class="list-meta">Generated the new key; publishing the DNS record next.</span>
+  </a></li>
+  <li><a href="tasks.html">
+    <span class="badge" data-state="working">Working</span>
+    <span class="list-title">Upgrade Immich to 2.4</span>
+    <ccp-time><time datetime="2026-12-14T01:12:00Z">09:12</time></ccp-time>
+    <span class="list-meta">Status stale: not updated in 48 min. Reading the release notes for breaking changes.</span>
+  </a></li>
+  <li data-muted><a href="tasks.html">
+    <span class="badge" data-state="done-accepted">Done · accepted</span>
+    <span class="list-title">Renew the certificate for aae.8bitcloud.com</span>
+    <ccp-time><time datetime="2026-12-13T08:30:00Z">13 Dec, 16:30</time></ccp-time>
+  </a></li>
+  <li data-muted><a href="tasks.html">
+    <span class="badge" data-state="done-abandoned">Done · abandoned</span>
+    <span class="list-title">Try Ionic for the page</span>
+    <ccp-time><time datetime="2026-12-12T03:00:00Z">12 Dec, 11:00</time></ccp-time>
+    <span class="list-meta">Abandoned by Bruce: it needs CSP nonces.</span>
+  </a></li>
+</ul>
+    </div>
+  </main>
+</div>
+<dialog id="shortcuts" aria-labelledby="shortcuts-title" closedby="any">
+  <div>
+    <header><h2 id="shortcuts-title">Keyboard shortcuts</h2><p>With a keyboard, anywhere but in a text field.</p></header>
+    <dl><dt><kbd>w</kbd></dt><dd>Waiting on me</dd><dt><kbd>t</kbd></dt><dd>The board's tasks</dd><dt><kbd>n</kbd></dt><dd>A new task</dd><dt><kbd>/</kbd></dt><dd>Write to the task</dd><dt><kbd>?</kbd></dt><dd>This help</dd></dl>
+    <footer><button type="button" commandfor="shortcuts" command="close">Close</button></footer>
+  </div>
+</dialog>
+</body>
+</html>

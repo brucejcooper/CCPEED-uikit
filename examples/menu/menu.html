@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Menu: Menu and popover · CCPEED-uikit</title>
+<meta name="description" content="A popover anchored to the button that opens it (the implicit anchor; no anchor names). Plain buttons inside, not an ARIA menu: Tab moves, Escape and a click outside close.">
+<meta name="ccp-component" content="Menu">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<div class="actions">
+  <button type="button" popovertarget="task-menu" id="open-menu">Task <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+  <div popover id="task-menu" class="menu">
+    <div class="menu-label">This task</div>
+    <button type="button">Copy its id</button>
+    <a href="#">Open its record</a>
+    <hr>
+    <button type="button" data-variant="destructive">Abandon…</button>
+  </div>
+  <button type="button" popovertarget="pop" data-variant="ghost">What is this?</button>
+  <div popover id="pop" class="popover">
+    <strong>Status line</strong>
+    <p class="muted">The agent keeps one line saying what it is doing; it goes stale after 30 minutes without an update.</p>
+  </div>
+</div>
+</body>
+</html>

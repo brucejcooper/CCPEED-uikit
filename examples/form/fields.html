@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Form: Fields · CCPEED-uikit</title>
+<meta name="description" content="Inputs, textarea, select, checkbox, radio and switch, classless. A .field groups label, control, description and error; errors show after the person has interacted (:user-invalid).">
+<meta name="ccp-component" content="Form">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<form class="stack center" data-width="narrow" action="/example/settings" method="post">
+  <div class="field">
+    <label for="title">Title</label>
+    <input id="title" name="title" placeholder="What do you want done?" required>
+    <p id="title-d">A line; the agent restates it.</p>
+  </div>
+  <div class="field">
+    <label for="board">Board</label>
+    <select id="board" name="board"><option>homelab</option><option>melissacameron.net</option><option>CCPEED-uikit</option></select>
+  </div>
+  <div class="field">
+    <label for="ask">The ask</label>
+    <textarea id="ask" name="ask" rows="3" placeholder="Say what done looks like."></textarea>
+  </div>
+  <div class="field">
+    <label for="bad">An invalid field</label>
+    <input id="bad" name="bad" value="not-an-email" type="email" aria-invalid="true" aria-describedby="bad-e">
+    <p class="error" id="bad-e">Enter an email address.</p>
+  </div>
+  <fieldset class="stack" data-gap="sm">
+    <legend>Notify me</legend>
+    <label><input type="checkbox" name="n" value="q" checked> When a task asks a question</label>
+    <label><input type="checkbox" name="n" value="a"> When an approval waits</label>
+  </fieldset>
+  <fieldset class="stack" data-gap="sm">
+    <legend>Quiet hours</legend>
+    <label><input type="radio" name="q" value="none"> None</label>
+    <label><input type="radio" name="q" value="night" checked> 22:00 to 07:00</label>
+  </fieldset>
+  <div class="field" data-orientation="horizontal">
+    <label for="sw">Urgent only at night</label>
+    <input id="sw" type="checkbox" role="switch" name="urgent" checked>
+  </div>
+  <div class="actions" data-justify="end"><button type="reset">Reset</button><button data-variant="primary">Save</button></div>
+</form>
+</body>
+</html>

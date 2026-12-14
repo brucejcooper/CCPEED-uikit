@@ -1,0 +1,59 @@
+/*
+ * Alert: a message in the page. data-variant: (none), destructive,
+ * warning, info, success. Use role="alert" only for what has just gone
+ * wrong; role="status" for news; neither for what was there on load.
+ *   <div class="alert" data-variant="warning"><svg…/><strong>Title</strong><p>Text</p></div>
+ *
+ * Banner: a full-width strip at the top of the shell, for the state of the
+ * whole page (the scheduler is down, you are offline).
+ *   <div class="banner" data-variant="destructive" role="status">…</div>
+ */
+.alert {
+  --tone: var(--foreground);
+  display: grid; grid-template-columns: 1fr; gap: 0.125rem 0.75rem;
+  width: 100%; padding: 0.75rem 1rem;
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--card); color: var(--card-foreground);
+  font-size: var(--text-sm);
+}
+.alert:has(> svg, > .alert-icon) { grid-template-columns: auto 1fr; }
+.alert > :is(svg, .alert-icon) { grid-row: span 2; width: 1rem; height: 1rem; margin-top: 0.125rem; color: var(--tone); }
+.alert > :is(strong, h2, h3, h4) { font-size: var(--text-sm); font-weight: 600; }
+.alert > :is(p, div, ul) { color: var(--muted-foreground); }
+.alert > :is(p, div, ul) a { color: inherit; text-decoration: underline; }
+.alert > .actions, .alert > footer { grid-column: 1 / -1; margin-top: 0.5rem; }
+.alert:has(> svg, > .alert-icon) > :is(.actions, footer) { grid-column: 2; }
+.alert[data-variant] {
+  border-color: color-mix(in oklab, var(--tone) 30%, var(--border));
+  background: color-mix(in oklab, var(--tone) 6%, var(--card));
+}
+.alert[data-variant] > :is(strong, h2, h3, h4) { color: color-mix(in oklab, var(--tone) 80%, var(--foreground)); }
+.alert[data-variant] > :is(p, div, ul) { color: color-mix(in oklab, var(--tone) 35%, var(--foreground)); }
+.alert[data-variant="destructive"] { --tone: var(--destructive); }
+.alert[data-variant="warning"] { --tone: var(--warning); }
+.alert[data-variant="info"] { --tone: var(--info); }
+.alert[data-variant="success"] { --tone: var(--success); }
+
+.banner {
+  --tone: var(--warning);
+  grid-column: 1 / -1;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem;
+  padding: 0.5rem 1rem;
+  background: color-mix(in oklab, var(--tone) 14%, var(--background));
+  color: color-mix(in oklab, var(--tone) 40%, var(--foreground));
+  border-bottom: 1px solid color-mix(in oklab, var(--tone) 35%, transparent);
+  font-size: var(--text-sm);
+}
+.banner > strong { color: color-mix(in oklab, var(--tone) 75%, var(--foreground)); }
+.banner > :is(svg, .alert-icon) { width: 1rem; height: 1rem; flex-shrink: 0; color: color-mix(in oklab, var(--tone) 75%, var(--foreground)); }
+.banner > .actions { margin-inline-start: auto; }
+.banner[data-variant="destructive"] { --tone: var(--destructive); }
+.banner[data-variant="info"] { --tone: var(--info); }
+.app > .banner { grid-area: banner; }
+.app:has(> .banner) { grid-template-rows: auto auto 1fr auto; grid-template-areas: "banner" "header" "main" "aside"; }
+@media (width >= 64rem) {
+  .app:has(> .banner) { grid-template-rows: auto auto 1fr auto; grid-template-areas: "nav banner" "nav header" "nav main" "nav aside"; }
+}
+@media (width >= 80rem) {
+  .app:has(> .banner):has(> .app-aside) { grid-template-rows: auto auto 1fr; grid-template-areas: "nav banner banner" "nav header header" "nav main aside"; }
+}

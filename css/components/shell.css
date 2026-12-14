@@ -1,0 +1,128 @@
+/*
+ * The app shell. It is the one thing that switches on the viewport;
+ * everything else switches on its container. Breakpoints: the sidebar
+ * from 64rem, the detail pane from 80rem. In the components layer so its
+ * rules beat the classless button and link styles inside it.
+ */
+/* ---- the app shell -------------------------------------------------------- */
+/*
+ * <div class="app">
+ *   <a class="skip-link" href="#main">Skip to content</a>
+ *   <nav popover id="app-nav" class="app-nav">…</nav>    one nav: a drawer when narrow, the sidebar when wide
+ *   <header class="app-header">…</header>
+ *   <main class="app-main" id="main">…</main>
+ *   <aside class="app-aside">…</aside>                     optional detail pane
+ * </div>
+ */
+.app {
+  display: grid;
+  min-height: 100dvh;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: "header" "main" "aside";
+}
+
+.skip-link { position: absolute; left: 0.5rem; top: -3rem; z-index: 20; }
+.skip-link:focus { top: 0.5rem; }
+
+.app-header {
+  grid-area: header;
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 0.5rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 1rem;
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+  background: color-mix(in oklab, var(--background) 85%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.app-header > :is(h1, h2, .app-title) {
+  flex: 1 1 auto;
+  font-size: var(--text-base); font-weight: 600; line-height: 1.3;
+  min-width: 0; overflow: hidden;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
+.app-header > .app-actions { margin-inline-start: auto; flex-shrink: 0; display: flex; align-items: center; gap: 0.25rem; }
+
+.app-main { grid-area: main; min-width: 0; padding: 1rem; padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+.app-main:has(> .composer:last-child) { padding-bottom: 0; }
+.app-aside { grid-area: aside; min-width: 0; padding: 1rem; border-top: 1px solid var(--border); }
+
+/* The nav as a drawer (narrow): a popover sliding in from the start edge. */
+.app-nav {
+  inset: 0 auto 0 0;
+  margin: 0;
+  width: min(var(--drawer-width), 85vw);
+  height: 100dvh; max-height: none;
+  padding: 0; border: 0;
+  border-inline-end: 1px solid var(--sidebar-border);
+  background: var(--sidebar);
+  color: var(--sidebar-foreground);
+  box-shadow: var(--shadow-lg);
+  display: none; flex-direction: column;
+  overflow-y: auto; overscroll-behavior: contain;
+  translate: -100% 0;
+  transition: translate var(--duration-normal) ease, overlay var(--duration-normal) allow-discrete, display var(--duration-normal) allow-discrete;
+}
+.app-nav:popover-open { display: flex; translate: 0 0; }
+@starting-style { .app-nav:popover-open { translate: -100% 0; } }
+.app-nav::backdrop { background: rgb(0 0 0 / 0%); transition: background var(--duration-normal), overlay var(--duration-normal) allow-discrete, display var(--duration-normal) allow-discrete; }
+.app-nav:popover-open::backdrop { background: rgb(0 0 0 / 40%); }
+@starting-style { .app-nav:popover-open::backdrop { background: rgb(0 0 0 / 0%); } }
+
+/* The nav's insides (after Basecoat's sidebar). */
+.app-nav > header { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; padding-top: max(0.75rem, env(safe-area-inset-top)); min-height: 3.5rem; font-weight: 600; }
+.app-nav > section { padding: 0.5rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.app-nav > section + section { border-top: 1px solid var(--sidebar-border); }
+.app-nav > footer { margin-top: auto; padding: 0.75rem; padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--sidebar-border); }
+.app-nav h3 { font-size: var(--text-xs); font-weight: 500; color: color-mix(in oklab, var(--sidebar-foreground) 70%, transparent); padding: 0.25rem 0.5rem; height: 2rem; display: flex; align-items: center; }
+.app-nav ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.125rem; }
+.app-nav li > a, .app-nav li > button {
+  display: flex; align-items: center; gap: 0.5rem; width: 100%;
+  min-height: 2rem; padding: 0.375rem 0.5rem;
+  border-radius: var(--radius-md); border: 0; background: none; box-shadow: none;
+  color: inherit; text-decoration: none; text-align: start; font-size: var(--text-sm); font-weight: 400;
+  justify-content: flex-start; height: auto;
+}
+.app-nav li > :is(a, button) > kbd { margin-inline-start: auto; }
+@media (pointer: coarse) { .app-nav li > a, .app-nav li > button { min-height: var(--touch-target); font-size: var(--text-base); } }
+.app-nav li > :is(a, button):hover { background: var(--sidebar-accent); color: var(--sidebar-accent-foreground); }
+.app-nav li > :is(a, button)[aria-current] { background: var(--sidebar-accent); color: var(--sidebar-accent-foreground); font-weight: 500; }
+.app-nav li > :is(a, button) > .badge, .app-nav li > :is(a, button) > .count { margin-inline-start: auto; }
+.app-nav li > :is(a, button) > span:not(.badge, .count) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-nav .count { font-size: var(--text-xs); color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+
+/* The nav as the sidebar (wide): an author rule beats the UA's popover hiding. */
+@media (width >= 64rem) {
+  .app {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: "nav header" "nav main" "nav aside";
+  }
+  .app-nav:not(:popover-open) {
+    display: flex;
+    grid-area: nav;
+    position: sticky; top: 0;
+    inset: auto; translate: none;
+    width: auto; height: 100dvh;
+    box-shadow: none;
+    transition: none;
+  }
+  .app-menu { display: none; }
+  .app-main { padding: 1.5rem 2rem; }
+  .app-main:has(> .composer:last-child) { padding-bottom: 0; }
+  .app-aside { padding: 1.5rem 2rem; }
+}
+@media (width >= 80rem) {
+  .app:has(> .app-aside) {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr) 22rem;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "nav header header" "nav main aside";
+  }
+  .app-aside {
+    border-top: 0; border-inline-start: 1px solid var(--border);
+    position: sticky; top: 3.5rem; align-self: start;
+    max-height: calc(100dvh - 3.5rem); overflow-y: auto;
+  }
+}
+

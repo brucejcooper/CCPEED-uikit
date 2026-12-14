@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Mockup: An approval request · CCPEED-uikit</title>
+<meta name="description" content="Waiting on me: an agent asks to cross the boundary. What, where, for how long, the boundary's reason, and the agent's own words, marked; Allow once, Allow for this task, Refuse, as plain form buttons.">
+<meta name="ccp-component" content="Mockup">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="mockup">
+<div class="app">
+  <a class="skip-link btn" href="#main">Skip to content</a>
+  <nav popover id="app-nav" class="app-nav" aria-label="Main">
+    <header><svg class="logo" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> <span>Agents</span></header>
+    <section>
+      <ul>
+        <li><a href="waiting.html" aria-current="page" data-shortcut="w"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></svg> <span>Waiting on me</span> <span class="badge" data-state="needs-input">3</span></a></li>
+      </ul>
+    </section>
+    <section>
+      <h3>Boards</h3>
+      <ul>
+        <li><a href="tasks.html" data-shortcut="t"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg> <span>homelab</span> <span class="count">6</span></a></li>
+        <li><a href="board.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg> <span>homelab as a board</span></a></li>
+        <li><a href="tasks.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg> <span>melissacameron.net</span> <span class="count">1</span></a></li>
+      </ul>
+    </section>
+    <section>
+      <h3>Recent</h3>
+      <ul>
+        <li><a href="task.html"><span class="badge" data-state="needs-input"><span class="sr-only">Needs input</span></span> <span>Why did the nightly backup report not arrive?</span></a></li>
+        <li><a href="finished.html"><span class="badge" data-state="needs-input"><span class="sr-only">Needs input</span></span> <span>Add a DNS record for wp.8bitcloud.com</span></a></li>
+        <li><a href="tasks.html"><span class="badge" data-state="working"><span class="sr-only">Working</span></span> <span>Rotate the mail relay's DKIM key</span></a></li>
+      </ul>
+    </section>
+    <footer>
+      <ul>
+        <li><button type="button" commandfor="shortcuts" command="show-modal" class="only-keyboard"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg> <span>Keyboard shortcuts</span> <kbd>?</kbd></button></li>
+        <li><a href="signin.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg> <span>Bruce · Sign out</span></a></li>
+      </ul>
+    </footer>
+  </nav>
+  <header class="app-header">
+    <button type="button" class="app-menu" data-variant="ghost" data-size="icon" commandfor="app-nav" command="toggle-popover" aria-label="Open navigation"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <h1>Waiting on me</h1>
+    <div class="app-actions"></div>
+  </header>
+  <main class="app-main" id="main">
+    <div class="center stack" data-gap="lg">
+      <p class="muted">Three things wait for you: two requests to cross, and one question.</p>
+      <article class="approval" data-risk="high" aria-labelledby="a1-title">
+        <header>
+          <div class="cluster"><span class="badge" data-variant="warning">Waiting on you</span><span class="badge" data-variant="destructive">High risk</span></div>
+          <h2 id="a1-title">Restart postfix on mail, as root</h2>
+          <p>Asked by <a href="task.html">Why did the nightly backup report not arrive?</a> · <ccp-time><time datetime="2026-12-14T01:55:00Z">09:55</time></ccp-time></p>
+        </header>
+        <dl class="approval-facts">
+          <dt>What</dt><dd><code>systemctl restart postfix</code></dd>
+          <dt>Where</dt><dd>mail (LXC 212), as root</dd>
+          <dt>For</dt><dd>20 minutes, then its certificate expires</dd>
+          <dt>Why asked</dt><dd>Restarts the mail relay; mail stops for some seconds.</dd>
+        </dl>
+        <blockquote class="agent-words"><p>Postfix on mail still has the old SES endpoint cached after the DNS change. A restart picks up the new one; then I'll resend last night's report.</p><footer>The agent's own words</footer></blockquote>
+        <form method="post" action="/crossings/c-01JF3M/decide" class="approval-actions">
+          <input type="hidden" name="request" value="c-01JF3M">
+          <button name="decision" value="once" data-variant="primary">Allow once</button>
+          <button name="decision" value="task">Allow for this task</button>
+          <button name="decision" value="refuse" data-variant="destructive">Refuse</button>
+          <details class="refuse-reason"><summary class="muted text-xs">Refuse with a reason</summary>
+            <div class="field mt-1"><label for="a1-reason" class="sr-only">Reason</label><textarea id="a1-reason" name="reason" rows="2" placeholder="Told to the agent, in words it can act on"></textarea></div>
+          </details>
+        </form>
+        <p class="approval-note"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg> Needs your passkey: you'll sign in again to decide.</p>
+      </article>
+      <article class="approval" aria-labelledby="a2-title">
+        <header>
+          <div class="cluster"><span class="badge" data-variant="warning">Waiting on you</span><span class="badge" data-variant="secondary">Medium risk</span></div>
+          <h2 id="a2-title">Read the fileserver's logs share</h2>
+          <p>Asked by <a href="tasks.html">Upgrade Immich to 2.4</a> · <ccp-time><time datetime="2026-12-14T01:38:00Z">09:38</time></ccp-time></p>
+        </header>
+        <dl class="approval-facts">
+          <dt>What</dt><dd>Read <code>//fileserver/logs/immich/</code></dd>
+          <dt>Where</dt><dd>fileserver (LXC 203), read-only</dd>
+          <dt>Why asked</dt><dd>No rule allows it; the share holds other hosts' journals too.</dd>
+        </dl>
+        <blockquote class="agent-words"><p>I want last week's Immich logs to see whether the 2.3 migration warnings ever cleared.</p><footer>The agent's own words</footer></blockquote>
+        <form method="post" action="/crossings/c-01JF3J/decide" class="approval-actions">
+          <input type="hidden" name="request" value="c-01JF3J">
+          <button name="decision" value="once" data-variant="primary">Allow once</button>
+          <button name="decision" value="task">Allow for this task</button>
+          <button name="decision" value="refuse" data-variant="destructive">Refuse</button>
+        </form>
+      </article>
+      <a class="card" data-size="sm" href="task.html"><header><h2 class="text-sm">A question: Why did the nightly backup report not arrive?</h2><p>PBS's job e-mail (every night), or the weekly summary? · <ccp-time><time datetime="2026-12-14T01:44:00Z">09:44</time></ccp-time></p></header></a>
+    </div>
+  </main>
+</div>
+<dialog id="shortcuts" aria-labelledby="shortcuts-title" closedby="any">
+  <div>
+    <header><h2 id="shortcuts-title">Keyboard shortcuts</h2><p>With a keyboard, anywhere but in a text field.</p></header>
+    <dl><dt><kbd>w</kbd></dt><dd>Waiting on me</dd><dt><kbd>t</kbd></dt><dd>The board's tasks</dd><dt><kbd>n</kbd></dt><dd>A new task</dd><dt><kbd>/</kbd></dt><dd>Write to the task</dd><dt><kbd>?</kbd></dt><dd>This help</dd></dl>
+    <footer><button type="button" commandfor="shortcuts" command="close">Close</button></footer>
+  </div>
+</dialog>
+</body>
+</html>

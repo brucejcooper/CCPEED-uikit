@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Tabs: Segmented control and tabs · CCPEED-uikit</title>
+<meta name="description" content="Two native ways to switch, no script: a segmented control is a radio group (arrow keys move; it filters with its form or by :has()); page tabs are links with aria-current.">
+<meta name="ccp-component" content="Tabs">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<form action="/example/tasks" method="get">
+<fieldset class="segmented">
+  <legend class="sr-only">Show</legend>
+  <label><input type="radio" name="show" value="open" checked> Open <span class="count">5</span></label>
+  <label><input type="radio" name="show" value="mine"> Waiting on me <span class="count">2</span></label>
+  <label><input type="radio" name="show" value="done"> Done</label>
+</fieldset>
+</form>
+<h2 class="example-label">Page tabs</h2>
+<nav class="tabs" aria-label="Task">
+  <a href="#" aria-current="page">Conversation</a><a href="#">Crossings</a><a href="#">Grants</a><a href="#">Measures</a>
+</nav>
+<h2 class="example-label">Line tabs</h2>
+<nav class="tabs" data-variant="line" aria-label="Task (line)">
+  <a href="#" aria-current="page">Conversation</a><a href="#">Crossings</a><a href="#">Grants</a>
+</nav>
+</body>
+</html>

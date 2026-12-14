@@ -1,0 +1,379 @@
+{
+  "schemaVersion": "2.1.0",
+  "readme": "README.md",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "js/stream.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpStream",
+          "tagName": "ccp-stream",
+          "customElement": true,
+          "description": "Follows a conversation over Server-Sent Events (fetch-based): Last-Event-ID replay, dedupe by id, a heartbeat watchdog, reconnect on visibility, pageshow and online, jittered backoff. Applies append, replace, delta and remove events to the .thread inside it; re-dispatches other event types as ccp-stream. Sticks to the bottom until the reader scrolls up, then shows 'Jump to latest (n new)'. Must contain the server-rendered .thread. Sets data-state: connecting, open, closed, paused.",
+          "attributes": [
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "The event stream's URL (same origin). Without it, nothing connects (a static page)."
+            },
+            {
+              "name": "last-event-id",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the last event already rendered into the page, so the first connection replays only what is newer."
+            },
+            {
+              "name": "heartbeat",
+              "type": {
+                "text": "number"
+              },
+              "description": "The server's heartbeat period in ms (default 15000); silence for twice this plus a second reconnects."
+            },
+            {
+              "name": "scroller",
+              "type": {
+                "text": "\"self\" | undefined"
+              },
+              "description": "\"self\" if the element itself scrolls; otherwise the document does."
+            }
+          ],
+          "events": [
+            {
+              "name": "ccp-stream",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "An event type the element does not apply itself: detail {type, data, id}."
+            }
+          ],
+          "members": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CcpStream",
+          "declaration": {
+            "name": "CcpStream",
+            "module": "js/stream.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-stream",
+          "declaration": {
+            "name": "CcpStream",
+            "module": "js/stream.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/composer.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpComposer",
+          "tagName": "ccp-composer",
+          "customElement": true,
+          "description": "Wraps the composer form. Enter sends with (pointer: fine), Shift+Enter is a newline; by touch Enter is a newline. Never sends while an IME is composing. With data-fetch on the form, posts with fetch, clears on success, keeps the text and shows .composer-note on failure.",
+          "attributes": [],
+          "events": [
+            {
+              "name": "ccp-sent",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "After a fetch post succeeded: detail {text}."
+            }
+          ],
+          "members": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CcpComposer",
+          "declaration": {
+            "name": "CcpComposer",
+            "module": "js/composer.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-composer",
+          "declaration": {
+            "name": "CcpComposer",
+            "module": "js/composer.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/copy.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpCopy",
+          "tagName": "ccp-copy",
+          "customElement": true,
+          "description": "Copies the text of the element named by for= (or its value= attribute) when a button inside it is pressed; sets data-copied for 2 s and announces 'Copied'.",
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the element whose text (or value) to copy."
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "description": "Literal text to copy instead."
+            }
+          ],
+          "events": [
+            {
+              "name": "ccp-copy",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "After a successful copy."
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "copy",
+              "description": "Copy now."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CcpCopy",
+          "declaration": {
+            "name": "CcpCopy",
+            "module": "js/copy.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-copy",
+          "declaration": {
+            "name": "CcpCopy",
+            "module": "js/copy.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/sortable-table.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpSortableTable",
+          "tagName": "ccp-sortable-table",
+          "customElement": true,
+          "description": "Wraps a <table>; each th[data-sort=text|number|time] becomes a sort button; sorts the first tbody and sets aria-sort. A cell's data-value, or a <time datetime> in it, is the sort key.",
+          "attributes": [],
+          "events": [
+            {
+              "name": "ccp-sort",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "After sorting: detail {column, direction}."
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "sort",
+              "description": "sort(th): sort by that header, toggling direction."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CcpSortableTable",
+          "declaration": {
+            "name": "CcpSortableTable",
+            "module": "js/sortable-table.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-sortable-table",
+          "declaration": {
+            "name": "CcpSortableTable",
+            "module": "js/sortable-table.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/time.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpTime",
+          "tagName": "ccp-time",
+          "customElement": true,
+          "description": "Shows the <time datetime> inside it relative to now (Intl.RelativeTimeFormat, short), with the full local date as title; refreshes every 30 s and on visibility. The server's text is the fallback.",
+          "attributes": [
+            {
+              "name": "format",
+              "type": {
+                "text": "\"relative\" | \"datetime\""
+              },
+              "description": "relative (default) or the full local date and time."
+            }
+          ],
+          "events": [],
+          "members": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CcpTime",
+          "declaration": {
+            "name": "CcpTime",
+            "module": "js/time.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-time",
+          "declaration": {
+            "name": "CcpTime",
+            "module": "js/time.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/dialog.js",
+      "description": "Exit transitions for every <dialog> in every engine (intercepts close commands, Escape and method=dialog forms; sets data-closing), and a click outside closes a dialog with closedby=\"any\".",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "closeDialog",
+          "description": "closeDialog(dialog, returnValue?): close after the exit transition."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "closeDialog",
+          "declaration": {
+            "name": "closeDialog",
+            "module": "js/dialog.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/shell.js",
+      "description": "The app shell's nav: following a link closes the drawer; widening the window while it is open puts it back in its column.",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/tooltip.js",
+      "description": "Desktop tooltips: [data-tooltip=id] shows popover=manual #id on hover (400 ms) and keyboard focus, only under (hover: hover) and (pointer: fine); anchors through CSSOM.",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/shortcuts.js",
+      "description": "Keyboard shortcuts from markup: [data-shortcut=key] is clicked (or focused, for a field) on that key; ? opens dialog#shortcuts. Never while typing, with Ctrl/Alt/Meta, or under a modal. Sets aria-keyshortcuts.",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/viewport.js",
+      "description": "iOS keyboard: writes its height to --keyboard-inset on :root (and data-keyboard when open); .composer pads by it.",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/toast.js",
+      "description": "Toasts in a manual popover with role=status.",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "toast",
+          "description": "toast(message, {variant?: 'success'|'destructive', timeout?: ms}): show a passing message."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "toast",
+          "declaration": {
+            "name": "toast",
+            "module": "js/toast.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/ccpeed.js",
+      "description": "Imports every module; re-exports toast and closeDialog.",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "toast",
+          "description": "See js/toast.js."
+        },
+        {
+          "kind": "function",
+          "name": "closeDialog",
+          "description": "See js/dialog.js."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "toast",
+          "declaration": {
+            "name": "toast",
+            "module": "js/ccpeed.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "closeDialog",
+          "declaration": {
+            "name": "closeDialog",
+            "module": "js/ccpeed.js"
+          }
+        }
+      ]
+    }
+  ]
+}

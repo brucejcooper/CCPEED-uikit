@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Card: Card · CCPEED-uikit</title>
+<meta name="description" content="A card: header (title, description, an optional action), body sections, footer. Lays out by its own width.">
+<meta name="ccp-component" content="Card">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<div class="grid">
+  <article class="card">
+    <header><h3>Measures</h3><p>This task so far.</p><button class="card-action" data-variant="ghost" data-size="icon-sm" aria-label="More"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></header>
+    <dl><dt>Runs</dt><dd>3 (1 died)</dd><dt>Turns</dt><dd>41</dd><dt>Questions</dt><dd>1, waited 52 min</dd><dt>Cost</dt><dd>$1.84</dd></dl>
+    <footer><a class="btn" data-size="sm" href="#">Details</a></footer>
+  </article>
+  <article class="card" data-size="sm">
+    <header><h3>A small card</h3><p>data-size="sm" tightens it.</p></header>
+    <section><p>Cards are for things that stand apart: a task's facts, a board, a grant.</p></section>
+  </article>
+</div>
+</body>
+</html>

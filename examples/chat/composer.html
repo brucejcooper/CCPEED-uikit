@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Chat: Composer · CCPEED-uikit</title>
+<meta name="description" content="The reply box: a textarea that grows with its text (field-sizing), pinned to the bottom. With a keyboard Enter sends and Shift+Enter is a new line; by touch Enter is a new line and the button sends. ccp-composer adds the Enter rule; the form posts without it.">
+<meta name="ccp-component" content="Chat">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<div class="stack" data-gap="xl">
+<ccp-composer>
+<form class="composer" method="post" action="/example/t/t-01/say">
+  <div class="composer-box">
+    <label for="say" class="sr-only">Message</label>
+    <textarea id="say" name="text" rows="1" enterkeyhint="send" placeholder="Write to the task" data-shortcut="/"></textarea>
+    <div class="composer-bar">
+      <span class="composer-hint" data-keyboard>Enter to send · Shift+Enter for a new line</span>
+      <button data-variant="primary" data-size="icon" aria-label="Send" id="send"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </div>
+  </div>
+</form>
+</ccp-composer>
+<ccp-composer>
+<form class="composer" method="post" action="/example/t/t-01/say">
+  <div class="composer-box">
+    <p class="composer-note" role="status">What you send now answers the agent's question.</p>
+    <label for="say2" class="sr-only">Your answer</label>
+    <textarea id="say2" name="text" rows="1" enterkeyhint="send" placeholder="Your answer">The one from PBS, please.
+It used to arrive at about 3 a.m.</textarea>
+    <div class="composer-bar">
+      <button type="button" data-variant="ghost" data-size="sm">Close: accept as done</button>
+      <button data-variant="primary" data-size="icon" aria-label="Answer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </div>
+  </div>
+</form>
+</ccp-composer>
+</div>
+</body>
+</html>
