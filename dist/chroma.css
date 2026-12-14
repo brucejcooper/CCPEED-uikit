@@ -1,0 +1,111 @@
+@layer chroma {
+  .chroma {
+    --code-fg: var(--foreground);
+    --code-muted: var(--muted-foreground);
+    --code-string: color-mix(in oklab, var(--info) 65%, var(--foreground));
+    --code-literal: color-mix(in oklab, var(--info) 40%, var(--foreground));
+    --code-added: var(--success);
+    --code-removed: var(--destructive);
+    --code-line: color-mix(in oklab, var(--foreground) 6%, transparent);
+    color: var(--code-fg);
+  }
+
+  .chroma .line {
+    display: flex;
+  }
+
+  .chroma .cl {
+    flex: 1;
+  }
+
+  .chroma .hl {
+    background: var(--code-line);
+    display: block;
+  }
+
+  .chroma :is(.ln, .lnt) {
+    color: var(--code-muted);
+    user-select: none;
+    font-variant-numeric: tabular-nums;
+    padding-inline-end: 1em;
+  }
+
+  .chroma :is(.lntable, .lntd) {
+    border-spacing: 0;
+    vertical-align: top;
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt) {
+    font-weight: 600;
+  }
+
+  .chroma .kt, .chroma :is(.nf, .fm, .nc, .nn, .ne, .nt, .nd) {
+    font-weight: 500;
+  }
+
+  .chroma :is(.nb, .bp, .no, .nl, .na, .nv, .vc, .vg, .vi, .vm) {
+    color: var(--code-fg);
+  }
+
+  .chroma .na {
+    color: var(--code-muted);
+  }
+
+  .chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .sh, .s1, .sx, .ss) {
+    color: var(--code-string);
+  }
+
+  .chroma :is(.se, .si, .sr) {
+    color: var(--code-string);
+    font-weight: 500;
+  }
+
+  .chroma :is(.m, .mb, .mf, .mh, .mi, .il, .mo, .l, .ld), .chroma :is(.kc, .no) {
+    color: var(--code-literal);
+  }
+
+  .chroma :is(.o, .p) {
+    color: var(--code-muted);
+  }
+
+  .chroma .ow {
+    color: var(--code-fg);
+    font-weight: 600;
+  }
+
+  .chroma :is(.c, .ch, .cm, .c1, .cs) {
+    color: var(--code-muted);
+    font-style: italic;
+  }
+
+  .chroma :is(.cp, .cpf) {
+    color: var(--code-muted);
+  }
+
+  .chroma .gd {
+    color: var(--code-removed);
+  }
+
+  .chroma .gi {
+    color: var(--code-added);
+  }
+
+  .chroma .ge {
+    font-style: italic;
+  }
+
+  .chroma .gs, .chroma :is(.gh, .gu) {
+    font-weight: 600;
+  }
+
+  .chroma :is(.go, .gp) {
+    color: var(--code-muted);
+  }
+
+  .chroma :is(.gr, .gt, .err) {
+    color: var(--code-removed);
+  }
+}

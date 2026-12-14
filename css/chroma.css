@@ -1,0 +1,54 @@
+/*
+ * Syntax highlighting for Chroma's HTML (Go's github.com/alecthomas/chroma,
+ * html.WithClasses(true)): opt in by linking dist/chroma.css after
+ * ccpeed.css. Neutral and stark, from the kit's own tokens, so it follows
+ * light and dark: structure in weight and greys, a cool accent for strings
+ * and literals, red and green only for a diff. No theme of Chroma's own.
+ *   <figure class="code"><pre class="chroma"><code><span class="line"><span class="cl"><span class="kd">func</span> …</span></span></code></pre></figure>
+ * In its own layer, after the kit's (it beats .code's colours, and a page's
+ * unlayered styles beat it).
+ */
+@layer chroma {
+  .chroma {
+    --code-fg: var(--foreground);
+    --code-muted: var(--muted-foreground);
+    --code-string: color-mix(in oklab, var(--info) 65%, var(--foreground));
+    --code-literal: color-mix(in oklab, var(--info) 40%, var(--foreground));
+    --code-added: var(--success);
+    --code-removed: var(--destructive);
+    --code-line: color-mix(in oklab, var(--foreground) 6%, transparent);
+    color: var(--code-fg);
+  }
+  .chroma .line { display: flex; }
+  .chroma .cl { flex: 1; }
+  .chroma .hl { display: block; background: var(--code-line); }
+  /* Line numbers (html.WithLineNumbers). */
+  .chroma :is(.ln, .lnt) { color: var(--code-muted); padding-inline-end: 1em; user-select: none; font-variant-numeric: tabular-nums; }
+  .chroma :is(.lntable, .lntd) { border-spacing: 0; padding: 0; margin: 0; border: 0; vertical-align: top; }
+  /* Keywords: the structure, in weight. */
+  .chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt) { font-weight: 600; }
+  .chroma .kt { font-weight: 500; }
+  /* Names: plain; definitions and tags a little heavier. */
+  .chroma :is(.nf, .fm, .nc, .nn, .ne, .nt, .nd) { font-weight: 500; }
+  .chroma :is(.nb, .bp, .no, .nl, .na, .nv, .vc, .vg, .vi, .vm) { color: var(--code-fg); }
+  .chroma .na { color: var(--code-muted); }
+  /* Strings and literals: the one accent, cool. */
+  .chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .sh, .s1, .sx, .ss) { color: var(--code-string); }
+  .chroma :is(.se, .si, .sr) { color: var(--code-string); font-weight: 500; }
+  .chroma :is(.m, .mb, .mf, .mh, .mi, .il, .mo, .l, .ld) { color: var(--code-literal); }
+  .chroma :is(.kc, .no) { color: var(--code-literal); }
+  /* Operators and punctuation: quiet. */
+  .chroma :is(.o, .p) { color: var(--code-muted); }
+  .chroma .ow { color: var(--code-fg); font-weight: 600; }
+  /* Comments: muted, italic. */
+  .chroma :is(.c, .ch, .cm, .c1, .cs) { color: var(--code-muted); font-style: italic; }
+  .chroma :is(.cp, .cpf) { color: var(--code-muted); }
+  /* Generic: diffs, prompts, output. */
+  .chroma .gd { color: var(--code-removed); }
+  .chroma .gi { color: var(--code-added); }
+  .chroma .ge { font-style: italic; }
+  .chroma .gs { font-weight: 600; }
+  .chroma :is(.gh, .gu) { font-weight: 600; }
+  .chroma :is(.go, .gp) { color: var(--code-muted); }
+  .chroma :is(.gr, .gt, .err) { color: var(--code-removed); }
+}

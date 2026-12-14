@@ -302,3 +302,78 @@ test("alert dialog: focus on the safe choice", async ({ page }, info) => {
   await expect(page.locator("#confirm-delete")).toBeVisible();
   await expect(page.locator('#confirm-delete button:has-text("Cancel")')).toBeFocused();
 });
+
+// ccp-composer only holds back its own send while empty; other submitters
+// pass, and data-fetch honours their formaction and formmethod.
+test("composer: an empty field blocks only the send; formaction and formmethod are honoured", async ({ page }) => {
+  await open(page, "examples/chat/composer.html");
+  const seen = [];
+  await page.route("**/x/**", (route) => { const r = route.request(); seen.push(`${r.method()} ${new URL(r.url()).pathname}${new URL(r.url()).search}`); route.fulfill({ status: 200, body: "ok" }); });
+  await page.evaluate(() => {
+    document.body.insertAdjacentHTML("beforeend", `
+      <ccp-composer id="cf"><form class="composer" method="post" action="/x/say" data-fetch><div class="composer-box">
+        <textarea name="text" aria-label="Message"></textarea>
+        <div class="composer-bar">
+          <button data-variant="primary" id="cf-send" name="op" value="send">Send</button>
+          <button id="cf-close" formaction="/x/close" name="op" value="close">Close</button>
+          <button id="cf-find" formaction="/x/find" formmethod="get" name="op" value="find">Find</button>
+        </div></div></form></ccp-composer>
+      <ccp-composer id="cn"><form class="composer" method="post" action="/x/plain"><div class="composer-box">
+        <textarea name="text" aria-label="Message"></textarea>
+        <div class="composer-bar"><button id="cn-send">Send</button><button id="cn-close" formaction="/x/plain-close">Close</button></div></div></form></ccp-composer>`);
+  });
+  await page.locator("#cf-send").click();
+  await page.waitForTimeout(200);
+  expect(seen).toEqual([]); // empty: the send is held back
+  await page.locator("#cf-close").click();
+  await expect.poll(() => seen).toEqual(["POST /x/close"]);
+  await page.locator("#cf-find").click();
+  await expect.poll(() => seen.at(-1)).toMatch(/^GET \/x\/find\?text=&op=find$/);
+  await page.locator("#cf textarea").fill("Hello");
+  await page.locator("#cf-send").click();
+  await expect.poll(() => seen.at(-1)).toBe("POST /x/say");
+  await expect(page.locator("#cf textarea")).toHaveValue("");
+  // Without data-fetch: the other submitter's native submit isn't blocked
+  // (the examples' own handler then says where it would post).
+  expect(await page.evaluate(() => {
+    const c = document.querySelector("#cn");
+    return [c.isSend(null), c.isSend(document.querySelector("#cn-send")), c.isSend(document.querySelector("#cn-close"))];
+  })).toEqual([true, true, false]);
+  await page.locator("#cn-close").click();
+  await expect(page.locator("ccp-toaster")).toContainText("would post to /x/plain-close");
+});
+
+test("badge: the backlog and queued states, neutral", async ({ page }) => {
+  await open(page, "examples/badge/task-states.html");
+  const dot = (s) => page.locator(`.badge[data-state="${s}"]`).evaluate((b) => { const c = getComputedStyle(b, "::before"); return { bg: c.backgroundColor, border: c.borderTopStyle, tone: getComputedStyle(b).getPropertyValue("--tone").trim() }; });
+  const backlog = await dot("backlog");
+  const queued = await dot("queued");
+  expect(backlog.border).toBe("solid");
+  expect(backlog.bg).toMatch(/rgba\(0, 0, 0, 0\)|transparent/);
+  expect(queued.bg).not.toMatch(/rgba\(0, 0, 0, 0\)|transparent/);
+  expect(queued.tone).toBe(backlog.tone);
+  await expect(page.locator('.badge[data-state="queued"]')).toHaveText("Queued");
+});
+
+for (const scheme of ["light", "dark"]) {
+  test(`chroma: opt-in, neutral and stark (${scheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await open(page, "examples/code/chroma.html");
+    const r = await page.evaluate(() => {
+      const rgb = (c) => { const x = document.createElement("canvas").getContext("2d"); x.fillStyle = c; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+      const st = (sel) => getComputedStyle(document.querySelector(`.chroma ${sel}`));
+      const muted = getComputedStyle(document.body).getPropertyValue("--muted-foreground");
+      const probe = document.createElement("span");
+      probe.style.setProperty("color", "var(--muted-foreground)");
+      document.body.append(probe);
+      return { keyword: st(".kd").fontWeight, comment: st(".c1").color, commentStyle: st(".c1").fontStyle, mutedColor: getComputedStyle(probe).color, string: rgb(st(".s").color), fg: st(".nx").color, body: getComputedStyle(document.body).color, removed: st(".gd").color, added: st(".gi").color, muted };
+    });
+    expect(Number(r.keyword)).toBeGreaterThanOrEqual(600);
+    expect(r.comment).toBe(r.mutedColor);
+    expect(r.commentStyle).toBe("italic");
+    expect(r.fg).toBe(r.body);
+    const [red, , blue] = r.string;
+    expect(blue, `strings are cool, not warm: ${r.string}`).toBeGreaterThan(red);
+    expect(r.removed).not.toBe(r.added);
+  });
+}

@@ -17,6 +17,8 @@ mkdir -p dist/js
 $(tool ccpeed-tokens) -tokens tokens -css css/tokens.css -json dist/tokens.json
 lightningcss --bundle --targets "$targets" css/ccpeed.css -o dist/ccpeed.css
 lightningcss --bundle --minify --targets "$targets" css/ccpeed.css -o dist/ccpeed.min.css
+# Opt-in: syntax highlighting for Chroma's class names.
+lightningcss --bundle --targets "$targets" css/chroma.css -o dist/chroma.css
 rm -f dist/js/*.js
 cp js/*.js dist/js/
 cp custom-elements.json dist/custom-elements.json

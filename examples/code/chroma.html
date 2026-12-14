@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Code: Syntax highlighting (Chroma) · CCPEED-uikit</title>
+<meta name="description" content="Chroma's HTML (html.WithClasses) styled by the opt-in dist/chroma.css: weight and greys for structure, one cool accent for strings and literals, red and green only in a diff. From the kit's tokens, so light and dark follow.">
+<meta name="ccp-component" content="Code">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../dist/chroma.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<div class="stack">
+<figure class="code"><figcaption>main.go</figcaption><pre class="chroma" tabindex="0"><code><span class="line"><span class="cl"><span class="c1">// Serve the kit at its version, with the page's import map.
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span> <span class="nf">routes</span><span class="p">(</span><span class="nx">mux</span> <span class="o">*</span><span class="nx">http</span><span class="p">.</span><span class="nx">ServeMux</span><span class="p">)</span> <span class="kt">string</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">	<span class="nx">base</span> <span class="o">:=</span> <span class="nx">uikit</span><span class="p">.</span><span class="nf">Mount</span><span class="p">(</span><span class="nx">mux</span><span class="p">,</span> <span class="s">"/ui/"</span><span class="p">)</span>
+</span></span><span class="line hl"><span class="cl">	<span class="nx">tag</span><span class="p">,</span> <span class="nx">hash</span> <span class="o">:=</span> <span class="nx">uikit</span><span class="p">.</span><span class="nf">ImportMap</span><span class="p">(</span><span class="nx">base</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">	<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nx">hash</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="o">||</span> <span class="nx">tag</span> <span class="o">==</span> <span class="s">""</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">		<span class="nb">panic</span><span class="p">(</span><span class="s">"no import map"</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">	<span class="p">}</span>
+</span></span><span class="line"><span class="cl">	<span class="k">return</span> <span class="nx">base</span> <span class="c1">// e.g. &#34;/ui/0.5.1/&#34;
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></figure>
+<figure class="code"><figcaption>a diff</figcaption><pre class="chroma" tabindex="0"><code><span class="line"><span class="cl"><span class="gu">@@ -1,3 +1,3 @@</span>
+</span></span><span class="line"><span class="cl"><span class="gd">-mux.Handle("/ui/v0/", http.StripPrefix("/ui/v0", uikit.Handler()))
+</span></span></span><span class="line"><span class="cl"><span class="gi">+base := uikit.Mount(mux, "/ui/")
+</span></span></span><span class="line"><span class="cl"> tag, hash := uikit.ImportMap(base)</span></span></code></pre></figure>
+</div>
+</body>
+</html>

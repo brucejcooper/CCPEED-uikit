@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.5.1 (2026-12-14)
+
+Four things the agents' page found:
+
+- `ccp-composer` holds back only its own send while the field is empty
+  (Enter, a `[data-send]` button, or the form's first submit button); any
+  other submitter (Close, Abandon) goes through.
+- With `data-fetch`, the submitter's `formaction` and `formmethod` are
+  honoured (GET puts the fields in the query); the field is cleared only
+  after a send; `ccp-sent`'s detail now has `submitter`, `action` and
+  `method`.
+- Badge states `backlog` (a hollow neutral dot) and `queued` (a solid
+  neutral one), beside working, needs-input, done-accepted and
+  done-abandoned; `.dot` too.
+- `dist/chroma.css`, opt-in: syntax highlighting for Chroma's class names
+  (`html.WithClasses`), neutral and stark from the kit's tokens, light and
+  dark, in its own layer. Documented in "Using the kit from a Go server";
+  example `examples/code/chroma.html`.
+
 ## v0.5.0 (2026-12-14)
 
 - **Served at its exact version.** No more `/ui/v0/`: the kit lives at

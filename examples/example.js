@@ -27,6 +27,6 @@ document.addEventListener("submit", (e) => {
   if (f instanceof HTMLFormElement && f.method !== "dialog" && f.closest("body.example, body.mockup")) {
     e.preventDefault();
     const d = e.submitter && e.submitter.value ? `: ${e.submitter.value}` : "";
-    toast(`(Example) the form would post to ${f.getAttribute("action") || "this page"}${d}.`);
+    toast(`(Example) the form would post to ${e.submitter?.getAttribute("formaction") || f.getAttribute("action") || "this page"}${d}.`);
   }
 });

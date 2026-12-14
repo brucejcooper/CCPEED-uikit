@@ -245,3 +245,17 @@ func TestPackageJSON(t *testing.T) {
 		t.Errorf("package.json: %+v; want @ccpeed/uikit, private, version %s", p, Version)
 	}
 }
+
+// Chroma's styles are opt-in: their own file, not in ccpeed.css.
+func TestChromaOptIn(t *testing.T) {
+	b, err := fs.ReadFile(FS, "chroma.css")
+	if err != nil || !strings.Contains(string(b), ".chroma .kd") && !strings.Contains(string(b), ".chroma :is(") {
+		t.Fatalf("chroma.css: %v", err)
+	}
+	for _, f := range []string{"ccpeed.css", "ccpeed.min.css"} {
+		c, _ := fs.ReadFile(FS, f)
+		if strings.Contains(string(c), ".chroma") {
+			t.Errorf("%s has Chroma's styles; they are opt-in (chroma.css)", f)
+		}
+	}
+}

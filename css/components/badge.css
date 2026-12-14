@@ -1,7 +1,9 @@
 /*
  * Badges. <span class="badge"> with data-variant (secondary, outline,
  * destructive, success, warning, info) or, for a task, data-state:
- *   working | needs-input | done-accepted | done-abandoned
+ *   backlog | queued | working | needs-input | done-accepted | done-abandoned
+ * (backlog: a hollow neutral dot; queued: a solid neutral one; both neutral,
+ * since nothing is happening yet.)
  * A state badge carries its word, never colour alone.
  */
 .badge {
@@ -33,13 +35,14 @@
 .badge[data-variant="info"] { --tone: var(--info); }
 
 .badge:is([data-state], [data-variant="success"], [data-variant="warning"], [data-variant="info"]) { --badge-bg: var(--background); --badge-fg: var(--foreground); --badge-border: var(--border); }
+.badge[data-state="backlog"], .badge[data-state="queued"] { --tone: var(--muted-foreground); }
 .badge[data-state="needs-input"] { --tone: var(--warning); }
 .badge[data-state="working"] { --tone: var(--info); }
 .badge[data-state="done-accepted"] { --tone: var(--success); }
 .badge[data-state="done-abandoned"] { --tone: var(--muted-foreground); --badge-fg: var(--muted-foreground); }
 .badge:is([data-state], [data-variant="success"], [data-variant="warning"], [data-variant="info"])::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--tone); flex-shrink: 0; }
 .badge[data-state="working"]::before { animation: ccp-badge-pulse 2s ease-in-out infinite; }
-.badge[data-state="done-abandoned"]::before { background: transparent; border: 1.5px solid var(--tone); }
+.badge:is([data-state="done-abandoned"], [data-state="backlog"])::before { background: transparent; border: 1.5px solid var(--tone); }
 @keyframes ccp-badge-pulse { 50% { opacity: 0.35; } }
 
 /* Counts and bare dots. <span class="badge" data-count>12</span>;
@@ -50,3 +53,4 @@
 .dot[data-state="working"], .dot[data-variant="info"] { --tone: var(--info); }
 .dot[data-state="done-accepted"], .dot[data-variant="success"] { --tone: var(--success); }
 .dot[data-variant="destructive"] { --tone: var(--destructive); }
+.dot:is([data-state="backlog"], [data-state="done-abandoned"]) { background: transparent; border: 1.5px solid var(--tone, var(--muted-foreground)); }

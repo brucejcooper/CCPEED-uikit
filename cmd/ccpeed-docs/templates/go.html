@@ -33,6 +33,13 @@ w.Header().Set("Content-Security-Policy",
     <p>The map names every module <code>@ccpeed/uikit/&lt;module&gt;.js</code> and gives each one's <code>integrity</code> (sha384), so the browser refuses a module whose bytes changed, including the ones a module reaches by its relative imports (they resolve to the same URLs). It is an inline script, so the CSP must allow it by its hash; the hash is of the exact bytes <code>ImportMap</code> returns, so compute both from one call. The map is built from <code>dist/importmap.json</code> (made by <code>cmd/ccpeed-importmap</code> in the build), with the base filled in.</p>
   </section>
   <section class="stack">
+    <h2>Syntax highlighting (Chroma)</h2>
+    <p>If the server highlights code with <a href="https://github.com/alecthomas/chroma">Chroma</a>, render with classes (<code>html.New(html.WithClasses(true))</code>) and link the kit's opt-in stylesheet after <code>ccpeed.css</code>; it follows light and dark from the kit's tokens (neutral: weight and greys for structure, one cool accent for strings, red and green only in diffs). Don't also write Chroma's own theme CSS.</p>
+    <figure class="code"><figcaption>html</figcaption><pre tabindex="0"><code>&lt;link rel="stylesheet" href="/ui/{{.Release}}/ccpeed.css"&gt;
+&lt;link rel="stylesheet" href="/ui/{{.Release}}/chroma.css"&gt;
+&lt;figure class="code"&gt;&lt;pre class="chroma"&gt;…Chroma's output…&lt;/pre&gt;&lt;/figure&gt;</code></pre></figure>
+  </section>
+  <section class="stack">
     <h2>The API</h2>
     <div class="table-wrap"><table>
       <thead><tr><th>Name</th><th>What it is</th></tr></thead>

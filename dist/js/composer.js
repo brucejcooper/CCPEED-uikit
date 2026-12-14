@@ -3,8 +3,9 @@
 // Enter is a new line and the Send button sends (enterkeyhint="send" labels
 // the iOS key). Enter while composing (CJK input methods) never sends.
 //
-// With data-fetch on the form, it posts with fetch and clears the field on
-// success, keeping the text and showing why on failure; without it, the form
+// With data-fetch on the form, it posts with fetch (honouring the
+// submitter's formaction and formmethod) and clears the field on success,
+// keeping the text and showing why on failure; without it, the form
 // posts as any form does (and works with JavaScript off).
 //
 //   <ccp-composer><form class="composer" method="post" action="…" data-fetch>…<textarea name="text">…</form></ccp-composer>
@@ -56,19 +57,40 @@ export class CcpComposer extends HTMLElement {
     if (n) { n.textContent = text; n.hidden = !text; }
   }
 
+  // The composer's own send: Enter (no submitter), a [data-send] button, or
+  // the form's default (first) submit button. Only it is held back while the
+  // field is empty; any other submitter (Close, Abandon…) goes through.
+  isSend(submitter) {
+    if (!submitter) return true;
+    if (submitter.hasAttribute("data-send")) return true;
+    return submitter === this.form.querySelector('button:not([type]), button[type="submit"], input[type="submit"]');
+  }
+
   async submit(e) {
-    if (!this.field.value.trim()) { e.preventDefault(); return; }
+    const send = this.isSend(e.submitter);
+    if (send && !this.field.value.trim()) { e.preventDefault(); return; }
     if (!this.form.hasAttribute("data-fetch")) return;
     e.preventDefault();
     const body = new FormData(this.form, e.submitter);
     const text = this.field.value;
+    // The submitter's formaction and formmethod win, as in a native submit.
+    const s = e.submitter;
+    const action = s?.hasAttribute("formaction") ? s.formAction : this.form.action;
+    const method = (s?.hasAttribute("formmethod") ? s.formMethod : this.form.method).toUpperCase() === "GET" ? "GET" : "POST";
+    let url = action;
+    const init = { method, credentials: "same-origin", headers: { Accept: "text/html" } };
+    if (method === "GET") {
+      const u = new URL(action, location.href);
+      for (const [k, v] of body) if (typeof v === "string") u.searchParams.append(k, v);
+      url = u.href;
+    } else init.body = body;
     this.form.setAttribute("aria-busy", "true");
     try {
-      const res = await fetch(this.form.action, { method: "POST", body, credentials: "same-origin", headers: { Accept: "text/html" } });
+      const res = await fetch(url, init);
       if (!res.ok) throw new Error((await res.text()).slice(0, 200) || `HTTP ${res.status}`);
-      if (this.field.value === text) this.field.value = "";
+      if (send && this.field.value === text) this.field.value = "";
       this.note("");
-      this.dispatchEvent(new CustomEvent("ccp-sent", { bubbles: true, detail: { text } }));
+      this.dispatchEvent(new CustomEvent("ccp-sent", { bubbles: true, detail: { text: send ? text : "", submitter: s || null, action: url, method } }));
     } catch (err) {
       this.note(`Not sent: ${err.message}. Your text is still here.`);
     } finally {

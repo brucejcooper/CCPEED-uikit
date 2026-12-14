@@ -14,10 +14,10 @@ every element, attribute and event.
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="/ui/0.5.0/ccpeed.css">
+<link rel="stylesheet" href="/ui/0.5.1/ccpeed.css">
 <!-- one line per custom element (or opt-in attribute) the page uses: -->
-<script type="module" src="/ui/0.5.0/js/shell.js"></script>
-<script type="module" src="/ui/0.5.0/js/time.js"></script>
+<script type="module" src="/ui/0.5.1/js/shell.js"></script>
+<script type="module" src="/ui/0.5.1/js/time.js"></script>
 </head>
 <body>…</body>
 </html>
@@ -37,10 +37,10 @@ a module's specifier is `@ccpeed/uikit/dialog.js`. The Go module stays
 `git.8bitcloud.com/bruce/CCPEED-uikit`.
 
 **Served at its exact version.** The kit's path names its version
-(`/ui/0.5.0/`), its files are cached forever (`Cache-Control: public,
+(`/ui/0.5.1/`), its files are cached forever (`Cache-Control: public,
 max-age=31536000, immutable`), and only the page changes with a release.
 Never serve it at a path without the version, and never put two builds at
-one path: a build that isn't the tagged release is `0.5.0+<shortrev>`
+one path: a build that isn't the tagged release is `0.5.1+<shortrev>`
 (`-dirty`), at a path of its own. From Go: `base := uikit.Mount(mux,
 "/ui/")`, then `tag, hash := uikit.ImportMap(base)` in the page's head
 before any module, and `hash` in the CSP's `script-src`. The import map
@@ -144,8 +144,10 @@ base-uri 'none'; form-action 'self'`. If the page sets
 - Buttons: `data-variant` = `primary`, `secondary`, `outline` (the default),
   `ghost`, `link`, `destructive`; `data-size` = `sm`, `lg`, `icon`, `icon-sm`.
 - Badges: `data-variant` = `primary`, `secondary`, `outline`, `destructive`,
-  `success`, `warning`, `info`; `data-state` = `working`, `needs-input`,
-  `done-accepted`, `done-abandoned` (an outline badge with a coloured dot).
+  `success`, `warning`, `info`; `data-state` = `backlog`, `queued`, `working`,
+  `needs-input`, `done-accepted`, `done-abandoned` (an outline badge with a
+  dot: hollow and neutral for backlog, solid neutral for queued, coloured
+  for the rest, hollow for abandoned).
 - Alerts and banners: `data-variant` = `info`, `success`, `warning`, `destructive`.
 - Tabs: `.tabs` (links, `aria-current`), `data-variant="line"`; `.segmented`
   (a radio group).

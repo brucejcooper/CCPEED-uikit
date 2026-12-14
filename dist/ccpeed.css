@@ -1564,6 +1564,10 @@
     --badge-border: var(--border);
   }
 
+  .badge[data-state="backlog"], .badge[data-state="queued"] {
+    --tone: var(--muted-foreground);
+  }
+
   .badge[data-state="needs-input"] {
     --tone: var(--warning);
   }
@@ -1594,7 +1598,7 @@
     animation: 2s ease-in-out infinite ccp-badge-pulse;
   }
 
-  .badge[data-state="done-abandoned"]:before {
+  .badge:is([data-state="done-abandoned"], [data-state="backlog"]):before {
     border: 1.5px solid var(--tone);
     background: none;
   }
@@ -1635,6 +1639,11 @@
 
   .dot[data-variant="destructive"] {
     --tone: var(--destructive);
+  }
+
+  .dot:is([data-state="backlog"], [data-state="done-abandoned"]) {
+    border: 1.5px solid var(--tone, var(--muted-foreground));
+    background: none;
   }
 
   .card {

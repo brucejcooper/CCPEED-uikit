@@ -1,6 +1,6 @@
 {
   "name": "@ccpeed/uikit",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "CCPEED-uikit: a native-first, framework-agnostic design system. Not published to npm; served from the same origin (Go: git.8bitcloud.com/bruce/CCPEED-uikit).",
   "private": true,
   "license": "MIT",

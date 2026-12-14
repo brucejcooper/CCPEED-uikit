@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <title>Badge: Task states · CCPEED-uikit</title>
-<meta name="description" content="A task's state as a badge: Working, Needs input, Done (accepted), Done (abandoned). The word is always there; colour only helps.">
+<meta name="description" content="A task's state as a badge: Backlog, Queued, Working, Needs input, Done (accepted), Done (abandoned). The word is always there; colour only helps.">
 <meta name="ccp-component" content="Badge">
 <link rel="stylesheet" href="../../dist/ccpeed.css">
 <link rel="stylesheet" href="../../examples/example.css">
@@ -14,6 +14,8 @@
 </head>
 <body class="example">
 <div class="actions">
+  <span class="badge" data-state="backlog">Backlog</span>
+  <span class="badge" data-state="queued">Queued</span>
   <span class="badge" data-state="needs-input">Needs input</span>
   <span class="badge" data-state="working">Working</span>
   <span class="badge" data-state="done-accepted">Done · accepted</span>
