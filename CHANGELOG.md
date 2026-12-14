@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.1 (2026-12-14)
+
+- The docs site shows its release on every page (the sidebar, beside the
+  name) and on the overview, as `version+commit`: Bruce asked for it. The
+  flake passes it to `ccpeed-docs -version`; a local build says `dev`.
+- Published by `.forgejo/workflows/pages.yml` to
+  https://ccpeed-uikit.pages.8bitcloud.com/ on every push to main.
+
 ## v0.3.0 (2026-12-14)
 
 Bruce: "pretty much anything any other framework offers". The kit now

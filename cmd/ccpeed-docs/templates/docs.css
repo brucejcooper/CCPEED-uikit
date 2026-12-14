@@ -6,3 +6,4 @@
 .swatch { display: inline-block; width: 1rem; height: 1rem; border-radius: 4px; vertical-align: middle; margin-inline-end: 0.5rem; box-shadow: 0 0 0 1px var(--border); }
 .theme-switch > label { padding-inline: 0.5rem; font-size: var(--text-xs); }
 @media (width < 40rem) { .theme-switch { display: none; } }
+.app-nav header .version { margin-inline-start: auto; font-size: var(--text-xs); font-weight: 400; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }

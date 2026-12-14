@@ -119,6 +119,7 @@ var (
 
 func main() {
 	out := flag.String("out", "site", "the site to write")
+	version := flag.String("version", "dev", "the release shown on every page (the flake passes version+commit)")
 	flag.Parse()
 
 	var comps []*Component
@@ -215,7 +216,7 @@ func main() {
 		"swatch": func(name string) string { return "sw-" + strings.TrimPrefix(name, "--") },
 	}).ParseFS(tmplFS, "templates/*.html"))
 
-	data := map[string]any{"Components": comps, "Tokens": tokens.Tokens, "Mockups": mockups, "Modules": mods, "Total": total, "Native": native}
+	data := map[string]any{"Components": comps, "Tokens": tokens.Tokens, "Mockups": mockups, "Modules": mods, "Total": total, "Native": native, "Version": *version}
 	write := func(name, page string, d map[string]any) {
 		var b bytes.Buffer
 		must(tmpl.ExecuteTemplate(&b, page, d))

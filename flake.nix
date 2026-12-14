@@ -9,7 +9,7 @@
       pkgs = nixpkgs.legacyPackages.${system};
       lib = pkgs.lib;
 
-      version = "0.3.0";
+      version = "0.3.1";
 
       # axe-core, for the accessibility scans (MPL-2.0; test-time only, never shipped).
       axe-core = pkgs.runCommand "axe-core-4.14.1" {
@@ -86,6 +86,8 @@
       site = pkgs.stdenvNoCC.mkDerivation {
         pname = "ccpeed-uikit-site";
         inherit version src;
+        # Shown on every page: the release, and the commit it was built from.
+        CCPEED_VERSION = "${version}+${self.shortRev or self.dirtyShortRev or "dirty"}";
         nativeBuildInputs = [ pkgs.lightningcss tools ];
         buildPhase = "bash scripts/build.sh";
         installPhase = "cp -r site $out";
