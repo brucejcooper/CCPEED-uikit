@@ -94,9 +94,9 @@ func (c *Component) Modules() string {
 }
 
 type Module struct {
-	Name       string
-	Bytes, Gz  int
-	KB, GzKB   string
+	Name      string
+	Bytes, Gz int
+	KB, GzKB  string
 }
 
 type Token struct {

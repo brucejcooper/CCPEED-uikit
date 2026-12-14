@@ -99,6 +99,15 @@ base-uri 'none'; form-action 'self'`. If the page sets
 | `.approval[data-risk="high"]` without a passkey note | add `<p class="approval-note">` saying the passkey is asked |
 | `aria-current="page"` on more than one nav link | one: the page you are on |
 | `role="switch"` on anything but a checkbox | `<input type="checkbox" role="switch">` |
+| `aria-label` on a `<label>` | text in the label, or an `.sr-only` span inside it |
+| a `.kanban-card` without its Move form | keep the form: it is the touch and no-script path |
+| `data-contextmenu` with no visible way to the same actions | a menu button opening the same `.menu` |
+| `dialog[role="alertdialog"][closedby="any"]` | no `closedby`: an alert dialog needs a decision |
+| `.resize-handle` without `role="separator"`, `tabindex="0"` and a label | all three, and `aria-valuenow` |
+| `.scroll-area` without `tabindex="0"` and a label | both, so a keyboard can scroll it |
+| a chart `<svg>` with no `role="img"` and `<desc>` | both, saying what the chart shows |
+| an `.avatar` of initials with no name | `role="img" aria-label="Full Name"`, or `aria-hidden` beside the name |
+| a state shown only by a `.dot` | the word beside it, or in an `.sr-only` span |
 
 ## Variants
 
@@ -110,7 +119,40 @@ base-uri 'none'; form-action 'self'`. If the page sets
 - Alerts and banners: `data-variant` = `info`, `success`, `warning`, `destructive`.
 - Tabs: `.tabs` (links, `aria-current`), `data-variant="line"`; `.segmented`
   (a radio group).
+- Avatars: `data-size` = `sm`, (md), `lg`, `xl`; `data-shape="square"`;
+  `data-status` = `online`, `away`, `busy`, `offline`; `.avatar-group`.
+- Counts and dots: `.badge[data-count]`, `.dot[data-state|data-variant]`.
+- Sheets: `data-side` = `top`, `right`, `bottom`, `left`; `.drawer-handle`.
+- Toggles: `.toggle` (`data-variant="outline"`), `.toggle-group`
+  (`data-variant="outline"` joins them), `.button-group`.
+- Items: `.item` (`data-variant` = `outline`, `muted`; `data-size="sm"`),
+  `.item-group`.
+- Aspect: `.aspect[data-ratio]` = `16/9` (default), `4/3`, `1/1`, `3/4`, `21/9`.
+- Scroll area: `data-height` = `sm`, `md`, `lg`; `data-axis="x"`.
+- Spinner: `data-size` = `sm`, (md), `lg`, `xl`. Buttons: `aria-busy="true"` loading.
+- Stepper: `li[data-state="done"]`, `li[aria-current="step"]`;
+  `data-orientation="vertical"`.
+- Kanban: `.kanban[data-columns]` = `2`–`5`.
 - Task rows: `li[data-attention]` (Needs input: a bolder title), `li[data-muted]` (Done).
+
+## Choosing a component
+
+Prefer the native one; the component index (`site/components/index.html`)
+says which need script. Common choices:
+
+| For | Use | Not |
+|---|---|---|
+| show and hide a section | `<details class="collapsible">`, `.accordion` (`<details name>`) | a button with script |
+| a two-state option | `.toggle` (a checkbox) or a switch | a button flipping `aria-pressed` by script |
+| one of a few, visible | `.segmented` or `.toggle-group` of radios, `.choice-card`s | a select |
+| one of many, typed | `<ccp-combobox>` over `<input list>` | a select of hundreds |
+| a date | `<input type="date">`; a `<ccp-calendar>` in a popover only when the month view helps | a hand-made picker |
+| a code | `input.otp` (one input) | six inputs |
+| progress, a measure | `<progress>`, `<meter>`, `.bar-list` | a styled div with a width |
+| a chart | server-rendered SVG in `.chart` with a `<desc>` | a chart library |
+| moving cards between states | `<ccp-kanban>` with each card's Move form | drag and drop alone |
+| many rows | `<ccp-data-table>` around `<ccp-sortable-table>` around the server's table | a client-rendered grid |
+| actions on a thing | a visible menu button; `data-contextmenu` only as a shortcut to the same menu | a context menu alone |
 
 ## Elements (light DOM)
 
@@ -118,7 +160,12 @@ base-uri 'none'; form-action 'self'`. If the page sets
 events `append`, `replace`, `delta`, `remove`), `ccp-composer` (Enter sends
 with a keyboard, newline by touch; `data-fetch` posts without a reload),
 `ccp-copy` (`for` or `value`), `ccp-sortable-table` (`th[data-sort]`),
-`ccp-time`. Attributes handled by modules: `data-tooltip`, `data-shortcut`,
+`ccp-time`, `ccp-command` (command palette in a `dialog.command`),
+`ccp-combobox`, `ccp-calendar` (`for`), `ccp-tags` (`name`),
+`ccp-data-table` (`page-size`), `ccp-kanban` (`move-action`). Attributes
+and classes handled by modules: `data-tooltip` (tooltips and `.hover-card`),
+`data-shortcut`, `data-contextmenu`, `data-sidebar-toggle`, `data-roving`
+and `.menubar`, `.carousel`, `.resizable > .resize-handle`, `.dropzone`,
 `dialog[closedby=any]`. Script API: `toast(message, {variant, timeout})`,
 `closeDialog(dialog)`.
 

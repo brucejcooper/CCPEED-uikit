@@ -293,14 +293,14 @@
     {
       "kind": "javascript-module",
       "path": "js/shell.js",
-      "description": "The app shell's nav: following a link closes the drawer; widening the window while it is open puts it back in its column.",
+      "description": "The app shell's nav: following a link closes the drawer; widening the window while it is open puts it back in its column. A [data-sidebar-toggle] button collapses the sidebar to icons (.app[data-sidebar=icons], wide screens only), remembered in localStorage; icon links get their label as a title.",
       "declarations": [],
       "exports": []
     },
     {
       "kind": "javascript-module",
       "path": "js/tooltip.js",
-      "description": "Desktop tooltips: [data-tooltip=id] shows popover=manual #id on hover (400 ms) and keyboard focus, only under (hover: hover) and (pointer: fine); anchors through CSSOM.",
+      "description": "Desktop tooltips: [data-tooltip=id] shows popover=manual #id on hover (400 ms) and keyboard focus, only under (hover: hover) and (pointer: fine); anchors through CSSOM. Also shows .hover-card popovers, kept open while the pointer is over them.",
       "declarations": [],
       "exports": []
     },
@@ -339,6 +339,303 @@
           }
         }
       ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/command.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpCommand",
+          "tagName": "ccp-command",
+          "customElement": true,
+          "description": "Command palette inside a <dialog class=\"command\">: an input over a role=listbox of role=option links/buttons in role=group groups. Typing filters (text and data-keywords), groups with no match hide, .command-empty shows when nothing matches; Arrow keys move (aria-activedescendant); Enter clicks the active option and closes the dialog. Ctrl/Cmd plus the shortcut letter toggles the dialog.",
+          "attributes": [
+            {
+              "name": "shortcut",
+              "type": {
+                "text": "string"
+              },
+              "description": "The letter that, with Ctrl or Cmd, opens the dialog (default k)."
+            }
+          ],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-command",
+          "declaration": {
+            "name": "CcpCommand",
+            "module": "js/command.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CcpCommand",
+          "declaration": {
+            "name": "CcpCommand",
+            "module": "js/command.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/command.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpCombobox",
+          "tagName": "ccp-combobox",
+          "customElement": true,
+          "description": "An input that picks from a popover=manual role=listbox (.combobox-list) of role=option elements: typing filters, Arrow keys move, Enter or a click picks; the option's data-value goes to the hidden input inside, its text to the visible one. Escape closes. Without script, give the input list= and a <datalist>.",
+          "attributes": [],
+          "events": [
+            {
+              "name": "ccp-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "A value was picked; detail.value."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-combobox",
+          "declaration": {
+            "name": "CcpCombobox",
+            "module": "js/command.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CcpCombobox",
+          "declaration": {
+            "name": "CcpCombobox",
+            "module": "js/command.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/calendar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpCalendar",
+          "tagName": "ccp-calendar",
+          "customElement": true,
+          "description": "Around a server-rendered .calendar month whose days are button[data-date]: one tab stop, Arrow keys move a day or a week, Home/End the week's ends; a click presses the day (aria-pressed), writes it to the input named by for= (firing input and change), and closes the popover it is in. Months are links rendered by the server.",
+          "attributes": [
+            {
+              "name": "for",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the input to fill with the picked date (YYYY-MM-DD)."
+            }
+          ],
+          "events": [
+            {
+              "name": "ccp-select",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "A day was picked; detail.date."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-calendar",
+          "declaration": {
+            "name": "CcpCalendar",
+            "module": "js/calendar.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CcpCalendar",
+          "declaration": {
+            "name": "CcpCalendar",
+            "module": "js/calendar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/tags.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpTags",
+          "tagName": "ccp-tags",
+          "customElement": true,
+          "description": "Tag input around a .tag-input: Enter or comma adds a tag (a .tag with a hidden input named name= and a remove button); Backspace in the empty field removes the last; announces additions and removals. Without script, the text field posts its comma-separated words.",
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "description": "The field name every tag is posted under (defaults to the text input's name)."
+            }
+          ],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-tags",
+          "declaration": {
+            "name": "CcpTags",
+            "module": "js/tags.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CcpTags",
+          "declaration": {
+            "name": "CcpTags",
+            "module": "js/tags.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/data-table.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpDataTable",
+          "tagName": "ccp-data-table",
+          "customElement": true,
+          "description": "Adds to a server-rendered table, from markup inside it: a filter (input[data-table-filter]), pages ([data-table-pages], [data-table-summary]), row selection (input[data-select-all], input[data-select-row], [data-selected-count]; rows get data-selected) and column visibility (input[data-column=n] in a menu). Re-renders after a ccp-sort from an inner <ccp-sortable-table>.",
+          "attributes": [
+            {
+              "name": "page-size",
+              "type": {
+                "text": "number"
+              },
+              "description": "Rows per page (default: all)."
+            }
+          ],
+          "events": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-data-table",
+          "declaration": {
+            "name": "CcpDataTable",
+            "module": "js/data-table.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CcpDataTable",
+          "declaration": {
+            "name": "CcpDataTable",
+            "module": "js/data-table.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/kanban.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpKanban",
+          "tagName": "ccp-kanban",
+          "customElement": true,
+          "description": "Around a .kanban board (lanes of cells of .kanban-card): drag and drop; keyboard pick-up (Space), move (Arrow keys, across lanes at the ends), drop (Space), cancel (Escape), announced in a live region; WIP counts (.kanban-wip[data-column][data-limit], data-over past the limit) and lane counts kept current. Each card's own Move form works without script.",
+          "attributes": [
+            {
+              "name": "move-action",
+              "type": {
+                "text": "string"
+              },
+              "description": "If set, each move is POSTed here (card, column, lane, index) and undone if the post fails."
+            }
+          ],
+          "events": [
+            {
+              "name": "ccp-move",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "A card moved; detail: id, column, lane, index."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-kanban",
+          "declaration": {
+            "name": "CcpKanban",
+            "module": "js/kanban.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CcpKanban",
+          "declaration": {
+            "name": "CcpKanban",
+            "module": "js/kanban.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/roving.js",
+      "description": "Arrow-key movement: in [data-roving] groups and .menubar (between menu buttons; ArrowDown opens; Left/Right switch open menus) and inside any open .menu popover (Up/Down, Home, End). Opening a menubar menu moves focus into it.",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/contextmenu.js",
+      "description": "An element with data-contextmenu=id opens that .menu popover at the pointer on contextmenu, and at the element on Shift+F10 or the Menu key. Offer the same actions in a visible menu too.",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/carousel.js",
+      "description": "In a .carousel: [data-carousel=prev|next] buttons scroll the .carousel-track by a slide, disabling at the ends; .carousel-status says 'n of m'.",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/resizable.js",
+      "description": "In a .resizable: each .resize-handle (role=separator, tabindex=0, aria-valuemin/max/now in percent) drags the boundary, or moves it 5% with Arrow keys (Home/End to the limits), through CSSOM flex-basis.",
+      "declarations": [],
+      "exports": []
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/dropzone.js",
+      "description": "A label.dropzone around a real file input: data-over while files are dragged over it; the chosen files listed (name, size) in the element named by data-files.",
+      "declarations": [],
+      "exports": []
     },
     {
       "kind": "javascript-module",

@@ -11,7 +11,7 @@
     <table>
       <thead><tr><th data-sort="text">Component</th><th data-sort="text">Status</th><th>Modules</th><th>Examples</th></tr></thead>
       <tbody>{{range .Components}}
-        <tr><td data-label="Component"><a href="{{.Slug}}.html">{{.Name}}</a></td><td data-label="Status" data-value="{{.Status}}"><span class="badge" data-variant="{{if eq .Status "js"}}secondary{{else}}outline{{end}}">{{.StatusLabel}}</span></td><td data-label="Modules"><code class="text-xs">{{.Modules}}</code></td><td data-label="Examples">{{range $i, $e := .Examples}}{{if $i}}, {{end}}<a href="../{{$e.Path}}">{{$e.Title}}</a>{{end}}</td></tr>{{end}}
+        <tr><td data-label="Component"><a href="{{.Slug}}.html">{{.Name}}</a></td><td data-label="Status" data-value="{{.Status}}"><span class="badge" data-variant="{{if eq .Status "js"}}secondary{{else}}outline{{end}}">{{.StatusLabel}}</span></td><td data-label="Modules">{{if .Modules}}<code class="text-xs">{{.Modules}}</code>{{else}}<span class="muted text-sm">none</span>{{end}}</td><td data-label="Examples">{{range $i, $e := .Examples}}{{if $i}}, {{end}}<a href="../{{$e.Path}}">{{$e.Title}}</a>{{end}}</td></tr>{{end}}
       </tbody>
     </table>
     </div></ccp-sortable-table>

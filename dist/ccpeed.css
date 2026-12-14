@@ -5772,6 +5772,7 @@
     gap: .375rem;
     padding: .75rem;
     display: grid;
+    position: relative;
   }
 
   .kanban-card:focus-visible {

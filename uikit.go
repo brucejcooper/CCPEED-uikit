@@ -20,7 +20,7 @@ import (
 )
 
 // Version is the kit's version; it follows the repository's semver tags.
-const Version = "0.2.0"
+const Version = "0.3.0"
 
 //go:embed dist
 var dist embed.FS

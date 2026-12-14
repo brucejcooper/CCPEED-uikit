@@ -1,6 +1,6 @@
 // Every example page, light and dark: no CSP violation, no error, no axe
-// (WCAG 2.1 AA) violation, and it looks as it did (screenshots, Chromium
-// and Firefox; WebKit's are advisory).
+// (WCAG 2.1 AA) violation, no sideways scroll of the page, and it looks as
+// it did (screenshots in Chromium desktop and iPhone, Firefox desktop).
 const { test, expect } = require("@playwright/test");
 const { examples, open, violations, axe, engine } = require("./helpers");
 
@@ -22,12 +22,16 @@ for (const url of examples()) {
         }
         expect(csp, "CSP violations").toEqual([]);
         expect(errors, "console errors").toEqual([]);
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        expect(overflow, "sideways scroll").toBeLessThanOrEqual(0);
         if (engine(info) === "chromium") {
           const a = await axe(page);
           if (a) expect(a, "axe-core violations").toEqual([]);
         }
         const name = url.replace(/^examples\//, "").replace(/\.html$/, "").replaceAll("/", "-") + `-${scheme}.png`;
-        await expect(page).toHaveScreenshot(name);
+        // Baselines in three projects keep the repository small; the others
+        // still check CSP, errors and behaviour.
+        if (["chromium-desktop", "chromium-iphone", "firefox-desktop"].includes(info.project.name)) await expect(page).toHaveScreenshot(name);
       });
     });
   }

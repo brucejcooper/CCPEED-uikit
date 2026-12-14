@@ -19,8 +19,10 @@ where the platform falls short.
 2. **No framework, no shadow DOM, no build step for the page.** Light-DOM
    custom elements only for what HTML can't do: the live conversation
    (`ccp-stream`), the composer's Enter rule (`ccp-composer`), copy,
-   sortable tables, desktop tooltips, shortcuts, the iPhone keyboard, and
-   relative times. Server-rendered HTML works before any script runs.
+   sortable and data tables, desktop tooltips and hover cards, shortcuts,
+   the command palette and combobox, calendar, carousel, resizable panels,
+   tag input, context menus, kanban drag and drop, the iPhone keyboard,
+   and relative times. Server-rendered HTML works before any script runs.
 3. **A strict CSP.** Everything works under `script-src 'self';
    style-src 'self'`: no inline style or script, no eval, no CDN. Server
    HTML that streams in goes through the Trusted Types policy `ccpeed`.
@@ -59,7 +61,9 @@ From Nix, `packages.default` is `dist/`. Versions are semver tags; serve
 each major version under its own path.
 
 Start from `examples/shell/app.html`, and read [AGENTS.md](AGENTS.md): it is
-the rules, for people as much as for agents.
+the rules, for people as much as for agents. The built site's component
+index (`site/components/index.html`) lists every component, whether it
+needs script, and the JS budget.
 
 ## Layout of the repository
 

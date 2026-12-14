@@ -96,7 +96,7 @@ export class CcpCombobox extends HTMLElement {
     this._ready = true;
     const input = (this.input = this.querySelector('input[role="combobox"], input:not([type="hidden"])'));
     const list = (this.list = this.querySelector('[role="listbox"]'));
-    this.hidden = this.querySelector('input[type="hidden"]');
+    this.valueInput = this.querySelector('input[type="hidden"]');
     if (!input || !list) return;
     if (!list.id) list.id = `ccp-list-${++n}`;
     input.setAttribute("role", "combobox");
@@ -112,22 +112,24 @@ export class CcpCombobox extends HTMLElement {
     const close = () => { if (list.matches(":popover-open")) list.hidePopover(); input.setAttribute("aria-expanded", "false"); activate(input, list, null); };
     const pick = (o) => {
       input.value = o.textContent.trim();
-      if (this.hidden) this.hidden.value = o.dataset.value ?? input.value;
+      if (this.valueInput) this.valueInput.value = o.dataset.value ?? input.value;
       for (const x of list.querySelectorAll('[aria-selected="true"]')) x.setAttribute("aria-selected", "false");
       o.setAttribute("aria-selected", "true");
       close();
-      this.dispatchEvent(new CustomEvent("ccp-change", { bubbles: true, detail: { value: this.hidden?.value ?? input.value } }));
+      this.dispatchEvent(new CustomEvent("ccp-change", { bubbles: true, detail: { value: this.valueInput?.value ?? input.value } }));
     };
     input.addEventListener("input", () => { filter(list, input.value); open(); activate(input, list, visible(list)[0]); });
     input.addEventListener("focus", () => { filter(list, ""); });
     input.addEventListener("click", () => { filter(list, ""); open(); });
-    input.addEventListener("blur", () => setTimeout(close, 120));
+    input.addEventListener("blur", () => setTimeout(close, 250));
     input.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(); moveActive(input, list, e.key === "ArrowDown" ? 1 : -1); }
       else if (e.key === "Enter") { const a = list.querySelector("[data-active]"); if (a && list.matches(":popover-open")) { e.preventDefault(); pick(a); } }
       else if (e.key === "Escape") { if (list.matches(":popover-open")) { e.preventDefault(); close(); } }
     });
-    list.addEventListener("pointerdown", (e) => e.preventDefault());
+    // Keep focus in the input while choosing (mousedown: preventing a touch
+    // pointerdown would swallow the tap's click in WebKit).
+    list.addEventListener("mousedown", (e) => e.preventDefault());
     list.addEventListener("click", (e) => { const o = e.target.closest('[role="option"]'); if (o) pick(o); });
     for (const o of list.querySelectorAll('[role="option"]')) if (!o.hasAttribute("aria-selected")) o.setAttribute("aria-selected", "false");
   }

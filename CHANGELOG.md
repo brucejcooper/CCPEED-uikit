@@ -1,5 +1,36 @@
 # Changelog
 
+## v0.3.0 (2026-12-14)
+
+Bruce: "pretty much anything any other framework offers". The kit now
+covers shadcn/ui's whole component list and what other frameworks add,
+each with an example page (the docs and the test fixture), light and dark,
+desktop and iPhone, and an entry in AGENTS.md and custom-elements.json.
+
+- **Native first.** Accordion and collapsible are `<details>` (exclusive by
+  `name`); toggles and toggle groups are checkboxes and radios; progress
+  and meters are the elements; the OTP field is one input drawn as boxes;
+  rating is radios; charts are server-rendered SVG with a text
+  alternative; pagination, breadcrumb and navigation menus are links and
+  popovers; the drawer and sheets on all four sides are `<dialog>`; the
+  date picker is `<input type="date">`; the dropzone is a real file input.
+- **Modules only where the platform stops** (light DOM, no eval):
+  `roving.js` (menubar, menus), `contextmenu.js`, `command.js` (command
+  palette and combobox), `calendar.js`, `carousel.js`, `resizable.js`,
+  `dropzone.js`, `tags.js`, `data-table.js` (filter, pages, selection,
+  columns), `kanban.js` (swimlanes: drag and drop, a keyboard path, WIP
+  counts; each card's Move form for touch and no script). `shell.js`
+  collapses the sidebar to icons; `tooltip.js` shows hover cards.
+- **The component index** (`site/components/index.html`) lists every
+  component with its status, worked out from what each example uses:
+  native only, native enhanced by JS, or needs JS; and the **JS budget**,
+  every module's size raw and gzipped.
+- Tests: every example is checked for CSP violations, console errors,
+  sideways page scroll and axe-core WCAG 2.1 AA; `tests/components.spec.js`
+  covers each new behaviour. Screenshot baselines are now taken in three
+  projects (Chromium desktop and iPhone, Firefox desktop) to keep the
+  repository small; the other three projects run everything else.
+
 ## v0.2.0 (2026-12-14)
 
 Bruce's review of v0.1.0's mockups: "no fingernails", "too Claude-y", and

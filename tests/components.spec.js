@@ -62,7 +62,7 @@ test("combobox: filter, arrow, Enter picks; the hidden field gets the value", as
   if (isPhone(info)) await list.locator('[role="option"]', { hasText: "matrix" }).tap();
   else { await input.press("ArrowDown"); await input.press("Enter"); }
   await expect(list).toBeHidden();
-  const want = isPhone(info) ? "matrix" : "matrix";
+  const want = "matrix";
   await expect(input).toHaveValue(want);
   await expect(page.locator('input[type="hidden"][name="host"]')).toHaveValue(want);
 });
@@ -112,7 +112,7 @@ test("context menu: right-click opens at the pointer; Shift+F10 at the element",
   const menu = page.locator("#ctx");
   await expect(menu).toBeVisible();
   const m = await menu.boundingBox();
-  expect(Math.abs(m.x - (box.x + 100))).toBeLessThan(3);
+  expect(Math.abs(m.x - (box.x + 100))).toBeLessThan(10); // it scales in from 96%
   await page.keyboard.press("Escape");
   await expect(menu).toBeHidden();
   await area.focus();
@@ -161,13 +161,14 @@ test("data table: pages, filter, selection, columns", async ({ page }, info) => 
   await expect(rows).toHaveCount(3);
   await page.locator("input[data-table-filter]").fill("dkim");
   await expect(rows).toHaveCount(1);
-  await press(info, page.locator("input[data-select-all]"));
+  // A narrow table is stacked cards with no header row: select rows one by one.
+  await press(info, isPhone(info) ? page.locator("tbody tr:visible input[data-select-row]") : page.locator("input[data-select-all]"));
   await expect(page.locator("[data-selected-count]")).toHaveText("1 selected");
   await page.locator("input[data-table-filter]").fill("");
   await expect(page.locator("input[data-select-all]")).toHaveJSProperty("indeterminate", true);
   await press(info, page.locator('[popovertarget="dt-cols"]'));
   await press(info, page.locator('input[data-column="3"]'));
-  await expect(page.locator("thead th").nth(3)).toBeHidden();
+  await expect(page.locator("tbody tr:visible").first().locator("td").nth(3)).toBeHidden();
 });
 
 test("tag input: Enter adds, Backspace removes, each posts", async ({ page }, info) => {
