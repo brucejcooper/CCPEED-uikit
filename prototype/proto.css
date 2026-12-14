@@ -1,0 +1,113 @@
+/* Throwaway: just enough CSS to answer the prototype's questions. */
+* { box-sizing: border-box; }
+html { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+body { margin: 0; }
+
+.shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "top" "main";
+  min-height: 100dvh;
+}
+.top { grid-area: top; display: flex; gap: .5rem; align-items: center; padding: .5rem 1rem; border-bottom: 1px solid #8884; }
+.main { grid-area: main; display: flex; flex-direction: column; min-height: 0; }
+
+/* The one navigation element: a drawer (popover) when narrow ... */
+.nav {
+  /* popover UA styles: position fixed, inset 0, margin auto; make it a left drawer */
+  inset: 0 auto 0 0;
+  margin: 0;
+  width: min(18rem, 85vw);
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  border-right: 1px solid #8884;
+  padding: 1rem;
+  transition: translate .2s ease, overlay .2s allow-discrete, display .2s allow-discrete;
+  translate: -100% 0;
+}
+.nav:popover-open { translate: 0 0; }
+@starting-style { .nav:popover-open { translate: -100% 0; } }
+.nav::backdrop { background: #0004; }
+
+/* ... and a persistent sidebar when wide: an author rule beats the UA's
+   [popover]:not(:popover-open) { display: none }. */
+@media (width >= 64rem) {
+  .shell { grid-template-columns: 16rem 1fr; grid-template-areas: "top top" "nav main"; }
+  .nav:not(:popover-open) {
+    display: block;
+    position: static;
+    grid-area: nav;
+    translate: none;
+    width: auto;
+    height: auto;
+    inset: auto;
+    overflow: auto;
+    background: transparent;
+    color: inherit;
+  }
+  .menu-btn { display: none; }
+}
+
+/* Menus: popover + anchor positioning. The implicit anchor is the invoker. */
+.menu {
+  margin: 0;
+  inset: auto;
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-block, flip-inline;
+  margin-block-start: 4px;
+  padding: .25rem;
+  border: 1px solid #8886;
+  border-radius: .5rem;
+  min-width: 12rem;
+  display: none;
+  flex-direction: column;
+}
+.menu:popover-open { display: flex; }
+.menu-explicit { position-anchor: --explicit; }
+
+/* The sheet: a modal dialog sliding from the right, with exit transitions. */
+.sheet {
+  margin: 0 0 0 auto;
+  inset-inline-end: 0;
+  height: 100dvh;
+  max-height: none;
+  width: min(24rem, 90vw);
+  border: 0;
+  padding: 1rem;
+  opacity: 0;
+  translate: 2rem 0;
+  transition: opacity .2s ease, translate .2s ease, overlay .2s allow-discrete, display .2s allow-discrete;
+}
+.sheet[open] { opacity: 1; translate: 0 0; }
+@starting-style { .sheet[open] { opacity: 0; translate: 2rem 0; } }
+.sheet::backdrop { background: #0000; transition: background .2s, overlay .2s allow-discrete, display .2s allow-discrete; }
+.sheet[open]::backdrop { background: #0006; }
+@starting-style { .sheet[open]::backdrop { background: #0000; } }
+
+/* Toast */
+.toast {
+  inset: auto 1rem 1rem auto;
+  margin: 0;
+  border: 1px solid #8886;
+  border-radius: .5rem;
+  padding: .75rem 1rem;
+  opacity: 0;
+  transition: opacity .2s, overlay .2s allow-discrete, display .2s allow-discrete;
+}
+.toast:popover-open { opacity: 1; }
+@starting-style { .toast:popover-open { opacity: 0; } }
+
+/* Conversation */
+.log { list-style: none; margin: 0; padding: 1rem; flex: 1; overflow-y: auto; min-height: 0; display: flex; flex-direction: column; gap: .5rem; }
+.main { height: calc(100dvh - 3.2rem); position: relative; }
+.msg { border: 1px solid #8884; border-radius: .5rem; padding: .25rem .75rem; max-width: 40rem; }
+.msg[data-by="person"] { align-self: flex-end; }
+.msg p { margin: .25rem 0; white-space: pre-wrap; }
+.sentinel { height: 1px; }
+.jump { position: absolute; bottom: 5rem; left: 50%; translate: -50% 0; }
+.composer { display: flex; gap: .5rem; align-items: flex-end; padding: .5rem 1rem calc(.5rem + env(safe-area-inset-bottom)); border-top: 1px solid #8884; }
+.composer textarea { flex: 1; field-sizing: content; min-height: 2.5rem; max-height: 40dvh; font: inherit; padding: .5rem; resize: none; }
+.state { position: fixed; bottom: 0; left: 0; font-size: 10px; margin: 0; opacity: .5; }
+.has-keyboard .composer { padding-bottom: var(--keyboard-inset, 0px); }

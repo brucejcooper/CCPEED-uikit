@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CSSOM under a strict style-src</title>
+<style>#inline-style-target { color: rgb(255, 0, 0); }</style>
+<script type="module" src="cssom.js"></script>
+</head>
+<body>
+<p id="inline-style-target">A &lt;style&gt; element sets this red (should be blocked).</p>
+<p id="attr-target" style="color: rgb(255, 0, 0)">A parsed style attribute sets this red (should be blocked).</p>
+<p id="setattr-target">setAttribute('style') sets this red.</p>
+<p id="prop-target">el.style.setProperty sets this red.</p>
+<p id="csstext-target">el.style.cssText sets this red.</p>
+<p id="adopted-target">document.adoptedStyleSheets sets this red.</p>
+<p id="insertrule-target">insertRule on a constructed sheet sets this red.</p>
+<div id="host"></div>
+<p id="result"></p>
+</body>
+</html>

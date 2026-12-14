@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Prototype</title>
+<link rel="stylesheet" href="proto.css">
+<script type="module" src="proto.js"></script>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <button type="button" class="menu-btn" id="menu-btn" commandfor="nav" command="toggle-popover" aria-label="Open navigation">☰</button>
+    <strong>Prototype</strong>
+    <button type="button" id="more-btn" class="more-btn" popovertarget="more-menu" aria-haspopup="menu">More ▾</button>
+    <div popover id="more-menu" class="menu" role="menu">
+      <button type="button" role="menuitem" id="open-sheet" commandfor="sheet" command="show-modal">Open sheet</button>
+      <button type="button" role="menuitem" id="show-toast">Show toast</button>
+    </div>
+    <button type="button" id="explicit-btn" class="more-btn">Explicit ▾</button>
+    <div popover id="explicit-menu" class="menu menu-explicit" role="menu">
+      <button type="button" role="menuitem">Anchored by anchor-name set through CSSOM</button>
+    </div>
+  </header>
+
+  <nav popover id="nav" class="nav" aria-label="Tasks">
+    <ul>
+      <li><a href="#t1" id="nav-first">Fix the backup report</a></li>
+      <li><a href="#t2">Rotate the mail relay certificate</a></li>
+      <li><a href="#t3">Upgrade Immich</a></li>
+    </ul>
+  </nav>
+
+  <main class="main">
+    <ol class="log" id="log" role="log" aria-label="Conversation"></ol>
+    <button type="button" id="jump" class="jump" hidden>Jump to latest</button>
+    <form class="composer" id="composer" method="post" action="/send">
+      <textarea id="input" name="text" rows="1" enterkeyhint="send" aria-label="Message" placeholder="Write to the task"></textarea>
+      <button type="submit" id="send">Send</button>
+    </form>
+  </main>
+</div>
+
+<dialog id="sheet" class="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-panel">
+    <h2 id="sheet-title">A sheet</h2>
+    <p>A dialog that slides in, with @starting-style.</p>
+    <button type="button" commandfor="sheet" command="close" id="close-sheet">Close</button>
+  </div>
+</dialog>
+
+<div popover="manual" id="toast" class="toast" role="status"></div>
+<p id="state" class="state" aria-live="off"></p>
+</body>
+</html>
