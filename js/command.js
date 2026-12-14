@@ -53,7 +53,7 @@ function moveActive(input, list, delta) {
 }
 
 export class CcpCommand extends HTMLElement {
-  connectedCallback() {
+  setup() {
     if (this._ready) return;
     this._ready = true;
     this.input = this.querySelector("input");
@@ -80,14 +80,24 @@ export class CcpCommand extends HTMLElement {
       activate(this.input, this.list, visible(this.list)[0]);
       this.input.focus();
     });
-    const key = (this.getAttribute("shortcut") || "k").toLowerCase();
+  }
+
+  // Ctrl/Cmd+K (or shortcut="…") opens its dialog from anywhere: a listener
+  // on the document while the element is in the page.
+  connectedCallback() {
+    this.setup();
+    this._ac = new AbortController();
+    const dialog = this.closest("dialog");
+    if (!dialog) return;
     document.addEventListener("keydown", (e) => {
-      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === key && dialog) {
+      const key = (this.getAttribute("shortcut") || "k").toLowerCase();
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === key) {
         e.preventDefault();
         if (dialog.open) dialog.close(); else dialog.showModal();
       }
-    });
+    }, { signal: this._ac.signal });
   }
+  disconnectedCallback() { this._ac?.abort(); }
 }
 
 export class CcpCombobox extends HTMLElement {

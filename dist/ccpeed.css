@@ -701,6 +701,10 @@
     animation: .7s linear infinite ccp-spin;
   }
 
+  ccp-shortcuts {
+    display: contents;
+  }
+
   .app {
     grid-template: "header"
                    "main" 1fr
@@ -2302,6 +2306,10 @@
     flex-direction: column;
     gap: .75rem;
     display: flex;
+  }
+
+  ccp-context-menu {
+    display: block;
   }
 
   .menu > label {
@@ -4683,6 +4691,10 @@
     border-color: var(--ring);
   }
 
+  ccp-dropzone {
+    display: block;
+  }
+
   .dropzone-files {
     font-size: var(--text-sm);
     gap: .5rem;
@@ -4970,6 +4982,13 @@
   .nav-panel > a > span {
     color: var(--muted-foreground);
     font-size: var(--text-xs);
+  }
+
+  ccp-toolbar {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem;
+    display: flex;
   }
 
   .menubar {

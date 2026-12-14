@@ -1,9 +1,11 @@
 package uikit
 
 import (
+	"encoding/json"
 	"io/fs"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"regexp"
 	"strconv"
 	"strings"
@@ -95,5 +97,25 @@ func TestNoSingleSideAccentBorders(t *testing.T) {
 				t.Errorf("%s: inset shadow drawing a side bar: %q", name, m[0])
 			}
 		}
+	}
+}
+
+// package.json names the kit @ccpeed/uikit (every JS name is under
+// @ccpeed/), is never published, and carries the same version.
+func TestPackageJSON(t *testing.T) {
+	b, err := os.ReadFile("package.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var p struct {
+		Name    string `json:"name"`
+		Version string `json:"version"`
+		Private bool   `json:"private"`
+	}
+	if err := json.Unmarshal(b, &p); err != nil {
+		t.Fatal(err)
+	}
+	if p.Name != "@ccpeed/uikit" || !p.Private || p.Version != Version {
+		t.Errorf("package.json: %+v; want @ccpeed/uikit, private, version %s", p, Version)
 	}
 }

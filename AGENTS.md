@@ -15,11 +15,29 @@ every element, attribute and event.
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="/ui/v0/ccpeed.css">
-<script type="module" src="/ui/v0/js/ccpeed.js"></script>
+<!-- one line per custom element (or opt-in attribute) the page uses: -->
+<script type="module" src="/ui/v0/js/shell.js"></script>
+<script type="module" src="/ui/v0/js/time.js"></script>
 </head>
 <body>…</body>
 </html>
 ```
+
+**Pages import only what they use.** One `<script type="module">` per
+module whose element (or opt-in attribute) is on the page; each component's
+docs page shows its exact lines, and each module imports its own
+dependencies (`contextmenu.js` brings `menu.js`, which brings `roving.js`).
+A page with no custom elements has no script. `js/ccpeed.js` imports every
+module: it is for trying the kit out, not for apps.
+
+**Names under `@ccpeed/`.** Every JS package or module name the kit (or an
+app's tooling) uses is under the `@ccpeed` scope: the package is
+`@ccpeed/uikit` (`package.json`, private: it is not published to npm), and
+a module's specifier is `@ccpeed/uikit/dialog.js`. Pages still load the
+served paths (`/ui/v0/js/dialog.js`) under `script-src 'self'`; an import
+map (`{"imports": {"@ccpeed/uikit/": "/ui/v0/js/"}}`) is an inline script,
+so it needs its hash in the CSP: use one only if the app already does. The
+Go module stays `git.8bitcloud.com/bruce/CCPEED-uikit`.
 
 Served with at least `Content-Security-Policy: default-src 'self';
 script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self';
@@ -95,13 +113,16 @@ base-uri 'none'; form-action 'self'`. If the page sets
 | `.sheet` without `data-side` | `data-side="right"` (or `left`, `bottom`) |
 | `ccp-composer` without a `<textarea>` inside a `<form>` | `<ccp-composer><form>…<textarea>…</form></ccp-composer>` |
 | `ccp-stream` without `.thread` | `<ccp-stream role="log"><ol class="thread">…</ol></ccp-stream>` |
-| `data-tooltip` pointing at a non-popover | `<div id="t" class="tooltip" popover="manual" role="tooltip">` |
+| `data-tooltip` pointing at anything but a `<ccp-tooltip>` | `<ccp-tooltip id="t" class="tooltip" popover="manual" role="tooltip">` |
+| a page that imports `ccpeed.js` | one script per module the page uses |
+| `data-shortcut` outside a `<ccp-shortcuts>` | wrap the page (or the part with the shortcuts) in `<ccp-shortcuts>` |
+| a `<ccp-menu>` in a menubar that is a `<div>` | `<ccp-menubar class="menubar">`, its menus `<ccp-menu popover class="menu">` |
 | `.approval[data-risk="high"]` without a passkey note | add `<p class="approval-note">` saying the passkey is asked |
 | `aria-current="page"` on more than one nav link | one: the page you are on |
 | `role="switch"` on anything but a checkbox | `<input type="checkbox" role="switch">` |
 | `aria-label` on a `<label>` | text in the label, or an `.sr-only` span inside it |
 | a `.kanban-card` without its Move form | keep the form: it is the touch and no-script path |
-| `data-contextmenu` with no visible way to the same actions | a menu button opening the same `.menu` |
+| `<ccp-context-menu>` with no visible way to the same actions | a menu button opening the same `<ccp-menu>` |
 | `dialog[role="alertdialog"][closedby="any"]` | no `closedby`: an alert dialog needs a decision |
 | `.resize-handle` without `role="separator"`, `tabindex="0"` and a label | all three, and `aria-valuenow` |
 | `.scroll-area` without `tabindex="0"` and a label | both, so a keyboard can scroll it |
@@ -152,22 +173,61 @@ says which need script. Common choices:
 | a chart | server-rendered SVG in `.chart` with a `<desc>` | a chart library |
 | moving cards between states | `<ccp-kanban>` with each card's Move form | drag and drop alone |
 | many rows | `<ccp-data-table>` around `<ccp-sortable-table>` around the server's table | a client-rendered grid |
-| actions on a thing | a visible menu button; `data-contextmenu` only as a shortcut to the same menu | a context menu alone |
+| actions on a thing | a visible menu button; `<ccp-context-menu menu="…">` only as a shortcut to the same menu | a context menu alone |
 
 ## Elements (light DOM)
 
-`ccp-stream` (SSE conversation: `src`, `last-event-id`, `heartbeat`;
-events `append`, `replace`, `delta`, `remove`), `ccp-composer` (Enter sends
-with a keyboard, newline by touch; `data-fetch` posts without a reload),
-`ccp-copy` (`for` or `value`), `ccp-sortable-table` (`th[data-sort]`),
-`ccp-time`, `ccp-command` (command palette in a `dialog.command`),
-`ccp-combobox`, `ccp-calendar` (`for`), `ccp-tags` (`name`),
-`ccp-data-table` (`page-size`), `ccp-kanban` (`move-action`). Attributes
-and classes handled by modules: `data-tooltip` (tooltips and `.hover-card`),
-`data-shortcut`, `data-contextmenu`, `data-sidebar-toggle`, `data-roving`
-and `.menubar`, `.carousel`, `.resizable > .resize-handle`, `.dropzone`,
-`dialog[closedby=any]`. Script API: `toast(message, {variant, timeout})`,
-`closeDialog(dialog)`.
+Every behaviour is a light-DOM custom element. Each sets itself up when it
+enters the page and removes every listener and observer when it leaves, so
+it works when inserted later, moved, or removed; importing a module whose
+elements aren't on the page does nothing (no listeners, no DOM changes, no
+globals). Without script, each degrades to the native markup inside it.
+
+| Element | Module | What it does |
+|---|---|---|
+| `<ccp-shell class="app">` | `shell.js` | the app shell: closes the drawer on a link and on widening; `[data-sidebar-toggle]` collapses the sidebar to icons |
+| `<ccp-shortcuts>` | `shortcuts.js` | keys for the `[data-shortcut]` elements inside it, from anywhere on the page; `?` opens `dialog#shortcuts` (or `help="id"`) |
+| `<ccp-tooltip popover="manual" class="tooltip">` | `tooltip.js` | shown by the elements with `data-tooltip="its id"` on hover and focus, mouse only; `class="hover-card"` stays open under the pointer |
+| `<ccp-menu popover class="menu">` | `menu.js` | a menu (opened by its `popovertarget` button) with ↑/↓, Home, End; `data-focus-first` moves focus in on open |
+| `<ccp-menubar class="menubar">` | `menu.js` | ←/→ between its menu buttons and open menus, ↓ opens |
+| `<ccp-toolbar role="toolbar">` | `menu.js` | ←/→, Home, End between its buttons |
+| `<ccp-context-menu menu="id">` | `contextmenu.js` | right-click, Shift+F10 or the Menu key inside it opens that `<ccp-menu>` at the pointer |
+| `<ccp-carousel class="carousel">` | `carousel.js` | prev and next buttons, "2 of 5" |
+| `<ccp-resizable class="resizable">` | `resizable.js` | drag or arrow its `.resize-handle`s |
+| `<ccp-dropzone>` | `dropzone.js` | around a `label.dropzone`: highlight on drag, list the files in its `.dropzone-files` |
+| `<ccp-toaster>` | `toast.js` | the toast region; `toast(message, {variant, timeout})`; `open` shows a server-rendered message |
+| `<ccp-stream>` | `stream.js` | SSE conversation: `src`, `last-event-id`, `heartbeat`; events `append`, `replace`, `delta`, `remove` |
+| `<ccp-composer>` | `composer.js` | Enter sends with a keyboard, newline by touch; `data-fetch` posts without a reload; pads for the iOS keyboard |
+| `<ccp-copy>` | `copy.js` | `for` or `value` |
+| `<ccp-sortable-table>` | `sortable-table.js` | `th[data-sort]` |
+| `<ccp-time>` | `time.js` | relative time, local title |
+| `<ccp-command>` | `command.js` | command palette in a `dialog.command`; Ctrl/Cmd+K (`shortcut`) |
+| `<ccp-combobox>` | `command.js` | an input that picks from a list |
+| `<ccp-calendar>` | `calendar.js` | `for` |
+| `<ccp-tags>` | `tags.js` | `name` |
+| `<ccp-data-table>` | `data-table.js` | `page-size` |
+| `<ccp-kanban>` | `kanban.js` | `move-action` |
+
+### The exceptions, and why
+
+One behaviour is not an element: it enhances a native element that an
+autonomous custom element can't stand in for, and Safari doesn't do
+customized built-ins (`is=`), so it can't be `<dialog is="ccp-dialog">`.
+
+- `dialog.js`, opt in with `data-ccp-dialog` on the `<dialog>`: the exit
+  animation in Firefox and Safari (they drop a closing dialog from the top
+  layer at once) and a click outside closing a `closedby="any"` dialog where
+  the browser doesn't. A wrapper element would be wrong: the behaviour is the
+  dialog's own (its `cancel`, `command` and `method="dialog"` closes), and
+  an element around every dialog would only be one more thing to keep in
+  step with it. It
+  installs four capture listeners on the document once, on import, only if
+  the page has a `dialog[data-ccp-dialog]` (a page that adds one later
+  calls `enhanceDialogs()`), and they act only on dialogs with the
+  attribute. Without it, dialogs open and close natively, just without the
+  exit animation. Script API: `closeDialog(dialog, returnValue)`.
+
+Nothing else installs a listener outside its own element's lifetime.
 
 ## Examples
 

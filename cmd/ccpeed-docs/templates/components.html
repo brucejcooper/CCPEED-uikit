@@ -1,7 +1,7 @@
 {{template "head" .}}
 <div class="center stack" data-width="wide" data-gap="xl">
   <section class="stack">
-    <p class="lede">Every component, with what it needs. <strong>Native only</strong>: HTML and the CSS, nothing else. <strong>Native, enhanced by JS</strong>: works with no script; a module makes it better. <strong>Needs JS</strong>: a module does the work. {{len .Components}} components; {{.Native}} need no script at all.</p>
+    <p class="lede">Every component, with what it needs. <strong>Native only</strong>: HTML and the CSS, nothing else. <strong>Native + opt-in enhancement</strong>: works with no script; wrapping it in its custom element (or the one opt-in attribute, <code>data-ccp-dialog</code>) makes it better. <strong>Custom element</strong>: a light-DOM custom element does the work. A page imports only the modules it uses. {{len .Components}} components; {{.Native}} need no script at all.</p>
   </section>
   <section class="stack">
     <h2>Components</h2>
@@ -19,7 +19,14 @@
   </section>
   <section class="stack" id="budget">
     <h2>JS budget</h2>
-    <p class="muted">Every module, unminified, and gzipped (what crosses the wire). A page loads only the modules it imports; <code>ccpeed.js</code> imports them all.</p>
+    <p class="muted">A page loads only the modules it imports, and what they import. What each mockup of the agents' page loads:</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Page</th><th>Modules (with their imports)</th><th>Size</th><th>Gzipped</th></tr></thead>
+      <tbody>{{range .Pages}}<tr><td><a href="../{{.Path}}">{{.Name}}</a></td><td><code class="text-xs">{{.Files}}</code></td><td>{{.KB}}</td><td>{{.GzKB}}</td></tr>{{end}}</tbody>
+    </table>
+    </div>
+    <p class="muted">Every module, unminified, and gzipped (what crosses the wire). <code>ccpeed.js</code> imports them all; it is for trying the kit out, not for apps.</p>
     <div class="table-wrap">
     <table>
       <thead><tr><th>Module</th><th>Size</th><th>Gzipped</th></tr></thead>

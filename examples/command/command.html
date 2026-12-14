@@ -10,12 +10,13 @@
 <meta name="ccp-component" content="Command palette">
 <link rel="stylesheet" href="../../dist/ccpeed.css">
 <link rel="stylesheet" href="../../examples/example.css">
-<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../dist/js/command.js"></script>
+<script type="module" src="../../dist/js/dialog.js"></script>
 <script type="module" src="../../examples/example.js"></script>
 </head>
 <body class="example">
 <button type="button" commandfor="cmdk" command="show-modal" id="open-command"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg> Search… <span class="kbd-group only-keyboard"><kbd>Ctrl</kbd><kbd>K</kbd></span></button>
-<dialog id="cmdk" class="command" closedby="any" aria-label="Command palette">
+<dialog data-ccp-dialog id="cmdk" class="command" closedby="any" aria-label="Command palette">
   <ccp-command shortcut="k">
     <div class="command-input"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="text" aria-label="Search commands" placeholder="Type a command or search…"></div>
     <div class="command-list" role="listbox" aria-label="Commands">

@@ -3,7 +3,8 @@
  *   <nav class="pagination" aria-label="Pages"><a href="?p=1" aria-label="Previous page">…</a><a href="?p=1">1</a><a aria-current="page">2</a>…</nav>
  * Navigation menu: links, some opening a .popover panel of links (no script).
  * Menubar: menu buttons in a row (role="toolbar"), each with its menu in
- * a .menubar-item; js/roving.js moves between them with the arrow keys.
+ * a .menubar-item; <ccp-menubar> (js/menu.js) moves between them with the
+ * arrow keys. <ccp-toolbar role="toolbar">: a row of buttons, ←/→ between them.
  */
 .pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25rem; font-size: var(--text-sm); }
 .pagination > :is(a, span) {
@@ -36,6 +37,7 @@
 .nav-panel > a > strong { font-weight: 500; }
 .nav-panel > a > span { color: var(--muted-foreground); font-size: var(--text-xs); }
 
+ccp-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; }
 .menubar { display: inline-flex; align-items: center; gap: 0.125rem; padding: 0.25rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--background); box-shadow: var(--shadow-xs); }
 .menubar > .menubar-item { display: contents; }
 .menubar button:not([popover] *) { all: unset; box-sizing: border-box; padding: 0.25rem 0.625rem; border-radius: var(--radius-sm); font-size: var(--text-sm); font-weight: 500; cursor: pointer; }

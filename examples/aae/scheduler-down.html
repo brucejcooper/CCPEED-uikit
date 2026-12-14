@@ -10,11 +10,15 @@
 <meta name="ccp-component" content="Mockup">
 <link rel="stylesheet" href="../../dist/ccpeed.css">
 <link rel="stylesheet" href="../../examples/example.css">
-<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../dist/js/dialog.js"></script>
+<script type="module" src="../../dist/js/shell.js"></script>
+<script type="module" src="../../dist/js/shortcuts.js"></script>
+<script type="module" src="../../dist/js/time.js"></script>
 <script type="module" src="../../examples/example.js"></script>
 </head>
 <body class="mockup">
-<div class="app">
+<ccp-shortcuts>
+<ccp-shell class="app">
   <div class="banner" data-variant="destructive" role="status"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 18h.01"/></svg><strong>Can't reach the scheduler.</strong><span>Showing what was known <ccp-time><time datetime="2026-12-14T01:41:00Z">at 09:41</time></ccp-time>. It said: connection refused. Retrying every 10 s.</span><div class="actions"><button type="button" data-size="sm">Retry now</button></div></div>
   <a class="skip-link btn" href="#main">Skip to content</a>
   <nav popover id="app-nav" class="app-nav" aria-label="Main">
@@ -103,8 +107,9 @@
 </ul>
     </div>
   </main>
-</div>
-<dialog id="shortcuts" aria-labelledby="shortcuts-title" closedby="any">
+</ccp-shell>
+</ccp-shortcuts>
+<dialog data-ccp-dialog id="shortcuts" aria-labelledby="shortcuts-title" closedby="any">
   <div>
     <header><h2 id="shortcuts-title">Keyboard shortcuts</h2><p>With a keyboard, anywhere but in a text field.</p></header>
     <dl><dt><kbd>w</kbd></dt><dd>Waiting on me</dd><dt><kbd>t</kbd></dt><dd>The board's tasks</dd><dt><kbd>n</kbd></dt><dd>A new task</dd><dt><kbd>/</kbd></dt><dd>Write to the task</dd><dt><kbd>?</kbd></dt><dd>This help</dd></dl>

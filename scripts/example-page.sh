@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Write one example page with the kit's standard head (a strict CSP in a
-# meta tag, the kit's CSS and JS), its body read from stdin.
+# meta tag, the kit's CSS), its body read from stdin. The page's module
+# scripts are added by scripts/imports.sh, from what its body uses.
 #   scripts/example-page.sh examples/button/variants.html "Button" "Variants" "Description."
 # Used to create examples; after that, edit the files themselves.
 set -euo pipefail
@@ -22,7 +23,6 @@ cat <<HEAD
 <meta name="ccp-component" content="$component">
 <link rel="stylesheet" href="${up}dist/ccpeed.css">
 <link rel="stylesheet" href="${up}examples/example.css">
-<script type="module" src="${up}dist/js/ccpeed.js"></script>
 <script type="module" src="${up}examples/example.js"></script>
 </head>
 <body class="$bodyclass">

@@ -6,19 +6,19 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <title>Tooltip: Tooltip · CCPEED-uikit</title>
-<meta name="description" content="A label shown on hover and keyboard focus, with a mouse only (js/tooltip.js). Nothing essential goes only in a tooltip; by touch the control's own label must do.">
+<meta name="description" content="A label shown on hover and keyboard focus, with a mouse only (<ccp-tooltip>). Nothing essential goes only in a tooltip; by touch the control's own label must do.">
 <meta name="ccp-component" content="Tooltip">
 <link rel="stylesheet" href="../../dist/ccpeed.css">
 <link rel="stylesheet" href="../../examples/example.css">
-<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../dist/js/tooltip.js"></script>
 <script type="module" src="../../examples/example.js"></script>
 </head>
 <body class="example">
 <div class="actions">
   <button type="button" data-size="icon" aria-label="Copy the task id" data-tooltip="tip-copy" id="tip-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button>
-  <div popover="manual" id="tip-copy" class="tooltip" role="tooltip">Copy the task id</div>
+  <ccp-tooltip popover="manual" id="tip-copy" class="tooltip" role="tooltip">Copy the task id</ccp-tooltip>
   <button type="button" data-size="icon" aria-label="Keyboard shortcuts" data-tooltip="tip-kbd"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></button>
-  <div popover="manual" id="tip-kbd" class="tooltip" role="tooltip">Keyboard shortcuts <kbd>?</kbd></div>
+  <ccp-tooltip popover="manual" id="tip-kbd" class="tooltip" role="tooltip">Keyboard shortcuts <kbd>?</kbd></ccp-tooltip>
 </div>
 </body>
 </html>

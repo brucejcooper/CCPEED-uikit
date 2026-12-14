@@ -38,7 +38,7 @@ input.otp {
 input.otp:focus-visible { outline-color: var(--ring); box-shadow: var(--ring-shadow); }
 input.otp[maxlength="4"] { --digits: 4; }
 
-/* Carousel: a scroll-snapping row; js/carousel.js wires prev/next. */
+/* Carousel: a scroll-snapping row; <ccp-carousel class="carousel"> wires prev/next. */
 .carousel { display: grid; gap: 0.75rem; }
 .carousel-track {
   display: grid; grid-auto-flow: column; grid-auto-columns: var(--slide, 100%); gap: 1rem;
@@ -80,8 +80,8 @@ svg.sparkline > polyline { fill: none; stroke: var(--primary); stroke-width: 1.5
 .bar-list > meter::-moz-meter-bar { background: var(--primary); }
 .bar-list > :nth-child(3n) { color: var(--muted-foreground); font-variant-numeric: tabular-nums; text-align: end; }
 
-/* Resizable panels: <div class="resizable"><section>…</section><div class="resize-handle" role="separator" …></div><section>…</section></div>.
-   js/resizable.js drags and moves by arrow keys (CSSOM flex-basis). */
+/* Resizable panels: <ccp-resizable class="resizable"><section>…</section><div class="resize-handle" role="separator" …></div><section>…</section></ccp-resizable>.
+   The element drags and moves by arrow keys (CSSOM flex-basis). */
 .resizable { display: flex; min-height: 12rem; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
 .resizable[data-orientation="vertical"] { flex-direction: column; }
 .resizable > :not(.resize-handle) { flex: 1 1 0; min-width: 0; min-height: 0; overflow: auto; }

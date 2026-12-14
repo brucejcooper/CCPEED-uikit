@@ -10,11 +10,12 @@
 <meta name="ccp-component" content="Shell">
 <link rel="stylesheet" href="../../dist/ccpeed.css">
 <link rel="stylesheet" href="../../examples/example.css">
-<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../dist/js/shell.js"></script>
+<script type="module" src="../../dist/js/time.js"></script>
 <script type="module" src="../../examples/example.js"></script>
 </head>
 <body class="">
-<div class="app">
+<ccp-shell class="app">
   <a class="skip-link" href="#main">Skip to content</a>
   <nav popover id="app-nav" class="app-nav" aria-label="Main">
     <header><a href="#"><svg class="logo" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Agents</span></a></header>
@@ -36,6 +37,6 @@
   </header>
   <main class="app-main" id="main"><div class="center stack"><p>The content: a conversation, a document, a table.</p></div></main>
   <aside class="app-aside" aria-label="Details"><div class="cq"><dl class="description-list"><dt>State</dt><dd><span class="badge" data-state="working">Working</span></dd><dt>Host</dt><dd>mail</dd><dt>Started</dt><dd><ccp-time><time datetime="2026-12-14T01:57:00Z">09:57</time></ccp-time></dd></dl></div></aside>
-</div>
+</ccp-shell>
 </body>
 </html>

@@ -6,25 +6,25 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <title>Resizable: Resizable panels · CCPEED-uikit</title>
-<meta name="description" content="Panels with a draggable divider (role=separator, focusable, arrow keys move it 5%) from js/resizable.js; horizontal and vertical.">
+<meta name="description" content="Panels with a draggable divider (role=separator, focusable, arrow keys move it 5%) from <ccp-resizable>; horizontal and vertical.">
 <meta name="ccp-component" content="Resizable">
 <link rel="stylesheet" href="../../dist/ccpeed.css">
 <link rel="stylesheet" href="../../examples/example.css">
-<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../dist/js/resizable.js"></script>
 <script type="module" src="../../examples/example.js"></script>
 </head>
 <body class="example">
 <div class="stack">
-  <div class="resizable">
+  <ccp-resizable class="resizable">
     <section class="stack" data-gap="sm"><h3 class="text-sm">Tasks</h3><p class="muted text-sm">The list.</p></section>
     <div class="resize-handle" role="separator" tabindex="0" aria-label="Resize the task list" aria-valuemin="20" aria-valuemax="80" aria-valuenow="35"></div>
     <section class="stack" data-gap="sm"><h3 class="text-sm">Conversation</h3><p class="muted text-sm">The selected task.</p></section>
-  </div>
-  <div class="resizable" data-orientation="vertical">
+  </ccp-resizable>
+  <ccp-resizable class="resizable" data-orientation="vertical">
     <section><p class="muted text-sm">Editor</p></section>
     <div class="resize-handle" role="separator" tabindex="0" aria-label="Resize the editor" aria-valuemin="20" aria-valuemax="80" aria-valuenow="60"></div>
     <section><p class="muted text-sm">Terminal</p></section>
-  </div>
+  </ccp-resizable>
 </div>
 </body>
 </html>

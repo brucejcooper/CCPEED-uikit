@@ -82,7 +82,7 @@
           "name": "CcpComposer",
           "tagName": "ccp-composer",
           "customElement": true,
-          "description": "Wraps the composer form. Enter sends with (pointer: fine), Shift+Enter is a newline; by touch Enter is a newline. Never sends while an IME is composing. With data-fetch on the form, posts with fetch, clears on success, keeps the text and shows .composer-note on failure.",
+          "description": "Wraps the composer form. Enter sends with (pointer: fine), Shift+Enter is a newline; by touch Enter is a newline. Never sends while an IME is composing. With data-fetch on the form, posts with fetch, clears on success, keeps the text and shows .composer-note on failure. Pads itself for the iOS on-screen keyboard (--keyboard-inset on the element).",
           "attributes": [],
           "events": [
             {
@@ -271,12 +271,17 @@
     {
       "kind": "javascript-module",
       "path": "js/dialog.js",
-      "description": "Exit transitions for every <dialog> in every engine (intercepts close commands, Escape and method=dialog forms; sets data-closing), and a click outside closes a dialog with closedby=\"any\".",
+      "description": "The kit's one exception to 'every behaviour is an element' (AGENTS.md says why). For <dialog data-ccp-dialog> only: exit transitions in every engine (intercepts close commands, Escape and method=dialog forms; sets data-closing) and a click outside closes a closedby=\"any\" dialog. Installs its document listeners once on import, and only if the page has a dialog[data-ccp-dialog]; enhanceDialogs() installs them for one added later.",
       "declarations": [
         {
           "kind": "function",
           "name": "closeDialog",
           "description": "closeDialog(dialog, returnValue?): close after the exit transition."
+        },
+        {
+          "kind": "function",
+          "name": "enhanceDialogs",
+          "description": "Install the listeners (once) for dialogs added after the page loaded."
         }
       ],
       "exports": [
@@ -287,49 +292,213 @@
             "name": "closeDialog",
             "module": "js/dialog.js"
           }
+        },
+        {
+          "kind": "js",
+          "name": "enhanceDialogs",
+          "declaration": {
+            "name": "enhanceDialogs",
+            "module": "js/dialog.js"
+          }
         }
       ]
     },
     {
       "kind": "javascript-module",
       "path": "js/shell.js",
-      "description": "The app shell's nav: following a link closes the drawer; widening the window while it is open puts it back in its column. A [data-sidebar-toggle] button collapses the sidebar to icons (.app[data-sidebar=icons], wide screens only), remembered in localStorage; icon links get their label as a title.",
-      "declarations": [],
-      "exports": []
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpShell",
+          "tagName": "ccp-shell",
+          "customElement": true,
+          "description": "The app shell (use with class=\"app\"). Following a nav link closes the drawer; widening the window while it is open puts it back in its column. A [data-sidebar-toggle] button inside collapses the sidebar to icons (data-sidebar=\"icons\" on the element, wide screens only), remembered in localStorage; icon links get their label as a title. Without script the drawer and sidebar still work (popover and CSS).",
+          "attributes": [
+            {
+              "name": "data-sidebar",
+              "type": {
+                "text": "string"
+              },
+              "description": "\"icons\": the sidebar collapsed to icons (set by the toggle)."
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "sidebar",
+              "description": "sidebar(icons: boolean): collapse to icons or show in full."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CcpShell",
+          "declaration": {
+            "name": "CcpShell",
+            "module": "js/shell.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-shell",
+          "declaration": {
+            "name": "CcpShell",
+            "module": "js/shell.js"
+          }
+        }
+      ]
     },
     {
       "kind": "javascript-module",
       "path": "js/tooltip.js",
-      "description": "Desktop tooltips: [data-tooltip=id] shows popover=manual #id on hover (400 ms) and keyboard focus, only under (hover: hover) and (pointer: fine); anchors through CSSOM. Also shows .hover-card popovers, kept open while the pointer is over them.",
-      "declarations": [],
-      "exports": []
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpTooltip",
+          "tagName": "ccp-tooltip",
+          "customElement": true,
+          "description": "A desktop tooltip or hover card: the popover itself (popover=\"manual\", class=\"tooltip\" role=\"tooltip\", or class=\"hover-card\"). Elements with data-tooltip=\"its id\" show it on hover (after 400 ms) and keyboard focus, hide it on leave, blur or Escape; mouse only ((hover: hover) and (pointer: fine)). A hover card stays open while the pointer is over it. Anchored to the trigger through CSSOM. Its document listeners exist only while it is connected.",
+          "attributes": [
+            {
+              "name": "id",
+              "type": {
+                "text": "string"
+              },
+              "description": "Named by the triggers' data-tooltip."
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "show",
+              "description": "show(trigger, delay)."
+            },
+            {
+              "kind": "method",
+              "name": "hide",
+              "description": "Hide now."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CcpTooltip",
+          "declaration": {
+            "name": "CcpTooltip",
+            "module": "js/tooltip.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-tooltip",
+          "declaration": {
+            "name": "CcpTooltip",
+            "module": "js/tooltip.js"
+          }
+        }
+      ]
     },
     {
       "kind": "javascript-module",
       "path": "js/shortcuts.js",
-      "description": "Keyboard shortcuts from markup: [data-shortcut=key] is clicked (or focused, for a field) on that key; ? opens dialog#shortcuts. Never while typing, with Ctrl/Alt/Meta, or under a modal. Sets aria-keyshortcuts.",
-      "declarations": [],
-      "exports": []
-    },
-    {
-      "kind": "javascript-module",
-      "path": "js/viewport.js",
-      "description": "iOS keyboard: writes its height to --keyboard-inset on :root (and data-keyboard when open); .composer pads by it.",
-      "declarations": [],
-      "exports": []
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpShortcuts",
+          "tagName": "ccp-shortcuts",
+          "customElement": true,
+          "description": "Desktop keyboard shortcuts for the [data-shortcut=\"key\"] elements inside it (display: contents; wrap the page or the shell). A shortcut clicks its element (or focuses a field); ? opens the help dialog. Never while typing, with Ctrl/Alt/Meta, or under a modal. Adds aria-keyshortcuts. Its keydown listener on the document exists only while it is connected.",
+          "attributes": [
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the help <dialog> opened by ? (default \"shortcuts\")."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CcpShortcuts",
+          "declaration": {
+            "name": "CcpShortcuts",
+            "module": "js/shortcuts.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-shortcuts",
+          "declaration": {
+            "name": "CcpShortcuts",
+            "module": "js/shortcuts.js"
+          }
+        }
+      ]
     },
     {
       "kind": "javascript-module",
       "path": "js/toast.js",
-      "description": "Toasts in a manual popover with role=status.",
       "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpToaster",
+          "tagName": "ccp-toaster",
+          "customElement": true,
+          "description": "The page's toast region: a manual popover with role=status (and class toast), set on connect. With open, shows its server-rendered content on load and hides it after data-timeout ms (5000).",
+          "attributes": [
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Show the server-rendered message on load."
+            },
+            {
+              "name": "data-timeout",
+              "type": {
+                "text": "number"
+              },
+              "description": "How long a server-rendered message stays, in ms."
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "show",
+              "description": "show(message, {variant?, timeout?})."
+            }
+          ]
+        },
         {
           "kind": "function",
           "name": "toast",
-          "description": "toast(message, {variant?: 'success'|'destructive', timeout?: ms}): show a passing message."
+          "description": "toast(message, {variant?: 'success'|'destructive', timeout?: ms}): show a passing message in the page's <ccp-toaster> (one is added to the body if there is none)."
         }
       ],
       "exports": [
+        {
+          "kind": "js",
+          "name": "CcpToaster",
+          "declaration": {
+            "name": "CcpToaster",
+            "module": "js/toast.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-toaster",
+          "declaration": {
+            "name": "CcpToaster",
+            "module": "js/toast.js"
+          }
+        },
         {
           "kind": "js",
           "name": "toast",
@@ -605,61 +774,273 @@
     {
       "kind": "javascript-module",
       "path": "js/roving.js",
-      "description": "Arrow-key movement: in [data-roving] groups and .menubar (between menu buttons; ArrowDown opens; Left/Right switch open menus) and inside any open .menu popover (Up/Down, Home, End). Opening a menubar menu moves focus into it.",
-      "declarations": [],
-      "exports": []
+      "description": "Roving-focus helpers shared by menu.js (items, step, move, menuItems). No side effects.",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "move",
+          "description": "move(list, current, delta): focus the next item, wrapping."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "move",
+          "declaration": {
+            "name": "move",
+            "module": "js/roving.js"
+          }
+        }
+      ]
     },
     {
       "kind": "javascript-module",
       "path": "js/contextmenu.js",
-      "description": "An element with data-contextmenu=id opens that .menu popover at the pointer on contextmenu, and at the element on Shift+F10 or the Menu key. Offer the same actions in a visible menu too.",
-      "declarations": [],
-      "exports": []
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpContextMenu",
+          "tagName": "ccp-context-menu",
+          "customElement": true,
+          "description": "Right-click (or long-press where the browser sends contextmenu) inside it opens the <ccp-menu> named by menu= at the pointer; Shift+F10 or the Menu key opens it at the focused element. Opened as a manual popover; a press outside, Escape (focus returns) or choosing an item closes it, with listeners that exist only while it is open. Always offer the same actions in a visible menu too. Imports menu.js.",
+          "attributes": [
+            {
+              "name": "menu",
+              "type": {
+                "text": "string"
+              },
+              "description": "The id of the <ccp-menu> to open."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CcpContextMenu",
+          "declaration": {
+            "name": "CcpContextMenu",
+            "module": "js/contextmenu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-context-menu",
+          "declaration": {
+            "name": "CcpContextMenu",
+            "module": "js/contextmenu.js"
+          }
+        }
+      ]
     },
     {
       "kind": "javascript-module",
       "path": "js/carousel.js",
-      "description": "In a .carousel: [data-carousel=prev|next] buttons scroll the .carousel-track by a slide, disabling at the ends; .carousel-status says 'n of m'.",
-      "declarations": [],
-      "exports": []
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpCarousel",
+          "tagName": "ccp-carousel",
+          "customElement": true,
+          "description": "A carousel (class=\"carousel\"): [data-carousel=\"prev|next\"] buttons scroll its .carousel-track by one slide, .carousel-status says \"2 of 5\", and the buttons disable at the ends. Without script the track still scrolls and snaps."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CcpCarousel",
+          "declaration": {
+            "name": "CcpCarousel",
+            "module": "js/carousel.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-carousel",
+          "declaration": {
+            "name": "CcpCarousel",
+            "module": "js/carousel.js"
+          }
+        }
+      ]
     },
     {
       "kind": "javascript-module",
       "path": "js/resizable.js",
-      "description": "In a .resizable: each .resize-handle (role=separator, tabindex=0, aria-valuemin/max/now in percent) drags the boundary, or moves it 5% with Arrow keys (Home/End to the limits), through CSSOM flex-basis.",
-      "declarations": [],
-      "exports": []
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpResizable",
+          "tagName": "ccp-resizable",
+          "customElement": true,
+          "description": "Resizable panels (class=\"resizable\"): each .resize-handle (role=separator, tabindex=0, a label, aria-valuemin/max/now in % of the panel before it) drags the boundary, or moves it 5% with the arrow keys (Home/End to the limits). Sizes through CSSOM.",
+          "attributes": [
+            {
+              "name": "data-orientation",
+              "type": {
+                "text": "string"
+              },
+              "description": "\"vertical\" stacks the panels."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CcpResizable",
+          "declaration": {
+            "name": "CcpResizable",
+            "module": "js/resizable.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-resizable",
+          "declaration": {
+            "name": "CcpResizable",
+            "module": "js/resizable.js"
+          }
+        }
+      ]
     },
     {
       "kind": "javascript-module",
       "path": "js/dropzone.js",
-      "description": "A label.dropzone around a real file input: data-over while files are dragged over it; the chosen files listed (name, size) in the element named by data-files.",
-      "declarations": [],
-      "exports": []
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpDropzone",
+          "tagName": "ccp-dropzone",
+          "customElement": true,
+          "description": "Around a <label class=\"dropzone\"> holding a real <input type=\"file\">: sets data-over on the label while files are dragged over it and lists the chosen files (name and size) in the .dropzone-files list inside it. The input itself takes the drop, so it works without script."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CcpDropzone",
+          "declaration": {
+            "name": "CcpDropzone",
+            "module": "js/dropzone.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-dropzone",
+          "declaration": {
+            "name": "CcpDropzone",
+            "module": "js/dropzone.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "js/menu.js",
+      "description": "Menus, menubars and toolbars with the keyboard. Imports roving.js.",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpMenu",
+          "tagName": "ccp-menu",
+          "customElement": true,
+          "description": "A menu: the popover itself (<ccp-menu popover id class=\"menu\">), opened by its popovertarget button with no script. Adds ↑/↓, Home, End between its items; opened in a menubar or with data-focus-first, focus moves into it.",
+          "attributes": [
+            {
+              "name": "data-focus-first",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Move focus to the first item on open."
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "focusFirst",
+              "description": "Focus the first item."
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "name": "CcpMenubar",
+          "tagName": "ccp-menubar",
+          "customElement": true,
+          "description": "A menubar (class=\"menubar\" role=\"toolbar\"): ←/→ move between its .menubar-item buttons; ↓ opens the focused one's <ccp-menu>; with a menu open, ←/→ open the neighbour's."
+        },
+        {
+          "kind": "class",
+          "name": "CcpToolbar",
+          "tagName": "ccp-toolbar",
+          "customElement": true,
+          "description": "A toolbar (role=\"toolbar\"): ←/→ (and ↑/↓), Home, End move focus between its buttons."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CcpMenu",
+          "declaration": {
+            "name": "CcpMenu",
+            "module": "js/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-menu",
+          "declaration": {
+            "name": "CcpMenu",
+            "module": "js/menu.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CcpMenubar",
+          "declaration": {
+            "name": "CcpMenubar",
+            "module": "js/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-menubar",
+          "declaration": {
+            "name": "CcpMenubar",
+            "module": "js/menu.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CcpToolbar",
+          "declaration": {
+            "name": "CcpToolbar",
+            "module": "js/menu.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-toolbar",
+          "declaration": {
+            "name": "CcpToolbar",
+            "module": "js/menu.js"
+          }
+        }
+      ]
     },
     {
       "kind": "javascript-module",
       "path": "js/ccpeed.js",
-      "description": "Imports every module; re-exports toast and closeDialog.",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "toast",
-          "description": "See js/toast.js."
-        },
-        {
-          "kind": "function",
-          "name": "closeDialog",
-          "description": "See js/dialog.js."
-        }
-      ],
+      "description": "Imports every module: for trying the kit out, not for apps (a page imports only the modules it uses). Re-exports toast, closeDialog and enhanceDialogs.",
+      "declarations": [],
       "exports": [
         {
           "kind": "js",
           "name": "toast",
           "declaration": {
             "name": "toast",
-            "module": "js/ccpeed.js"
+            "module": "js/toast.js"
           }
         },
         {
@@ -667,7 +1048,15 @@
           "name": "closeDialog",
           "declaration": {
             "name": "closeDialog",
-            "module": "js/ccpeed.js"
+            "module": "js/dialog.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "enhanceDialogs",
+          "declaration": {
+            "name": "enhanceDialogs",
+            "module": "js/dialog.js"
           }
         }
       ]

@@ -38,22 +38,25 @@ export class CcpStream extends HTMLElement {
     if (this._ready) return;
     this._ready = true;
     this.thread = this.querySelector(".thread") || this;
-    this.lastId = this.getAttribute("last-event-id") || "";
-    this.seen = new Set();
+    // Kept across a move, so a reconnect resumes where it was.
+    this.lastId ??= this.getAttribute("last-event-id") || "";
+    this.seen ??= new Set();
     this.backoff = 500;
     this.ctrl = null;
     this.stuck = true;
     this.unseen = 0;
     this.pinned = 0;
 
-    this.jump = document.createElement("button");
-    this.jump.type = "button";
-    this.jump.className = "jump-latest";
-    this.jump.hidden = true;
-    this.jump.dataset.size = "sm";
-    this.jump.textContent = "Jump to latest";
-    this.jump.addEventListener("click", () => { this.stuck = true; this.unseen = 0; this.jump.hidden = true; this.pin(); });
-    this.append(this.jump);
+    if (!this.jump) {
+      this.jump = document.createElement("button");
+      this.jump.type = "button";
+      this.jump.className = "jump-latest";
+      this.jump.hidden = true;
+      this.jump.dataset.size = "sm";
+      this.jump.textContent = "Jump to latest";
+      this.jump.addEventListener("click", () => { this.stuck = true; this.unseen = 0; this.jump.hidden = true; this.pin(); });
+      this.append(this.jump);
+    }
 
     this.scroller = this.getAttribute("scroller") === "self" ? this : document.scrollingElement;
     this.scrollTarget = this.scroller === document.scrollingElement ? window : this;

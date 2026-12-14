@@ -1,5 +1,53 @@
 # Changelog
 
+## v0.4.0 (2026-12-14)
+
+Bruce: the JS looked "old school" (global). Now every behaviour is a
+custom element, and a page imports only what it uses.
+
+- **Widgets are light-DOM custom elements**, each self-contained: set up in
+  `connectedCallback`, every listener and observer removed in
+  `disconnectedCallback` (one `AbortController` each), so they work when
+  inserted later, moved or removed. New: `<ccp-shell class="app">` (was
+  `shell.js`'s document listeners), `<ccp-shortcuts>` (keys for the
+  `[data-shortcut]` inside it), `<ccp-tooltip popover>` (tooltips and hover
+  cards; was `data-tooltip` delegation), `<ccp-menu popover class="menu">`,
+  `<ccp-menubar>`, `<ccp-toolbar>` (`menu.js`; was `roving.js`, now a
+  side-effect-free helper), `<ccp-context-menu menu="id">` (was
+  `data-contextmenu`), `<ccp-carousel>`, `<ccp-resizable>`, `<ccp-dropzone>`
+  and `<ccp-toaster>` (was `#ccp-toast`, made on demand).
+- The existing elements lost their document-level leftovers: `ccp-command`'s
+  Ctrl/Cmd+K listener goes with the element; `ccp-time` shares one timer
+  and one `visibilitychange` listener, there only while a `ccp-time` is in
+  the page; `ccp-stream` keeps its place (last id, seen ids, one Jump
+  button) when moved; `viewport.js` is gone: `ccp-composer` pads itself
+  for the iOS keyboard (`--keyboard-inset` on the element, not `:root`).
+- **One exception, opt-in**: `dialog.js` enhances `<dialog data-ccp-dialog>`
+  (exit animation in Firefox and Safari, click outside for
+  `closedby="any"`), with document listeners installed once and only when
+  the page has such a dialog (`enhanceDialogs()` for one added later).
+  Why it isn't an element: AGENTS.md, "The exceptions, and why".
+- **Pages import only what they use.** Each example and mockup has one
+  script per module its markup uses (`scripts/imports.sh`, from the same
+  markers as the docs; a Go test fails when a page is out of step); each
+  docs page shows its example's exact script lines and imports only its
+  own modules. `ccpeed.js` stays, documented as not for apps.
+- **No global state.** No window properties, no module-level side effects
+  but `customElements.define` (guarded) and dialog.js's opt-in install.
+  `tests/modules.spec.js`: a page importing every module with none of their
+  elements gets no listeners, observers, timers, DOM changes, globals or
+  console output; on every example, moving each element changes nothing
+  and removing them all leaves none of their listeners or observers live
+  (six projects, three engines).
+- **Names under `@ccpeed/`**: `package.json` names the kit `@ccpeed/uikit`
+  (private, never published; it points at `dist/custom-elements.json`), and
+  module specifiers are `@ccpeed/uikit/<module>.js`. The Go module path is
+  unchanged.
+- The component index's statuses are now native only, native + opt-in
+  enhancement, or custom element; the JS budget shows what each mockup of
+  the agents' page loads (the task page: about 12 KB gzipped, against 27 KB
+  for every module).
+
 ## v0.3.1 (2026-12-14)
 
 - The docs site shows its release on every page (the sidebar, beside the

@@ -1,8 +1,8 @@
 /*
  * Tooltips: a short label for a control, shown on hover and focus with a
- * mouse (js/tooltip.js), and as a tap toggletip by touch.
+ * mouse (<ccp-tooltip>), and as a tap toggletip by touch.
  *   <button aria-describedby="t1" data-tooltip="t1">…</button>
- *   <div popover="manual" id="t1" class="tooltip" role="tooltip">Copy</div>
+ *   <ccp-tooltip popover="manual" id="t1" class="tooltip" role="tooltip">Copy</ccp-tooltip>
  * Never put anything essential only in a tooltip.
  */
 .tooltip[popover] {

@@ -94,7 +94,7 @@ test("toast: shown with role=status, hides itself", async ({ page }, info) => {
   await open(page, "examples/toast/toast.html");
   await page.clock.install({ time: new Date("2026-12-14T02:00:00Z") });
   await tapOrClick(info, page.locator("#show-toast"));
-  const t = page.locator("#ccp-toast");
+  const t = page.locator("ccp-toaster");
   await expect(t).toBeVisible();
   await expect(t).toHaveAttribute("role", "status");
   await expect(t).toContainText("Answer sent.");
@@ -136,7 +136,7 @@ test("composer: grows; Enter sends with a keyboard, is a newline by touch", asyn
   await page.keyboard.press("End");
   await page.keyboard.press("Enter");
   if (isPhone(info)) await expect(field).toHaveValue("hello\n");
-  else await expect(page.locator("#ccp-toast")).toContainText("would post to /example/t/t-01/say");
+  else await expect(page.locator("ccp-toaster")).toContainText("would post to /example/t/t-01/say");
 });
 
 test("shortcuts: ? opens the help, / focuses the composer", async ({ page }, info) => {
@@ -161,8 +161,10 @@ test("time: relative to now, the full date as its title", async ({ page }) => {
 test("stream: appends, streams a message, replaces it, replays after a cut", async ({ page, request }, info) => {
   await request.post("/test/reset");
   await open(page, "examples/chat/thread.html");
-  // point the example's thread at the test stream
-  await page.evaluate(() => {
+  // point the example's thread at the test stream (the page doesn't use
+  // one, so it doesn't import stream.js: import it, as an app's page would)
+  await page.evaluate(async () => {
+    await import("/dist/js/stream.js");
     const s = document.createElement("ccp-stream");
     s.setAttribute("src", "/test/stream");
     s.setAttribute("heartbeat", "1000");

@@ -138,6 +138,40 @@ test("menubar: arrows move between menus and inside them", async ({ page }, info
   await expect(page.locator("#mb-view")).toBeVisible();
 });
 
+test("toolbar: arrows move between its buttons, Home and End to the ends", async ({ page }, info) => {
+  desktopOnly(info, "keyboard movement");
+  await open(page, "examples/menubar/menubar.html");
+  const b = page.locator("ccp-toolbar button");
+  await b.first().focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(b.nth(1)).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(b.nth(2)).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect(b.nth(0)).toBeFocused();
+});
+
+test("dialog: only a dialog that opts in (data-ccp-dialog) is enhanced", async ({ page }) => {
+  await open(page, "examples/dialog/dialog.html");
+  const r = await page.evaluate(async () => {
+    const make = (opt) => {
+      const d = document.createElement("dialog");
+      if (opt) d.setAttribute("data-ccp-dialog", "");
+      d.innerHTML = "<div><p>Hi</p></div>";
+      document.body.append(d);
+      d.showModal();
+      d.dispatchEvent(new Event("cancel", { cancelable: true }));
+      return d;
+    };
+    const plain = make(false);
+    const plainClosing = plain.hasAttribute("data-closing");
+    plain.close();
+    const opted = make(true);
+    return { plainClosing, optedClosing: opted.hasAttribute("data-closing") };
+  });
+  expect(r).toEqual({ plainClosing: false, optedClosing: !(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)) });
+});
+
 test("resizable: arrow keys move the divider", async ({ page }, info) => {
   desktopOnly(info, "keyboard; dragging is the same code");
   await open(page, "examples/resizable/resizable.html");
@@ -259,7 +293,7 @@ test("hover card: on hover, and stays while the pointer is in it", async ({ page
 test("dropzone: lists the chosen files", async ({ page }) => {
   await open(page, "examples/upload/dropzone.html");
   await page.locator('.dropzone input[type="file"]').setInputFiles([{ name: "pbs-journal.txt", mimeType: "text/plain", buffer: Buffer.from("x".repeat(2048)) }]);
-  await expect(page.locator("#dz-files li")).toHaveText(/pbs-journal\.txt\s*2 KB/);
+  await expect(page.locator(".dropzone-files li")).toHaveText(/pbs-journal\.txt\s*2 KB/);
 });
 
 test("alert dialog: focus on the safe choice", async ({ page }, info) => {

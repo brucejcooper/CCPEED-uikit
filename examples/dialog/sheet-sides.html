@@ -10,7 +10,7 @@
 <meta name="ccp-component" content="Sheet">
 <link rel="stylesheet" href="../../dist/ccpeed.css">
 <link rel="stylesheet" href="../../examples/example.css">
-<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../dist/js/dialog.js"></script>
 <script type="module" src="../../examples/example.js"></script>
 </head>
 <body class="example">
@@ -20,9 +20,9 @@
   <button type="button" commandfor="s-bottom" command="show-modal">Bottom</button>
   <button type="button" commandfor="s-left" command="show-modal">Left</button>
 </div>
-<dialog id="s-top" class="sheet" data-side="top" closedby="any" aria-label="Top sheet"><div><h2>From the top</h2><p class="muted">Search, or a notice.</p><div class="actions"><button type="button" commandfor="s-top" command="close">Close</button></div></div></dialog>
-<dialog id="s-right" class="sheet" data-side="right" closedby="any" aria-label="Right sheet"><div><h2>From the right</h2><p class="muted">Detail beside the page.</p><div class="actions"><button type="button" commandfor="s-right" command="close">Close</button></div></div></dialog>
-<dialog id="s-bottom" class="sheet" data-side="bottom" closedby="any" aria-label="Bottom sheet"><div><h2>From the bottom</h2><p class="muted">The phone's panel.</p><div class="actions"><button type="button" commandfor="s-bottom" command="close">Close</button></div></div></dialog>
-<dialog id="s-left" class="sheet" data-side="left" closedby="any" aria-label="Left sheet"><div><h2>From the left</h2><p class="muted">Navigation.</p><div class="actions"><button type="button" commandfor="s-left" command="close">Close</button></div></div></dialog>
+<dialog data-ccp-dialog id="s-top" class="sheet" data-side="top" closedby="any" aria-label="Top sheet"><div><h2>From the top</h2><p class="muted">Search, or a notice.</p><div class="actions"><button type="button" commandfor="s-top" command="close">Close</button></div></div></dialog>
+<dialog data-ccp-dialog id="s-right" class="sheet" data-side="right" closedby="any" aria-label="Right sheet"><div><h2>From the right</h2><p class="muted">Detail beside the page.</p><div class="actions"><button type="button" commandfor="s-right" command="close">Close</button></div></div></dialog>
+<dialog data-ccp-dialog id="s-bottom" class="sheet" data-side="bottom" closedby="any" aria-label="Bottom sheet"><div><h2>From the bottom</h2><p class="muted">The phone's panel.</p><div class="actions"><button type="button" commandfor="s-bottom" command="close">Close</button></div></div></dialog>
+<dialog data-ccp-dialog id="s-left" class="sheet" data-side="left" closedby="any" aria-label="Left sheet"><div><h2>From the left</h2><p class="muted">Navigation.</p><div class="actions"><button type="button" commandfor="s-left" command="close">Close</button></div></div></dialog>
 </body>
 </html>

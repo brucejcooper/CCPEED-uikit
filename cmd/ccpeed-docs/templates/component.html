@@ -4,6 +4,11 @@
   <section class="stack example-doc" aria-labelledby="ex-{{$i}}">
     <div class="page-header"><div><h2 id="ex-{{$i}}">{{$e.Title}}</h2><p>{{$e.Description}}</p></div><a class="btn" data-size="sm" href="../{{$e.Path}}">Open alone</a></div>
     <iframe class="preview {{$e.Height}}" src="../{{$e.Path}}" title="{{$e.Title}}: live example" loading="lazy"></iframe>
+    <p class="text-sm">{{if $e.Scripts}}Its page's scripts (with the kit at <code>/ui/v0/</code>); each module imports what it needs itself:{{else}}No script: the HTML and the CSS are all of it.{{end}}</p>
+    {{if $e.Scripts}}<figure class="code">
+      <figcaption>Scripts <ccp-copy for="js-{{$i}}"><button type="button" data-size="icon-sm" data-variant="ghost" aria-label="Copy the script lines"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button></ccp-copy></figcaption>
+      <pre id="js-{{$i}}" tabindex="0"><code>{{$e.Scripts}}</code></pre>
+    </figure>{{end}}
     <figure class="code">
       <figcaption>{{$e.Path}} <ccp-copy for="src-{{$i}}"><button type="button" data-size="icon-sm" data-variant="ghost" aria-label="Copy the source"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button></ccp-copy></figcaption>
       <pre id="src-{{$i}}" tabindex="0"><code>{{$e.Source}}</code></pre>

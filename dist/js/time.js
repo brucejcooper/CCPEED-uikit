@@ -5,8 +5,11 @@
 // format="datetime" shows the local date and time instead.
 
 const units = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60]];
+// One timer and one visibilitychange listener for all of them, there only
+// while at least one is in the page.
 const all = new Set();
 let timer = 0;
+const tick = () => { if (!document.hidden) for (const t of all) t.render(); };
 
 export function relative(date, now = Date.now(), locale) {
   const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto", style: "short" });
@@ -21,9 +24,18 @@ export class CcpTime extends HTMLElement {
   connectedCallback() {
     all.add(this);
     this.render();
-    if (!timer) timer = setInterval(() => { if (!document.hidden) for (const t of all) t.render(); }, 30000);
+    if (!timer) {
+      timer = setInterval(tick, 30000);
+      document.addEventListener("visibilitychange", tick);
+    }
   }
-  disconnectedCallback() { all.delete(this); }
+  disconnectedCallback() {
+    all.delete(this);
+    if (all.size || !timer) return;
+    clearInterval(timer);
+    timer = 0;
+    document.removeEventListener("visibilitychange", tick);
+  }
   render() {
     const t = this.querySelector("time[datetime]");
     if (!t) return;
@@ -34,5 +46,4 @@ export class CcpTime extends HTMLElement {
     t.textContent = this.getAttribute("format") === "datetime" ? full : relative(d);
   }
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden) for (const t of all) t.render(); });
 if (!customElements.get("ccp-time")) customElements.define("ccp-time", CcpTime);

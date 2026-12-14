@@ -25,7 +25,7 @@ EOF
 # ---- alert dialog, drawer, sheet sides ------------------------------------------
 $P examples/dialog/alert-dialog.html "Alert dialog" "Alert dialog" "A modal that needs a decision: role=alertdialog, no close on a click outside, the safe choice first and focused." <<EOF
 <button type="button" data-variant="destructive" commandfor="confirm-delete" command="show-modal" id="open-alert">Delete board</button>
-<dialog id="confirm-delete" role="alertdialog" aria-labelledby="ad-title" aria-describedby="ad-desc">
+<dialog data-ccp-dialog id="confirm-delete" role="alertdialog" aria-labelledby="ad-title" aria-describedby="ad-desc">
   <div>
     <h2 id="ad-title">Delete the board homelab?</h2>
     <p id="ad-desc" class="muted">Its 6 tasks are kept, but they lose their board. This can't be undone.</p>
@@ -36,9 +36,9 @@ $P examples/dialog/alert-dialog.html "Alert dialog" "Alert dialog" "A modal that
   </div>
 </dialog>
 EOF
-$P examples/drawer/drawer.html "Drawer" "Drawer" "A sheet from the bottom with a grab handle: the phone's natural panel. A <dialog class=\"sheet\" data-side=\"bottom\">, opened by an invoker command." <<EOF
+$P examples/drawer/drawer.html "Drawer" "Drawer" "A sheet from the bottom with a grab handle: the phone's natural panel. A <dialog data-ccp-dialog class=\"sheet\" data-side=\"bottom\">, opened by an invoker command." <<EOF
 <button type="button" commandfor="drawer" command="show-modal" id="open-drawer">Move task</button>
-<dialog id="drawer" class="sheet" data-side="bottom" closedby="any" aria-labelledby="dr-title">
+<dialog data-ccp-dialog id="drawer" class="sheet" data-side="bottom" closedby="any" aria-labelledby="dr-title">
   <div>
     <div class="drawer-handle" aria-hidden="true"></div>
     <h2 id="dr-title">Move to a board</h2>
@@ -59,10 +59,10 @@ $P examples/dialog/sheet-sides.html "Sheet" "Every side" "A sheet from each edge
   <button type="button" commandfor="s-bottom" command="show-modal">Bottom</button>
   <button type="button" commandfor="s-left" command="show-modal">Left</button>
 </div>
-<dialog id="s-top" class="sheet" data-side="top" closedby="any" aria-label="Top sheet"><div><h2>From the top</h2><p class="muted">Search, or a notice.</p><div class="actions"><button type="button" commandfor="s-top" command="close">Close</button></div></div></dialog>
-<dialog id="s-right" class="sheet" data-side="right" closedby="any" aria-label="Right sheet"><div><h2>From the right</h2><p class="muted">Detail beside the page.</p><div class="actions"><button type="button" commandfor="s-right" command="close">Close</button></div></div></dialog>
-<dialog id="s-bottom" class="sheet" data-side="bottom" closedby="any" aria-label="Bottom sheet"><div><h2>From the bottom</h2><p class="muted">The phone's panel.</p><div class="actions"><button type="button" commandfor="s-bottom" command="close">Close</button></div></div></dialog>
-<dialog id="s-left" class="sheet" data-side="left" closedby="any" aria-label="Left sheet"><div><h2>From the left</h2><p class="muted">Navigation.</p><div class="actions"><button type="button" commandfor="s-left" command="close">Close</button></div></div></dialog>
+<dialog data-ccp-dialog id="s-top" class="sheet" data-side="top" closedby="any" aria-label="Top sheet"><div><h2>From the top</h2><p class="muted">Search, or a notice.</p><div class="actions"><button type="button" commandfor="s-top" command="close">Close</button></div></div></dialog>
+<dialog data-ccp-dialog id="s-right" class="sheet" data-side="right" closedby="any" aria-label="Right sheet"><div><h2>From the right</h2><p class="muted">Detail beside the page.</p><div class="actions"><button type="button" commandfor="s-right" command="close">Close</button></div></div></dialog>
+<dialog data-ccp-dialog id="s-bottom" class="sheet" data-side="bottom" closedby="any" aria-label="Bottom sheet"><div><h2>From the bottom</h2><p class="muted">The phone's panel.</p><div class="actions"><button type="button" commandfor="s-bottom" command="close">Close</button></div></div></dialog>
+<dialog data-ccp-dialog id="s-left" class="sheet" data-side="left" closedby="any" aria-label="Left sheet"><div><h2>From the left</h2><p class="muted">Navigation.</p><div class="actions"><button type="button" commandfor="s-left" command="close">Close</button></div></div></dialog>
 EOF
 
 # ---- aspect ratio, avatar, badge extras, breadcrumb --------------------------------
@@ -130,7 +130,7 @@ $P examples/button-group/button-group.html "Button group" "Button groups and spl
       <button data-variant="primary">Deploy mail</button>
       <button data-variant="primary" data-size="icon" popovertarget="deploy-more" aria-label="More deploy options">$I_DOWN</button>
     </div>
-    <div popover id="deploy-more" class="menu" data-align="end"><button type="button">Deploy and watch</button><button type="button">Build only</button><hr><button type="button" data-variant="destructive">Roll back</button></div>
+    <ccp-menu popover id="deploy-more" class="menu" data-align="end"><button type="button">Deploy and watch</button><button type="button">Build only</button><hr><button type="button" data-variant="destructive">Roll back</button></ccp-menu>
   </div>
 </div>
 EOF
@@ -441,21 +441,24 @@ $P examples/nav-menu/nav-menu.html "Navigation menu" "Navigation menu" "A site's
   </ul>
 </nav>
 EOF
-$P examples/menubar/menubar.html "Menubar" "Menubar" "Menu buttons in a row, each opening its menu; ←/→ move between them (and between open menus), ↓ opens, ↑/↓ move inside (js/roving.js)." <<EOF
-<div class="menubar" role="toolbar" aria-label="Editor">
+$P examples/menubar/menubar.html "Menubar" "Menubar" "Menu buttons in a row, each opening its menu; ←/→ move between them (and between open menus), ↓ opens, ↑/↓ move inside (<ccp-menubar>, <ccp-menu>). A <ccp-toolbar> moves between its buttons with ←/→." <<EOF
+<ccp-menubar class="menubar" role="toolbar" aria-label="Editor">
   <div class="menubar-item"><button type="button" popovertarget="mb-file">File</button>
-    <div popover id="mb-file" class="menu"><button type="button">New task <kbd>N</kbd></button><button type="button">Open board…</button><hr><button type="button">Export</button></div></div>
+    <ccp-menu popover id="mb-file" class="menu"><button type="button">New task <kbd>N</kbd></button><button type="button">Open board…</button><hr><button type="button">Export</button></ccp-menu></div>
   <div class="menubar-item"><button type="button" popovertarget="mb-edit">Edit</button>
-    <div popover id="mb-edit" class="menu"><button type="button">Undo</button><button type="button">Redo</button><hr><button type="button">Find… <kbd>/</kbd></button></div></div>
+    <ccp-menu popover id="mb-edit" class="menu"><button type="button">Undo</button><button type="button">Redo</button><hr><button type="button">Find… <kbd>/</kbd></button></ccp-menu></div>
   <div class="menubar-item"><button type="button" popovertarget="mb-view">View</button>
-    <div popover id="mb-view" class="menu"><label><input type="checkbox" checked> Show done</label><label><input type="checkbox"> Compact</label></div></div>
-</div>
+    <ccp-menu popover id="mb-view" class="menu"><label><input type="checkbox" checked> Show done</label><label><input type="checkbox"> Compact</label></ccp-menu></div>
+</ccp-menubar>
+<ccp-toolbar role="toolbar" aria-label="Formatting" class="mt-2">
+  <button type="button" data-variant="ghost" data-size="icon" aria-label="Bold">$I_BOLD</button><button type="button" data-variant="ghost" data-size="icon" aria-label="Italic">$I_ITALIC</button><button type="button" data-variant="ghost" data-size="icon" aria-label="Underline">$I_UNDERLINE</button>
+</ccp-toolbar>
 EOF
 
 # ---- overlays ---------------------------------------------------------------------------
 $P examples/menu/dropdown.html "Menu" "Dropdown with labels and options" "A dropdown with a label, items with shortcuts, checkbox options, and a destructive item." <<EOF
 <button type="button" popovertarget="dd" id="open-dropdown">Bruce $I_DOWN</button>
-<div popover id="dd" class="menu">
+<ccp-menu popover id="dd" class="menu">
   <div class="menu-label">bruce@8bitcloud.com</div>
   <a href="#">$I_USER Profile</a>
   <a href="#">$I_SETTINGS Settings <kbd>,</kbd></a>
@@ -464,7 +467,7 @@ $P examples/menu/dropdown.html "Menu" "Dropdown with labels and options" "A drop
   <label><input type="checkbox"> Compact rows</label>
   <hr>
   <button type="button" data-variant="destructive">$I_LOGOUT Sign out</button>
-</div>
+</ccp-menu>
 EOF
 $P examples/popover/popover.html "Popover" "Popover" "A free-form panel anchored to its button (a popover with class=\"popover\"): here, a small form." <<EOF
 <button type="button" popovertarget="pv" id="open-popover">$I_SETTINGS Limits</button>
@@ -473,20 +476,20 @@ $P examples/popover/popover.html "Popover" "Popover" "A free-form panel anchored
   <form class="stack" data-gap="sm"><div class="field" data-orientation="horizontal"><label for="pv-b">Budget</label><input id="pv-b" value="\$2.00"></div><div class="field" data-orientation="horizontal"><label for="pv-t">Turns</label><input id="pv-t" type="number" value="20"></div></form>
 </div>
 EOF
-$P examples/hover-card/hover-card.html "Hover card" "Hover card" "A preview on hover or focus with a mouse (js/tooltip.js), kept open while the pointer is over it; by touch the link just goes." <<EOF
+$P examples/hover-card/hover-card.html "Hover card" "Hover card" "A preview on hover or focus with a mouse (<ccp-tooltip class=hover-card>), kept open while the pointer is over it; by touch the link just goes." <<EOF
 <p>Raised by <a href="#" data-tooltip="hc-bruce" id="hc-link">@bruce</a> on the board homelab.</p>
-<div popover="manual" id="hc-bruce" class="hover-card"><span class="avatar" data-size="lg" aria-hidden="true">BC</span><div class="stack" data-gap="xs"><strong>Bruce Cooper</strong><span class="muted">Owner of homelab. 23 tasks this week.</span><span class="muted text-xs">Joined October 2026</span></div></div>
+<ccp-tooltip popover="manual" id="hc-bruce" class="hover-card"><span class="avatar" data-size="lg" aria-hidden="true">BC</span><div class="stack" data-gap="xs"><strong>Bruce Cooper</strong><span class="muted">Owner of homelab. 23 tasks this week.</span><span class="muted text-xs">Joined October 2026</span></div></ccp-tooltip>
 EOF
-$P examples/context-menu/context-menu.html "Context menu" "Context menu" "Right-click (or Shift+F10, or the Menu key) opens a menu at the pointer (js/contextmenu.js). The same actions are always in a visible menu too." <<EOF
-<div class="card" data-contextmenu="ctx" tabindex="0" id="ctx-area" aria-label="Task: Rotate the mail relay's DKIM key (context menu with Shift+F10)">
+$P examples/context-menu/context-menu.html "Context menu" "Context menu" "Right-click (or Shift+F10, or the Menu key) opens a menu at the pointer (<ccp-context-menu>). The same actions are always in a visible menu too." <<EOF
+<ccp-context-menu menu="ctx" class="card" tabindex="0" id="ctx-area" aria-label="Task: Rotate the mail relay's DKIM key (context menu with Shift+F10)">
   <header><h3>Rotate the mail relay's DKIM key</h3><p>Right-click this card, or focus it and press Shift+F10.</p></header>
   <footer class="cluster"><button type="button" popovertarget="ctx" data-size="sm">Actions $I_DOWN</button></footer>
-</div>
-<div popover id="ctx" class="menu"><button type="button">$I_EDIT Rename</button><button type="button">$I_COPY Copy link</button><hr><button type="button" data-variant="destructive">$I_TRASH Abandon</button></div>
+</ccp-context-menu>
+<ccp-menu popover id="ctx" class="menu"><button type="button">$I_EDIT Rename</button><button type="button">$I_COPY Copy link</button><hr><button type="button" data-variant="destructive">$I_TRASH Abandon</button></ccp-menu>
 EOF
 $P examples/command/command.html "Command palette" "Command palette" "Ctrl/Cmd+K opens a dialog to search and run commands: typing filters, ↑/↓ move, Enter runs (<ccp-command>)." <<EOF
 <button type="button" commandfor="cmdk" command="show-modal" id="open-command">$I_SEARCH Search… <span class="kbd-group only-keyboard"><kbd>Ctrl</kbd><kbd>K</kbd></span></button>
-<dialog id="cmdk" class="command" closedby="any" aria-label="Command palette">
+<dialog data-ccp-dialog id="cmdk" class="command" closedby="any" aria-label="Command palette">
   <ccp-command shortcut="k">
     <div class="command-input">$I_SEARCH<input type="text" aria-label="Search commands" placeholder="Type a command or search…"></div>
     <div class="command-list" role="listbox" aria-label="Commands">
@@ -563,8 +566,8 @@ $(cal cal2 2026-12-18)
   </div>
 </form>
 EOF
-$P examples/carousel/carousel.html "Carousel" "Carousel" "A scroll-snapping row (swipe, trackpad, or arrow keys on the focused track); previous and next buttons and a position from js/carousel.js." <<EOF
-<section class="carousel cq" data-per-view="2" aria-roledescription="carousel" aria-label="Recent screenshots">
+$P examples/carousel/carousel.html "Carousel" "Carousel" "A scroll-snapping row (swipe, trackpad, or arrow keys on the focused track); previous and next buttons and a position from <ccp-carousel>." <<EOF
+<ccp-carousel role="region" class="carousel cq" data-per-view="2" aria-roledescription="carousel" aria-label="Recent screenshots">
   <ul class="carousel-track" tabindex="0" aria-label="Slides">
     <li aria-roledescription="slide" aria-label="1 of 4"><div class="card"><header><h3>Task list</h3><p>Needs input first.</p></header><div class="aspect"><svg viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="currentColor" opacity="0.06"/><rect x="10" y="12" width="90" height="8" rx="2" fill="currentColor" opacity="0.2"/><rect x="10" y="30" width="140" height="6" rx="2" fill="currentColor" opacity="0.12"/><rect x="10" y="44" width="140" height="6" rx="2" fill="currentColor" opacity="0.12"/></svg></div></div></li>
     <li aria-roledescription="slide" aria-label="2 of 4"><div class="card"><header><h3>Conversation</h3><p>A log, not a chat.</p></header><div class="aspect"><svg viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="currentColor" opacity="0.06"/><rect x="10" y="12" width="40" height="5" rx="2" fill="currentColor" opacity="0.25"/><rect x="10" y="22" width="130" height="6" rx="2" fill="currentColor" opacity="0.12"/></svg></div></div></li>
@@ -572,7 +575,7 @@ $P examples/carousel/carousel.html "Carousel" "Carousel" "A scroll-snapping row 
     <li aria-roledescription="slide" aria-label="4 of 4"><div class="card"><header><h3>Board</h3><p>Columns by state.</p></header><div class="aspect"><svg viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="currentColor" opacity="0.06"/><rect x="10" y="10" width="40" height="70" rx="3" fill="currentColor" opacity="0.1"/><rect x="60" y="10" width="40" height="70" rx="3" fill="currentColor" opacity="0.1"/><rect x="110" y="10" width="40" height="70" rx="3" fill="currentColor" opacity="0.1"/></svg></div></div></li>
   </ul>
   <div class="carousel-controls"><button type="button" data-size="icon" data-carousel="prev" aria-label="Previous slide">$I_LEFT</button><span class="carousel-status" aria-live="polite">1 of 4</span><button type="button" data-size="icon" data-carousel="next" aria-label="Next slide">$I_RIGHT</button></div>
-</section>
+</ccp-carousel>
 EOF
 
 # ---- data table --------------------------------------------------------------------------------
@@ -585,7 +588,7 @@ $P examples/data-table/data-table.html "Data table" "Data table" "A server-rende
   <div class="data-table-toolbar">
     <input type="search" data-table-filter aria-label="Filter tasks" placeholder="Filter tasks">
     <button type="button" popovertarget="dt-cols" data-size="sm">Columns $I_DOWN</button>
-    <div popover id="dt-cols" class="menu" data-align="end"><div class="menu-label">Show columns</div><label><input type="checkbox" data-column="2" checked> State</label><label><input type="checkbox" data-column="3" checked> Host</label><label><input type="checkbox" data-column="4" checked> Time</label></div>
+    <ccp-menu popover id="dt-cols" class="menu" data-align="end"><div class="menu-label">Show columns</div><label><input type="checkbox" data-column="2" checked> State</label><label><input type="checkbox" data-column="3" checked> Host</label><label><input type="checkbox" data-column="4" checked> Time</label></ccp-menu>
     <span data-selected-count aria-live="polite"></span>
   </div>
   <ccp-sortable-table><div class="table-wrap" data-stack>
@@ -610,26 +613,28 @@ $(row t8 "Move Frigate to the Coral TPU" done-accepted "Done" nvr 95)
 EOF
 
 # ---- resizable -------------------------------------------------------------------------------------
-$P examples/resizable/resizable.html "Resizable" "Resizable panels" "Panels with a draggable divider (role=separator, focusable, arrow keys move it 5%) from js/resizable.js; horizontal and vertical." <<EOF
+$P examples/resizable/resizable.html "Resizable" "Resizable panels" "Panels with a draggable divider (role=separator, focusable, arrow keys move it 5%) from <ccp-resizable>; horizontal and vertical." <<EOF
 <div class="stack">
-  <div class="resizable">
+  <ccp-resizable class="resizable">
     <section class="stack" data-gap="sm"><h3 class="text-sm">Tasks</h3><p class="muted text-sm">The list.</p></section>
     <div class="resize-handle" role="separator" tabindex="0" aria-label="Resize the task list" aria-valuemin="20" aria-valuemax="80" aria-valuenow="35"></div>
     <section class="stack" data-gap="sm"><h3 class="text-sm">Conversation</h3><p class="muted text-sm">The selected task.</p></section>
-  </div>
-  <div class="resizable" data-orientation="vertical">
+  </ccp-resizable>
+  <ccp-resizable class="resizable" data-orientation="vertical">
     <section><p class="muted text-sm">Editor</p></section>
     <div class="resize-handle" role="separator" tabindex="0" aria-label="Resize the editor" aria-valuemin="20" aria-valuemax="80" aria-valuenow="60"></div>
     <section><p class="muted text-sm">Terminal</p></section>
-  </div>
+  </ccp-resizable>
 </div>
 EOF
 
 # ---- upload, tags ----------------------------------------------------------------------------------
-$P examples/upload/dropzone.html "File upload" "Dropzone" "A real file input inside a label: click, keyboard or drop files on it (js/dropzone.js highlights and lists them)." <<EOF
+$P examples/upload/dropzone.html "File upload" "Dropzone" "A real file input inside a label: click, keyboard or drop files on it (<ccp-dropzone> highlights and lists them)." <<EOF
 <form class="stack center" data-width="narrow" method="post" enctype="multipart/form-data" action="/example/t/t-01/attach">
-  <label class="dropzone" data-files="dz-files">$I_UPLOAD<strong>Drop files here, or choose them</strong><span>Logs and screenshots, up to 20 MB each</span><input type="file" name="files" multiple></label>
-  <ul id="dz-files" class="dropzone-files" aria-label="Chosen files"></ul>
+  <ccp-dropzone>
+  <label class="dropzone">$I_UPLOAD<strong>Drop files here, or choose them</strong><span>Logs and screenshots, up to 20 MB each</span><input type="file" name="files" multiple></label>
+  <ul class="dropzone-files" aria-label="Chosen files"></ul>
+  </ccp-dropzone>
   <div class="actions"><button data-variant="primary">Attach</button></div>
 </form>
 EOF
@@ -702,7 +707,7 @@ navlinks() { cat <<N
 N
 }
 $P examples/sidebar/sidebar.html "Sidebar" "Collapsible sidebar" "The shell's sidebar with nested groups (<details>), collapsible to icons on a wide screen (data-sidebar-toggle, remembered), and a drawer on a phone." "" <<EOF
-<div class="app">
+<ccp-shell class="app">
   <a class="skip-link" href="#main">Skip to content</a>
   <nav popover id="app-nav" class="app-nav" aria-label="Main">
 $(navlinks)
@@ -713,10 +718,10 @@ $(navlinks)
     <h1>Waiting on me</h1>
   </header>
   <main class="app-main" id="main"><div class="center stack"><p class="muted">Collapse the sidebar with the panel button; on a phone, open it with the menu button.</p></div></main>
-</div>
+</ccp-shell>
 EOF
 $P examples/shell/inspector.html "Shell" "Sidebar and inspector" "The shell with a detail pane (an <aside class=\"app-aside\">): a third column from 80rem, below the content when narrower." "" <<EOF
-<div class="app">
+<ccp-shell class="app">
   <a class="skip-link" href="#main">Skip to content</a>
   <nav popover id="app-nav" class="app-nav" aria-label="Main">
 $(navlinks)
@@ -727,7 +732,7 @@ $(navlinks)
   </header>
   <main class="app-main" id="main"><div class="center stack"><p>The content: a conversation, a document, a table.</p></div></main>
   <aside class="app-aside" aria-label="Details"><div class="cq"><dl class="description-list"><dt>State</dt><dd><span class="badge" data-state="working">Working</span></dd><dt>Host</dt><dd>mail</dd><dt>Started</dt><dd>$(t 2026-12-14T01:57:00Z "09:57")</dd></dl></div></aside>
-</div>
+</ccp-shell>
 EOF
 $P examples/shell/auth.html "Shell" "Centred page" "A page with no shell (sign-in, errors): .app-plain centres one card. With one way to sign in, the button just says Sign in." "" <<EOF
 <main class="app-plain">
@@ -739,4 +744,5 @@ $P examples/shell/auth.html "Shell" "Centred page" "A page with no shell (sign-i
   </div>
 </main>
 EOF
+scripts/imports.sh
 echo "components written"

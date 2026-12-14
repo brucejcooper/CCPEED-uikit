@@ -6,14 +6,17 @@
  */
 /* ---- the app shell -------------------------------------------------------- */
 /*
- * <div class="app">
+ * <ccp-shortcuts>                                         optional: the page's keyboard shortcuts
+ * <ccp-shell class="app">                                 or <div class="app"> (no drawer closing, no collapse)
  *   <a class="skip-link" href="#main">Skip to content</a>
  *   <nav popover id="app-nav" class="app-nav">…</nav>    one nav: a drawer when narrow, the sidebar when wide
  *   <header class="app-header">…</header>
  *   <main class="app-main" id="main">…</main>
  *   <aside class="app-aside">…</aside>                     optional detail pane
- * </div>
+ * </ccp-shell>
+ * </ccp-shortcuts>
  */
+ccp-shortcuts { display: contents; }
 .app {
   display: grid;
   min-height: 100dvh;
@@ -140,7 +143,7 @@
 @media (pointer: coarse) { .app-nav details > summary { min-height: var(--touch-target); font-size: var(--text-base); } }
 
 /* Collapsible to icons (wide only): .app[data-sidebar="icons"], toggled by a
-   [data-sidebar-toggle] button (js/shell.js remembers it). Labels stay for
+   [data-sidebar-toggle] button (<ccp-shell> remembers it). Labels stay for
    screen readers; tooltips (title) name the icons. */
 .sidebar-toggle { display: none; }
 @media (width >= 64rem) {

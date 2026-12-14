@@ -1,7 +1,7 @@
 /*
  * Toast: a passing message in a manual popover, role="status".
- *   <div popover="manual" class="toast" role="status" id="toast">Saved.</div>
- * js/toast.js shows one (toast("Saved.")) and hides it after a few seconds;
+ *   <ccp-toaster></ccp-toaster>   (a manual popover, role="status", class="toast")
+ * toast("Saved.") from js/toast.js shows a message in it and hides it after a few seconds;
  * a server-rendered toast with data-open is shown on load.
  */
 .toast[popover] {

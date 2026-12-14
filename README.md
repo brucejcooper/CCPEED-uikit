@@ -21,8 +21,8 @@ where the platform falls short.
    (`ccp-stream`), the composer's Enter rule (`ccp-composer`), copy,
    sortable and data tables, desktop tooltips and hover cards, shortcuts,
    the command palette and combobox, calendar, carousel, resizable panels,
-   tag input, context menus, kanban drag and drop, the iPhone keyboard,
-   and relative times. Server-rendered HTML works before any script runs.
+   tag input, menus, context menus, kanban drag and drop, the iPhone
+   keyboard, toasts, the shell's drawer, and relative times. Server-rendered HTML works before any script runs.
 3. **A strict CSP.** Everything works under `script-src 'self';
    style-src 'self'`: no inline style or script, no eval, no CDN. Server
    HTML that streams in goes through the Trusted Types policy `ccpeed`.
@@ -42,12 +42,24 @@ Safari 26.4 and later. Nothing is polyfilled.
 
 ## Using it
 
-Link the CSS and the modules, from the same origin:
+Link the CSS, and the module of each custom element the page uses (no
+more), from the same origin:
 
 ```html
 <link rel="stylesheet" href="/ui/v0/ccpeed.css">
-<script type="module" src="/ui/v0/js/ccpeed.js"></script>
+<script type="module" src="/ui/v0/js/shell.js"></script>
+<script type="module" src="/ui/v0/js/time.js"></script>
 ```
+
+Each component's docs page shows its exact script lines; each module
+imports its own dependencies. Every behaviour is a light-DOM custom element
+that sets itself up when it enters the page and removes its listeners when
+it leaves; importing a module does nothing else. The one exception,
+`dialog.js` (opt in with `<dialog data-ccp-dialog>`), is explained in
+AGENTS.md.
+
+As a JS package the kit is `@ccpeed/uikit` (`package.json`; not published
+to npm), and its modules are `@ccpeed/uikit/<module>.js`.
 
 From Go, serve the embedded files:
 
@@ -71,7 +83,7 @@ needs script, and the JS budget.
 |---|---|
 | `tokens/` | DTCG tokens (light, dark, resolver): the source of every colour, radius, duration and size |
 | `css/` | the CSS in layers: reset, tokens, base, layout, components, utilities |
-| `js/` | the modules (ESM, one per element) and `ccpeed.js`, which imports them all |
+| `js/` | the modules (ESM, one per element or group of elements) and `ccpeed.js`, which imports them all (for trying the kit out, not for apps) |
 | `dist/` | the build, committed: `ccpeed.css`, `ccpeed.min.css`, `js/`, `tokens.json`, `custom-elements.json` |
 | `examples/` | one page per component; `examples/aae/` the agents' page mocked up, with screenshots |
 | `cmd/` | `ccpeed-tokens` (tokens to CSS), `ccpeed-docs` (the site and `llms.txt`), `ccpeed-serve` (the strict-CSP server the tests use) |

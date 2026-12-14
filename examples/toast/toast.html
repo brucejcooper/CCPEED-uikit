@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <title>Toast: Toast · CCPEED-uikit</title>
-<meta name="description" content="A passing message: toast("Saved.") from js/toast.js, in a manual popover with role=status. It hides itself; never use one for something the person must act on.">
+<meta name="description" content="A passing message: toast(&quot;Saved.&quot;) from js/toast.js, shown in the page's <ccp-toaster> (a manual popover with role=status). It hides itself; never use one for something the person must act on.">
 <meta name="ccp-component" content="Toast">
 <link rel="stylesheet" href="../../dist/ccpeed.css">
 <link rel="stylesheet" href="../../examples/example.css">
-<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../dist/js/toast.js"></script>
 <script type="module" src="../../examples/example.js"></script>
 </head>
 <body class="example">
@@ -18,6 +18,6 @@
   <button type="button" data-demo-toast="Answer sent." data-toast-variant="success" id="show-toast">Show a toast</button>
   <button type="button" data-demo-toast="Not sent: the scheduler did not answer." data-variant="destructive">An error</button>
 </div>
-<div popover="manual" class="toast" role="status" id="static-toast"><p><strong>Task raised.</strong> It is on the board homelab.</p></div>
+<ccp-toaster id="static-toast"><p><strong>Task raised.</strong> It is on the board homelab.</p></ccp-toaster>
 </body>
 </html>

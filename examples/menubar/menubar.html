@@ -6,21 +6,24 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="color-scheme" content="light dark">
 <title>Menubar: Menubar · CCPEED-uikit</title>
-<meta name="description" content="Menu buttons in a row, each opening its menu; ←/→ move between them (and between open menus), ↓ opens, ↑/↓ move inside (js/roving.js).">
+<meta name="description" content="Menu buttons in a row, each opening its menu; ←/→ move between them (and between open menus), ↓ opens, ↑/↓ move inside (<ccp-menubar>, <ccp-menu>). A <ccp-toolbar> moves between its buttons with ←/→.">
 <meta name="ccp-component" content="Menubar">
 <link rel="stylesheet" href="../../dist/ccpeed.css">
 <link rel="stylesheet" href="../../examples/example.css">
-<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../dist/js/menu.js"></script>
 <script type="module" src="../../examples/example.js"></script>
 </head>
 <body class="example">
-<div class="menubar" role="toolbar" aria-label="Editor">
+<ccp-menubar class="menubar" role="toolbar" aria-label="Editor">
   <div class="menubar-item"><button type="button" popovertarget="mb-file">File</button>
-    <div popover id="mb-file" class="menu"><button type="button">New task <kbd>N</kbd></button><button type="button">Open board…</button><hr><button type="button">Export</button></div></div>
+    <ccp-menu popover id="mb-file" class="menu"><button type="button">New task <kbd>N</kbd></button><button type="button">Open board…</button><hr><button type="button">Export</button></ccp-menu></div>
   <div class="menubar-item"><button type="button" popovertarget="mb-edit">Edit</button>
-    <div popover id="mb-edit" class="menu"><button type="button">Undo</button><button type="button">Redo</button><hr><button type="button">Find… <kbd>/</kbd></button></div></div>
+    <ccp-menu popover id="mb-edit" class="menu"><button type="button">Undo</button><button type="button">Redo</button><hr><button type="button">Find… <kbd>/</kbd></button></ccp-menu></div>
   <div class="menubar-item"><button type="button" popovertarget="mb-view">View</button>
-    <div popover id="mb-view" class="menu"><label><input type="checkbox" checked> Show done</label><label><input type="checkbox"> Compact</label></div></div>
-</div>
+    <ccp-menu popover id="mb-view" class="menu"><label><input type="checkbox" checked> Show done</label><label><input type="checkbox"> Compact</label></ccp-menu></div>
+</ccp-menubar>
+<ccp-toolbar role="toolbar" aria-label="Formatting" class="mt-2">
+  <button type="button" data-variant="ghost" data-size="icon" aria-label="Bold"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/></svg></button><button type="button" data-variant="ghost" data-size="icon" aria-label="Italic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 4h-9M14 20H5M15 4L9 20"/></svg></button><button type="button" data-variant="ghost" data-size="icon" aria-label="Underline"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4M4 21h16"/></svg></button>
+</ccp-toolbar>
 </body>
 </html>

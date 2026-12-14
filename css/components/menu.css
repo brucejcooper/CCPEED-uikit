@@ -3,7 +3,7 @@
  * them (the invoker is the implicit anchor in every engine we support).
  *
  *   <button popovertarget="m" aria-haspopup="true">Actions</button>
- *   <div popover id="m" class="menu">
+ *   <ccp-menu popover id="m" class="menu">   (a <div popover> works too, without the arrow keys)
  *     <button type="button">Rename</button> <hr> <button data-variant="destructive">Abandon</button>
  *   </div>
  *
@@ -48,6 +48,7 @@
 .popover { width: 18rem; padding: 1rem; }
 .popover:popover-open { display: flex; flex-direction: column; gap: 0.75rem; }
 /* A checkbox or radio item (column visibility, view options). */
+ccp-context-menu { display: block; }
 .menu > label { display: flex; align-items: center; gap: 0.5rem; padding: 0.375rem 0.5rem; min-height: 2rem; border-radius: var(--radius-sm); cursor: pointer; font-size: var(--text-sm); }
 .menu > label:hover, .menu > label:has(:focus-visible) { background: var(--accent); }
 @media (pointer: coarse) { .menu > label { min-height: var(--touch-target); font-size: var(--text-base); } }

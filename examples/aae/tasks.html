@@ -10,11 +10,15 @@
 <meta name="ccp-component" content="Mockup">
 <link rel="stylesheet" href="../../dist/ccpeed.css">
 <link rel="stylesheet" href="../../examples/example.css">
-<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../dist/js/dialog.js"></script>
+<script type="module" src="../../dist/js/shell.js"></script>
+<script type="module" src="../../dist/js/shortcuts.js"></script>
+<script type="module" src="../../dist/js/time.js"></script>
 <script type="module" src="../../examples/example.js"></script>
 </head>
 <body class="mockup">
-<div class="app">
+<ccp-shortcuts>
+<ccp-shell class="app">
   <a class="skip-link btn" href="#main">Skip to content</a>
   <nav popover id="app-nav" class="app-nav" aria-label="Main">
     <header><svg class="logo" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> <span>Agents</span></header>
@@ -109,8 +113,9 @@
 </ul>
     </div>
   </main>
-</div>
-<dialog id="shortcuts" aria-labelledby="shortcuts-title" closedby="any">
+</ccp-shell>
+</ccp-shortcuts>
+<dialog data-ccp-dialog id="shortcuts" aria-labelledby="shortcuts-title" closedby="any">
   <div>
     <header><h2 id="shortcuts-title">Keyboard shortcuts</h2><p>With a keyboard, anywhere but in a text field.</p></header>
     <dl><dt><kbd>w</kbd></dt><dd>Waiting on me</dd><dt><kbd>t</kbd></dt><dd>The board's tasks</dd><dt><kbd>n</kbd></dt><dd>A new task</dd><dt><kbd>/</kbd></dt><dd>Write to the task</dd><dt><kbd>?</kbd></dt><dd>This help</dd></dl>

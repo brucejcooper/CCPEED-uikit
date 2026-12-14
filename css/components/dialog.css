@@ -12,7 +12,7 @@
  *
  * class="sheet" (data-side: right, left, bottom) slides from an edge. On a
  * narrow screen a plain dialog becomes a bottom sheet. Enter transitions are
- * CSS; exits need js/dialog.js in Firefox and Safari (data-closing).
+ * CSS; exits need js/dialog.js and <dialog data-ccp-dialog> in Firefox and Safari (data-closing).
  */
 :where(dialog) {
   position: fixed; inset: 0;

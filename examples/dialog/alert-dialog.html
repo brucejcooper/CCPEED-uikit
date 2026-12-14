@@ -10,12 +10,12 @@
 <meta name="ccp-component" content="Alert dialog">
 <link rel="stylesheet" href="../../dist/ccpeed.css">
 <link rel="stylesheet" href="../../examples/example.css">
-<script type="module" src="../../dist/js/ccpeed.js"></script>
+<script type="module" src="../../dist/js/dialog.js"></script>
 <script type="module" src="../../examples/example.js"></script>
 </head>
 <body class="example">
 <button type="button" data-variant="destructive" commandfor="confirm-delete" command="show-modal" id="open-alert">Delete board</button>
-<dialog id="confirm-delete" role="alertdialog" aria-labelledby="ad-title" aria-describedby="ad-desc">
+<dialog data-ccp-dialog id="confirm-delete" role="alertdialog" aria-labelledby="ad-title" aria-describedby="ad-desc">
   <div>
     <h2 id="ad-title">Delete the board homelab?</h2>
     <p id="ad-desc" class="muted">Its 6 tasks are kept, but they lose their board. This can't be undone.</p>

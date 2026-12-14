@@ -48,7 +48,7 @@ EOF
 
 shortcuts() {
   cat <<EOF
-<dialog id="shortcuts" aria-labelledby="shortcuts-title" closedby="any">
+<dialog data-ccp-dialog id="shortcuts" aria-labelledby="shortcuts-title" closedby="any">
   <div>
     <header><h2 id="shortcuts-title">Keyboard shortcuts</h2><p>With a keyboard, anywhere but in a text field.</p></header>
     <dl><dt><kbd>w</kbd></dt><dd>Waiting on me</dd><dt><kbd>t</kbd></dt><dd>The board's tasks</dd><dt><kbd>n</kbd></dt><dd>A new task</dd><dt><kbd>/</kbd></dt><dd>Write to the task</dd><dt><kbd>?</kbd></dt><dd>This help</dd></dl>
@@ -128,7 +128,8 @@ EOF
 
 # ---- the task list --------------------------------------------------------
 $P examples/aae/tasks.html "Mockup" "Task list" "A board's tasks: states at a glance, Needs input first, then Working, then Done; raise a task at the top." mockup <<EOF
-<div class="app">
+<ccp-shortcuts>
+<ccp-shell class="app">
 $(nav tasks)
 $(header "homelab" "<a class=\"btn\" data-variant=\"ghost\" data-size=\"sm\" href=\"board.html\" aria-label=\"As a board\">$I_BOARD <span class=\"only-wide\" aria-hidden=\"true\">As a board</span></a>")
   <main class="app-main" id="main">
@@ -144,13 +145,15 @@ $(header "homelab" "<a class=\"btn\" data-variant=\"ghost\" data-size=\"sm\" hre
       $(taskrows)
     </div>
   </main>
-</div>
+</ccp-shell>
+</ccp-shortcuts>
 $(shortcuts)
 EOF
 
 # ---- the scheduler is down -------------------------------------------------
 $P examples/aae/scheduler-down.html "Mockup" "Scheduler down" "The page can't reach the scheduler: it shows the last known state at once and says so, and why, in a banner; raising waits." mockup <<EOF
-<div class="app">
+<ccp-shortcuts>
+<ccp-shell class="app">
   <div class="banner" data-variant="destructive" role="status">$I_ALERT<strong>Can't reach the scheduler.</strong><span>Showing what was known $(t 2026-12-14T01:41:00Z "at 09:41"). It said: connection refused. Retrying every 10 s.</span><div class="actions"><button type="button" data-size="sm">Retry now</button></div></div>
 $(nav tasks)
 $(header "homelab" "")
@@ -160,7 +163,8 @@ $(header "homelab" "")
       $(taskrows)
     </div>
   </main>
-</div>
+</ccp-shell>
+</ccp-shortcuts>
 $(shortcuts)
 EOF
 
@@ -194,15 +198,15 @@ EOF
 taskmenu() {
   cat <<EOF
 <button type="button" data-variant="ghost" data-size="icon" popovertarget="task-menu" aria-label="Task actions" data-tooltip="tip-actions">$I_DOTS</button>
-<div popover="manual" id="tip-actions" class="tooltip" role="tooltip">Task actions</div>
-<div popover id="task-menu" class="menu" data-align="end">
+<ccp-tooltip popover="manual" id="tip-actions" class="tooltip" role="tooltip">Task actions</ccp-tooltip>
+<ccp-menu popover id="task-menu" class="menu" data-align="end">
   <div class="menu-label">t-01JF3K2Q8ZB7</div>
   <ccp-copy value="t-01JF3K2Q8ZB7"><button type="button">$I_COPY Copy the id</button></ccp-copy>
   <a href="#">Crossings and grants</a>
   <hr>
   <button type="button" data-variant="destructive" commandfor="abandon" command="show-modal">Abandon…</button>
-</div>
-<dialog id="abandon" aria-labelledby="abandon-title" closedby="any">
+</ccp-menu>
+<dialog data-ccp-dialog id="abandon" aria-labelledby="abandon-title" closedby="any">
   <form method="post" action="/t/t-01JF3K2Q8ZB7/abandon">
     <header><h2 id="abandon-title">Abandon this task?</h2><p>It ends as Done · abandoned, its VM is destroyed, and the agent is told why.</p></header>
     <div class="field"><label for="why">Why</label><textarea id="why" name="why" rows="2" required></textarea></div>
@@ -213,7 +217,8 @@ EOF
 }
 
 $P examples/aae/task.html "Mockup" "A task's conversation" "A task: the agent's text streaming in, a tool call collapsed, a question waiting for an answer in place, and the composer. Facts and measures beside it on a wide screen, in a sheet on a phone." mockup <<EOF
-<div class="app">
+<ccp-shortcuts>
+<ccp-shell class="app">
 $(nav task)
 $(header "Why did the nightly backup report not arrive?" "<span class=\"badge\" data-state=\"needs-input\">Needs input</span><button type=\"button\" class=\"only-narrow\" data-variant=\"ghost\" data-size=\"icon\" commandfor=\"facts\" command=\"show-modal\" aria-label=\"Facts and measures\">$I_INFO</button>$(taskmenu)")
   <main class="app-main" id="main">
@@ -273,8 +278,9 @@ Dec 14 02:41:18 pbs postfix/smtp[1290]: connect to email-smtp.ap-southeast-2.ama
   <aside class="app-aside only-wide" aria-label="Facts and measures">
 $(facts)
   </aside>
-</div>
-<dialog id="facts" class="sheet" data-side="bottom" aria-labelledby="facts-title" closedby="any">
+</ccp-shell>
+</ccp-shortcuts>
+<dialog data-ccp-dialog id="facts" class="sheet" data-side="bottom" aria-labelledby="facts-title" closedby="any">
   <div>
     <header><h2 id="facts-title">Facts and measures</h2></header>
 $(facts)
@@ -286,7 +292,8 @@ EOF
 
 # ---- a finished task, to Close -----------------------------------------------
 $P examples/aae/finished.html "Mockup" "A finished task" "The agent says it is finished: the task waits in Needs input with that reason, and offers Close (accept as done) beside the reply box. Replying sends it back to work." mockup <<EOF
-<div class="app">
+<ccp-shortcuts>
+<ccp-shell class="app">
 $(nav finished)
 $(header "Add a DNS record for wp.8bitcloud.com" "<span class=\"badge\" data-state=\"needs-input\">Needs input</span>$(taskmenu)")
   <main class="app-main" id="main">
@@ -322,13 +329,15 @@ $(header "Add a DNS record for wp.8bitcloud.com" "<span class=\"badge\" data-sta
     </form>
     </ccp-composer>
   </main>
-</div>
+</ccp-shell>
+</ccp-shortcuts>
 $(shortcuts)
 EOF
 
 # ---- waiting on me: approvals ------------------------------------------------
 $P examples/aae/approval.html "Mockup" "An approval request" "Waiting on me: an agent asks to cross the boundary. What, where, for how long, the boundary's reason, and the agent's own words, marked; Allow once, Allow for this task, Refuse, as plain form buttons." mockup <<EOF
-<div class="app">
+<ccp-shortcuts>
+<ccp-shell class="app">
 $(nav waiting)
 $(header "Waiting on me" "")
   <main class="app-main" id="main">
@@ -380,7 +389,8 @@ $(header "Waiting on me" "")
       <a class="card" data-size="sm" href="task.html"><header><h2 class="text-sm">A question: Why did the nightly backup report not arrive?</h2><p>PBS's job e-mail (every night), or the weekly summary? · $(t 2026-12-14T01:44:00Z "09:44")</p></header></a>
     </div>
   </main>
-</div>
+</ccp-shell>
+</ccp-shortcuts>
 $(shortcuts)
 EOF
 
@@ -392,7 +402,8 @@ card() { # $1 href $2 title $3 meta $4 time
   echo "<li><a class=\"card\" data-size=\"sm\" href=\"$1\"><header><h3>$2</h3><p>$3</p></header><footer class=\"muted text-xs\">$4</footer></a></li>"
 }
 $P examples/aae/board.html "Mockup" "The board" "A board as columns by state, Needs input first: side by side on a wide screen, one after another on a phone. The board's file could not be read, and the page says plainly why and what fixes it." mockup <<EOF
-<div class="app">
+<ccp-shortcuts>
+<ccp-shell class="app">
 $(nav board)
 $(header "homelab" "<a class=\"btn\" data-variant=\"ghost\" data-size=\"sm\" href=\"tasks.html\" aria-label=\"As a list\">$I_LIST <span class=\"only-wide\" aria-hidden=\"true\">As a list</span></a><button type=\"button\" data-variant=\"primary\" data-size=\"sm\" data-shortcut=\"n\">$I_PLUS New task</button>")
   <main class="app-main" id="main">
@@ -405,7 +416,8 @@ $(col "Done" done-accepted "$(card tasks.html "Renew the certificate for aae.8bi
       </div>
     </div>
   </main>
-</div>
+</ccp-shell>
+</ccp-shortcuts>
 $(shortcuts)
 EOF
 
@@ -424,4 +436,5 @@ $P examples/aae/signin.html "Mockup" "Sign-in" "The landing page for someone not
   </div>
 </main>
 EOF
+scripts/imports.sh
 echo "mockups written"
