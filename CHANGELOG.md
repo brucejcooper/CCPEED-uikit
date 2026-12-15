@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.7.1 (2026-12-15)
+
+- Menus: an arrow key pressed just as a menu opens is no longer undone by
+  the menu focusing its first item again.
+
 ## v0.7.0 (2026-12-15)
 
 - Kanban: while a card is dragged, a gap shows where it would land, and the

@@ -14,10 +14,10 @@ every element, attribute and event.
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="/ui/0.7.0/ccpeed.css">
+<link rel="stylesheet" href="/ui/0.7.1/ccpeed.css">
 <!-- one line per custom element (or opt-in attribute) the page uses: -->
-<script type="module" src="/ui/0.7.0/js/shell.js"></script>
-<script type="module" src="/ui/0.7.0/js/time.js"></script>
+<script type="module" src="/ui/0.7.1/js/shell.js"></script>
+<script type="module" src="/ui/0.7.1/js/time.js"></script>
 </head>
 <body>…</body>
 </html>
@@ -37,10 +37,10 @@ a module's specifier is `@ccpeed/uikit/dialog.js`. The Go module stays
 `git.8bitcloud.com/bruce/CCPEED-uikit`.
 
 **Served at its exact version.** The kit's path names its version
-(`/ui/0.7.0/`), its files are cached forever (`Cache-Control: public,
+(`/ui/0.7.1/`), its files are cached forever (`Cache-Control: public,
 max-age=31536000, immutable`), and only the page changes with a release.
 Never serve it at a path without the version, and never put two builds at
-one path: a build that isn't the tagged release is `0.7.0+<shortrev>`
+one path: a build that isn't the tagged release is `0.7.1+<shortrev>`
 (`-dirty`), at a path of its own. From Go: `base := uikit.Mount(mux,
 "/ui/")`, then `tag, hash := uikit.ImportMap(base)` in the page's head
 before any module, and `hash` in the CSP's `script-src`. The import map

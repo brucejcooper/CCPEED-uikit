@@ -23,7 +23,8 @@ export class CcpMenu extends HTMLElement {
     this.addEventListener("toggle", (e) => {
       if (e.newState !== "open" || this.hasAttribute("data-context")) return;
       if (!this.closest("ccp-menubar") && !this.hasAttribute("data-focus-first")) return;
-      requestAnimationFrame(() => this.focusFirst());
+      // Unless the keyboard is already in it (openMenuOf), or has moved on.
+      requestAnimationFrame(() => { if (!this.contains(document.activeElement)) this.focusFirst(); });
     }, { signal });
   }
   disconnectedCallback() { this._ac?.abort(); }
