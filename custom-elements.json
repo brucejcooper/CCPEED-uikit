@@ -785,6 +785,28 @@
     },
     {
       "kind": "javascript-module",
+      "path": "js/icon.js",
+      "description": "icon(name): an <svg class=\"icon\"> using the kit's sprite (icons.svg beside js/), for the modules that draw icons (toast.js, data-table.js). No side effects.",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "icon",
+          "description": "icon(name): the sprite's icon as an element."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "icon",
+          "declaration": {
+            "name": "icon",
+            "module": "js/icon.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "js/roving.js",
       "description": "Roving-focus helpers shared by menu.js (items, step, move, menuItems). No side effects.",
       "declarations": [

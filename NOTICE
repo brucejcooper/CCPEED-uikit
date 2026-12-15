@@ -27,5 +27,11 @@ Oat (@knadh/oat 1.1.0), https://github.com/knadh/oat
   Read as a reference for a classless base: native elements styled without
   classes. Nothing taken verbatim.
 
+Lucide (lucide-static 1.92.0), https://lucide.dev
+  Copyright (c) 2026 Lucide Icons and Contributors. ISC licence; the glyphs
+  derived from Feather are Copyright (c) 2013-present Cole Bemis, MIT licence
+  (both texts in icons/LICENSE). Distributed: icons/*.svg and the sprite
+  dist/icons.svg built from them.
+
 Used by the tests only, never distributed:
   axe-core 4.14.1 (MPL-2.0), fetched by the flake; Playwright (Apache-2.0).

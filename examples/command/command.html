@@ -15,21 +15,21 @@
 <script type="module" src="../../examples/example.js"></script>
 </head>
 <body class="example">
-<button type="button" commandfor="cmdk" command="show-modal" id="open-command"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg> Search… <span class="kbd-group only-keyboard"><kbd>Ctrl</kbd><kbd>K</kbd></span></button>
+<button type="button" commandfor="cmdk" command="show-modal" id="open-command"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#search"/></svg> Search… <span class="kbd-group only-keyboard"><kbd>Ctrl</kbd><kbd>K</kbd></span></button>
 <dialog data-ccp-dialog id="cmdk" class="command" closedby="any" aria-label="Command palette">
   <ccp-command shortcut="k">
-    <div class="command-input"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="text" aria-label="Search commands" placeholder="Type a command or search…"></div>
+    <div class="command-input"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#search"/></svg><input type="text" aria-label="Search commands" placeholder="Type a command or search…"></div>
     <div class="command-list" role="listbox" aria-label="Commands">
       <p class="command-empty" hidden>No results.</p>
       <div role="group" aria-labelledby="cg-1"><div id="cg-1" class="command-group-label">Tasks</div>
-        <a role="option" href="#new"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> New task <kbd>N</kbd></a>
-        <a role="option" href="#waiting" data-keywords="inbox approvals"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></svg> Waiting on me</a></div>
+        <a role="option" href="#new"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#plus"/></svg> New task <kbd>N</kbd></a>
+        <a role="option" href="#waiting" data-keywords="inbox approvals"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#inbox"/></svg> Waiting on me</a></div>
       <div role="group" aria-labelledby="cg-2"><div id="cg-2" class="command-group-label">Boards</div>
-        <a role="option" href="#homelab"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg> homelab</a>
-        <a role="option" href="#mc"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg> melissacameron.net</a></div>
+        <a role="option" href="#homelab"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#columns-3"/></svg> homelab</a>
+        <a role="option" href="#mc"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#columns-3"/></svg> melissacameron.net</a></div>
       <div role="group" aria-labelledby="cg-3"><div id="cg-3" class="command-group-label">Settings</div>
-        <a role="option" href="#settings"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg> Settings</a>
-        <a role="option" href="#signout"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg> Sign out</a></div>
+        <a role="option" href="#settings"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#settings"/></svg> Settings</a>
+        <a role="option" href="#signout"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#log-out"/></svg> Sign out</a></div>
     </div>
   </ccp-command>
 </dialog>

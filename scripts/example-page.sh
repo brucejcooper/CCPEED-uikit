@@ -27,7 +27,7 @@ cat <<HEAD
 </head>
 <body class="$bodyclass">
 HEAD
-cat
+sed "s#@icons@#${up}dist/icons.svg#g"
 echo '</body>'
 echo '</html>'
 } > "$out"

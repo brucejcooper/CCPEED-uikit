@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- An icon set. `dist/icons.svg` is a sprite of 60 Lucide icons (ISC; `icons/`
+  holds the sources, `scripts/sprite.sh` builds it), used as
+  `<svg class="icon" aria-hidden="true"><use href="…/icons.svg#check"/></svg>`;
+  `.icon` takes the text colour, `data-size="sm|lg"` resizes it. The examples,
+  mockups and docs templates now use it instead of inline paths, so their
+  icons are Lucide's, not the earlier hand-drawn strokes. A gallery is at
+  `examples/icon/icons.html`. Served by `uikit.Mount` with the other files.
+
 - Data table: column filters. A checkbox `input[data-table-facet="n"]` in a
   `<ccp-menu popover>` inside `<ccp-data-table>` filters column n by its value
   (the cell's `data-value`, else its text; a `data-value` of several words

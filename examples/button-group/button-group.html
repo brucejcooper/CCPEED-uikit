@@ -16,11 +16,11 @@
 <body class="example">
 <div class="stack">
   <div class="button-group" role="group" aria-label="View"><button aria-pressed="true">List</button><button aria-pressed="false">Board</button><button aria-pressed="false">Timeline</button></div>
-  <div class="button-group" role="group" aria-label="Pages"><button data-size="icon" aria-label="Previous"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button data-size="icon" aria-label="Next"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
+  <div class="button-group" role="group" aria-label="Pages"><button data-size="icon" aria-label="Previous"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#chevron-left"/></svg></button><button data-size="icon" aria-label="Next"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#chevron-right"/></svg></button></div>
   <div class="cluster">
     <div class="button-group" role="group" aria-label="Deploy">
       <button data-variant="primary">Deploy mail</button>
-      <button data-variant="primary" data-size="icon" popovertarget="deploy-more" aria-label="More deploy options"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button data-variant="primary" data-size="icon" popovertarget="deploy-more" aria-label="More deploy options"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#chevron-down"/></svg></button>
     </div>
     <ccp-menu popover id="deploy-more" class="menu" data-align="end"><button type="button">Deploy and watch</button><button type="button">Build only</button><hr><button type="button" data-variant="destructive">Roll back</button></ccp-menu>
   </div>

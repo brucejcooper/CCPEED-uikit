@@ -1,0 +1,13 @@
+/*
+ * Icons: the kit's set is Lucide, in dist/icons.svg (one <symbol> per icon).
+ *   <svg class="icon" aria-hidden="true"><use href="/ui/0.7.3/icons.svg#check"/></svg>
+ * It takes the text colour and is 1em-ish (1rem); components that place an
+ * icon (button, badge, alert, item, input group) set its size themselves.
+ * Never paste SVG paths into a page.
+ */
+:where(.icon) {
+  width: 1rem; height: 1rem; flex-shrink: 0;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+:where(.icon)[data-size="sm"] { width: 0.75rem; height: 0.75rem; }
+:where(.icon)[data-size="lg"] { width: 1.5rem; height: 1.5rem; }

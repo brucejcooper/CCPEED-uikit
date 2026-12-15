@@ -24,15 +24,15 @@
     <header><svg class="logo" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> <span>Agents</span></header>
     <section>
       <ul>
-        <li><a href="waiting.html" data-shortcut="w"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></svg> <span>Waiting on me</span> <span class="badge" data-state="needs-input">3</span></a></li>
+        <li><a href="waiting.html" data-shortcut="w"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#inbox"/></svg> <span>Waiting on me</span> <span class="badge" data-state="needs-input">3</span></a></li>
       </ul>
     </section>
     <section>
       <h3>Boards</h3>
       <ul>
-        <li><a href="tasks.html" data-shortcut="t"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg> <span>homelab</span> <span class="count">6</span></a></li>
-        <li><a href="board.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg> <span>homelab as a board</span></a></li>
-        <li><a href="tasks.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg> <span>melissacameron.net</span> <span class="count">1</span></a></li>
+        <li><a href="tasks.html" data-shortcut="t"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#list"/></svg> <span>homelab</span> <span class="count">6</span></a></li>
+        <li><a href="board.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#columns-3"/></svg> <span>homelab as a board</span></a></li>
+        <li><a href="tasks.html"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#list"/></svg> <span>melissacameron.net</span> <span class="count">1</span></a></li>
       </ul>
     </section>
     <section>
@@ -45,19 +45,19 @@
     </section>
     <footer>
       <ul>
-        <li><button type="button" commandfor="shortcuts" command="show-modal" class="only-keyboard"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg> <span>Keyboard shortcuts</span> <kbd>?</kbd></button></li>
-        <li><a href="signin.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg> <span>Bruce · Sign out</span></a></li>
+        <li><button type="button" commandfor="shortcuts" command="show-modal" class="only-keyboard"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#keyboard"/></svg> <span>Keyboard shortcuts</span> <kbd>?</kbd></button></li>
+        <li><a href="signin.html"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#log-out"/></svg> <span>Bruce · Sign out</span></a></li>
       </ul>
     </footer>
   </nav>
   <header class="app-header">
-    <button type="button" class="app-menu" data-variant="ghost" data-size="icon" commandfor="app-nav" command="toggle-popover" aria-label="Open navigation"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <button type="button" class="app-menu" data-variant="ghost" data-size="icon" commandfor="app-nav" command="toggle-popover" aria-label="Open navigation"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#menu"/></svg></button>
     <h1>homelab</h1>
-    <div class="app-actions"><a class="btn" data-variant="ghost" data-size="sm" href="tasks.html" aria-label="As a list"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg> <span class="only-wide" aria-hidden="true">As a list</span></a><button type="button" data-variant="primary" data-size="sm" data-shortcut="n"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> New task</button></div>
+    <div class="app-actions"><a class="btn" data-variant="ghost" data-size="sm" href="tasks.html" aria-label="As a list"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#list"/></svg> <span class="only-wide" aria-hidden="true">As a list</span></a><button type="button" data-variant="primary" data-size="sm" data-shortcut="n"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#plus"/></svg> New task</button></div>
   </header>
   <main class="app-main" id="main">
     <div class="stack" data-gap="lg">
-      <div class="alert" data-variant="warning"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 18h.01"/></svg><strong>This board's file can't be read from the forge.</strong><p>bruce/homelab is private and no read token is installed, so the last copy read (2 h ago) is in use. To fix it, install a read token: see the README, "Boards".</p></div>
+      <div class="alert" data-variant="warning"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#triangle-alert"/></svg><strong>This board's file can't be read from the forge.</strong><p>bruce/homelab is private and no read token is installed, so the last copy read (2 h ago) is in use. To fix it, install a read token: see the README, "Boards".</p></div>
       <div class="board">
 <section class="board-col" aria-labelledby="col-needs-input"><h2 id="col-needs-input"><span class="badge" data-state="needs-input">Needs input</span></h2><ul class="board-cards" role="list"><li><a class="card" data-size="sm" href="task.html"><header><h3>Why did the nightly backup report not arrive?</h3><p>Waiting for your answer: which of the two reports?</p></header><footer class="muted text-xs"><ccp-time><time datetime="2026-12-14T01:44:00Z">09:44</time></ccp-time></footer></a></li><li><a class="card" data-size="sm" href="finished.html"><header><h3>Add a DNS record for wp.8bitcloud.com</h3><p>The agent says it is finished.</p></header><footer class="muted text-xs"><ccp-time><time datetime="2026-12-14T01:20:00Z">09:20</time></ccp-time></footer></a></li></ul></section>
 <section class="board-col" aria-labelledby="col-working"><h2 id="col-working"><span class="badge" data-state="working">Working</span></h2><ul class="board-cards" role="list"><li><a class="card" data-size="sm" href="tasks.html"><header><h3>Rotate the mail relay's DKIM key</h3><p>Generated the new key; publishing the DNS record next.</p></header><footer class="muted text-xs"><ccp-time><time datetime="2026-12-14T01:57:00Z">09:57</time></ccp-time></footer></a></li><li><a class="card" data-size="sm" href="tasks.html"><header><h3>Upgrade Immich to 2.4</h3><p>Status stale: not updated in 48 min.</p></header><footer class="muted text-xs"><ccp-time><time datetime="2026-12-14T01:12:00Z">09:12</time></ccp-time></footer></a></li></ul></section>
