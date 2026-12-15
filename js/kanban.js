@@ -8,6 +8,12 @@
 // A move fires ccp-move {id, column, lane, index}; with move-action, it is
 // also POSTed (card, column, lane, index) and undone if the post fails.
 // WIP counts (.kanban-wip[data-limit]) and lane counts follow.
+// Lanes are optional: without one, the board is .kanban-cols (kanban.css).
+//
+// A page that draws its own cards (Lit, say) cancels ccp-move
+// (preventDefault): the card is put back exactly where it was drawn, and the
+// page draws the new state. While a card is held, `moving` is true, and
+// ccp-move-end fires when it is let go: such a page draws nothing between.
 
 export class CcpKanban extends HTMLElement {
   connectedCallback() {
@@ -26,7 +32,7 @@ export class CcpKanban extends HTMLElement {
       e.dataTransfer.effectAllowed = "move";
       e.dataTransfer.setData("text/plain", card.dataset.id || "");
     });
-    this.addEventListener("dragend", () => { this.dragging?.removeAttribute("data-dragging"); this.dragging = null; this.clearOver(); });
+    this.addEventListener("dragend", () => { this.dragging?.removeAttribute("data-dragging"); this.dragging = null; this.clearOver(); this.ended(); });
     this.addEventListener("dragover", (e) => {
       const cell = e.target.closest?.(".kanban-cell");
       if (!cell || !this.dragging) return;
@@ -51,7 +57,12 @@ export class CcpKanban extends HTMLElement {
   say(m) { this.live.textContent = m; }
   name(card) { return card.querySelector("strong")?.textContent.trim() || "card"; }
   where(cell) { return cell.getAttribute("aria-label") || `${cell.dataset.lane ?? ""} ${cell.dataset.column ?? ""}`; }
-  place(card) { const cell = card.closest(".kanban-cell"); return { cell, next: card.nextElementSibling }; }
+  // next: the card after it; node: what follows it exactly (a text or a
+  // comment, perhaps a template's own marker), to put it back by.
+  place(card) { const cell = card.closest(".kanban-cell"); return { cell, next: card.nextElementSibling, node: card.nextSibling }; }
+  back(card, origin) { origin.cell.insertBefore(card, origin.node); }
+  get moving() { return !!(this.dragging || this.grabbed); }
+  ended() { this.dispatchEvent(new CustomEvent("ccp-move-end", { bubbles: true })); }
   cellAt(lane, col) { return this.querySelector(`.kanban-lane[data-lane="${CSS.escape(lane)}"] .kanban-cell[data-column="${CSS.escape(col)}"]`); }
 
   key(e) {
@@ -69,14 +80,14 @@ export class CcpKanban extends HTMLElement {
     if (e.key === " " || e.key === "Enter") { e.preventDefault(); this.drop(card); return; }
     if (e.key === "Escape") {
       e.preventDefault();
-      this.origin.cell.insertBefore(card, this.origin.next);
-      this.release(card); card.focus();
+      this.back(card, this.origin);
+      this.release(card); card.focus(); this.ended();
       this.say(`Cancelled. ${this.name(card)} is back in ${this.where(this.origin.cell)}.`);
       return;
     }
     const cell = card.closest(".kanban-cell");
     const lanes = [...this.querySelectorAll(".kanban-lane")];
-    const lane = cell.closest(".kanban-lane");
+    const lane = cell.closest(".kanban-lane") ?? this;
     const cols = [...lane.querySelectorAll(".kanban-cell")];
     let target = null, before = null;
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
@@ -97,18 +108,19 @@ export class CcpKanban extends HTMLElement {
     this.say(`${this.where(target)}, position ${[...target.children].indexOf(card) + 1} of ${target.children.length}.`);
   }
 
-  drop(card) { const origin = this.origin; this.release(card); card.focus(); this.commit(card, origin); }
+  drop(card) { const origin = this.origin; this.release(card); this.commit(card, origin); card.focus(); this.ended(); }
   release(card) { this.grabbed = null; card.removeAttribute("data-grabbed"); card.removeAttribute("aria-pressed"); }
 
   async commit(card, origin) {
     const cell = card.closest(".kanban-cell");
     const detail = { id: card.dataset.id, column: cell.dataset.column, lane: cell.closest(".kanban-lane")?.dataset.lane, index: [...cell.children].indexOf(card) };
+    if (origin && origin.cell === cell && origin.next === card.nextElementSibling) { this.back(card, origin); return; }
+    const move = new CustomEvent("ccp-move", { bubbles: true, cancelable: true, detail });
+    if (!this.dispatchEvent(move)) { this.back(card, origin); return; }
     this.update();
     const sel = card.querySelector(".kanban-move select");
     if (sel) sel.value = `${detail.column}|${detail.lane}`;
-    if (origin && origin.cell === cell && origin.next === card.nextElementSibling) return;
     this.say(`Moved ${this.name(card)} to ${this.where(cell)}.`);
-    this.dispatchEvent(new CustomEvent("ccp-move", { bubbles: true, detail }));
     const action = this.getAttribute("move-action");
     if (!action) return;
     const body = new FormData();
@@ -117,7 +129,7 @@ export class CcpKanban extends HTMLElement {
       const res = await fetch(action, { method: "POST", body, headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error(String(res.status));
     } catch {
-      origin.cell.insertBefore(card, origin.next);
+      this.back(card, origin);
       this.update();
       this.say(`Couldn't move ${this.name(card)}; it is back in ${this.where(origin.cell)}.`);
     }

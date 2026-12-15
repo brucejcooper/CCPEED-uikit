@@ -736,7 +736,7 @@
           "name": "CcpKanban",
           "tagName": "ccp-kanban",
           "customElement": true,
-          "description": "Around a .kanban board (lanes of cells of .kanban-card): drag and drop; keyboard pick-up (Space), move (Arrow keys, across lanes at the ends), drop (Space), cancel (Escape), announced in a live region; WIP counts (.kanban-wip[data-column][data-limit], data-over past the limit) and lane counts kept current. Each card's own Move form works without script.",
+          "description": "Around a .kanban board (lanes of cells of .kanban-card), or .kanban-cols (columns without lanes): drag and drop; keyboard pick-up (Space), move (Arrow keys, across lanes at the ends), drop (Space), cancel (Escape), announced in a live region; WIP counts (.kanban-wip[data-column][data-limit], data-over past the limit) and lane counts kept current. Each card's own Move form works without script.",
           "attributes": [
             {
               "name": "move-action",
@@ -752,7 +752,14 @@
               "type": {
                 "text": "CustomEvent"
               },
-              "description": "A card moved; detail: id, column, lane, index."
+              "description": "A card moved; detail: id, column, lane, index. Cancel it (preventDefault) to have the card put back exactly where it was drawn: for a page that draws its own cards."
+            },
+            {
+              "name": "ccp-move-end",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "The card was let go, moved or not. Until then the element's `moving` property is true, and a page that draws its own cards draws nothing."
             }
           ]
         }

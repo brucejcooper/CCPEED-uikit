@@ -255,6 +255,43 @@ test("kanban: the Move form is there for touch and no-script", async ({ page }) 
   await expect(page.locator('.kanban-card[data-id="k1"] form.kanban-move select')).toHaveValue("todo|bruce");
 });
 
+test("kanban: a page that draws its own cards cancels the move and gets the card back", async ({ page }, info) => {
+  desktopOnly(info, "mouse and keyboard");
+  await open(page, "examples/kanban/columns.html");
+  // Every node, text and comment included: a template's markers sit there.
+  await page.evaluate(() => {
+    const k = document.querySelector("ccp-kanban");
+    window.moves = []; window.ends = 0;
+    window.nodes = [...k.querySelectorAll(".kanban-cell")].map((c) => [...c.childNodes]);
+    window.same = () => [...k.querySelectorAll(".kanban-cell")].every((c, i) => c.childNodes.length === window.nodes[i].length && [...c.childNodes].every((n, j) => n === window.nodes[i][j]));
+    k.addEventListener("ccp-move", (e) => { window.moves.push(e.detail); e.preventDefault(); });
+    k.addEventListener("ccp-move-end", () => { window.ends++; });
+  });
+  const card = page.locator('.kanban-card[data-id="c1"]');
+  await card.focus();
+  await page.keyboard.press("Space");
+  expect(await page.evaluate(() => document.querySelector("ccp-kanban").moving)).toBe(true);
+  await page.keyboard.press("ArrowRight");
+  expect(await page.evaluate(() => window.same())).toBe(false);
+  await page.keyboard.press("Space");
+  expect(await page.evaluate(() => [window.moves, window.ends, window.same(), document.querySelector("ccp-kanban").moving]))
+    .toEqual([[{ id: "c1", column: "working", index: 1 }], 1, true, false]);
+  await expect(card).toBeFocused(); // put back, it keeps the focus
+  // Within the column, then a pick up and Escape, which moves nothing.
+  for (const k of ["Space", "ArrowDown", "Space", "Space", "ArrowDown", "Escape"]) await page.keyboard.press(k);
+  expect(await page.evaluate(() => [window.moves.length, window.moves[1].index, window.ends, window.same()])).toEqual([2, 1, 3, true]);
+  if (engine(info) === "webkit") return; // it does not deliver HTML drag and drop
+  await page.locator('.kanban-card[data-id="c2"] footer').dragTo(page.locator('.kanban-cell[data-column="done"]'));
+  expect(await page.evaluate(() => [window.moves[2].id, window.moves[2].column, window.ends, window.same()])).toEqual(["c2", "done", 4, true]);
+});
+
+test("kanban: columns stand one above the other when narrow", async ({ page }, info) => {
+  await open(page, "examples/kanban/columns.html");
+  const [a, b] = [await page.locator(".kanban-col").nth(0).boundingBox(), await page.locator(".kanban-col").nth(1).boundingBox()];
+  if (info.project.name.includes("iphone")) expect(b.y).toBeGreaterThan(a.y + a.height - 1);
+  else expect(Math.abs(a.y - b.y)).toBeLessThan(1);
+});
+
 test("sidebar: collapses to icons and remembers", async ({ page }, info) => {
   desktopOnly(info, "the sidebar is a drawer on a phone");
   await open(page, "examples/sidebar/sidebar.html");

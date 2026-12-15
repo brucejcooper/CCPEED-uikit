@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.6.0 (2026-12-15)
+
+For the agents' page, whose board becomes an app that draws its own cards
+with Lit:
+
+- `ccp-move` can be cancelled: the card is put back exactly where it was
+  drawn (by the node after it, a template's markers included), and the page
+  draws the new state. `moving` says a card is held; `ccp-move-end` fires
+  when it is let go. A card dropped where it was fires no `ccp-move`, as
+  before.
+- `.kanban-cols`: a board without lanes, each column with its own heading;
+  one above the other when narrow. Example `examples/kanban/columns.html`.
+
 ## v0.5.1 (2026-12-14)
 
 Four things the agents' page found:

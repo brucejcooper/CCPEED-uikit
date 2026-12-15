@@ -5,18 +5,18 @@
 // The kit is served at its exact version, so the files can be cached
 // forever and only the import map changes with a release:
 //
-//	base := uikit.Mount(mux, "/ui/")      // serves it at "/ui/0.5.1/", returns that
+//	base := uikit.Mount(mux, "/ui/")      // serves it at "/ui/0.6.0/", returns that
 //	tag, hash := uikit.ImportMap(base)    // the page's import map, and its CSP source
 //	w.Header().Set("Content-Security-Policy", "default-src 'self'; script-src 'self' "+hash+"; style-src 'self'; …")
 //
 // then, in the page's <head> (the import map before any module script):
 //
 //	{{.ImportMap}}
-//	<link rel="stylesheet" href="/ui/0.5.1/ccpeed.css">
-//	<script type="module" src="/ui/0.5.1/js/shell.js"></script>
+//	<link rel="stylesheet" href="/ui/0.6.0/ccpeed.css">
+//	<script type="module" src="/ui/0.6.0/js/shell.js"></script>
 //
 // A build that is not a tagged release has a version of its own
-// ("0.5.1+abc1234", "0.5.1+abc1234-dirty"), so it is never served at a
+// ("0.6.0+abc1234", "0.6.0+abc1234-dirty"), so it is never served at a
 // release's path and can't overwrite what browsers cached for it.
 package uikit
 
@@ -37,8 +37,8 @@ import (
 )
 
 // Version is the release this source is. It follows the repository's
-// semver tags (v0.5.1), package.json and the flake.
-const Version = "0.5.1"
+// semver tags (v0.6.0), package.json and the flake.
+const Version = "0.6.0"
 
 // modulePath is this module's import path, to find it in the build info.
 const modulePath = "git.8bitcloud.com/bruce/CCPEED-uikit"
@@ -65,7 +65,7 @@ var buildVersion = sync.OnceValue(func() string {
 })
 
 // BuildVersion is the version of the kit this program was built with:
-// Version for the tagged release (the module at v0.5.1), else
+// Version for the tagged release (the module at v0.6.0), else
 // Version+"+"+the commit's short hash, with "-dirty" for uncommitted
 // changes, or Version+"+dev" when the build doesn't say (go test, a local
 // replace). It is safe in a URL path as it is.
@@ -116,7 +116,7 @@ func versionFrom(info *debug.BuildInfo) string {
 }
 
 // Path is where to mount the kit under prefix: prefix + BuildVersion() + "/",
-// e.g. Path("/ui/") is "/ui/0.5.1/".
+// e.g. Path("/ui/") is "/ui/0.6.0/".
 func Path(prefix string) string {
 	return strings.TrimSuffix(prefix, "/") + "/" + BuildVersion() + "/"
 }

@@ -14,10 +14,10 @@ every element, attribute and event.
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="/ui/0.5.1/ccpeed.css">
+<link rel="stylesheet" href="/ui/0.6.0/ccpeed.css">
 <!-- one line per custom element (or opt-in attribute) the page uses: -->
-<script type="module" src="/ui/0.5.1/js/shell.js"></script>
-<script type="module" src="/ui/0.5.1/js/time.js"></script>
+<script type="module" src="/ui/0.6.0/js/shell.js"></script>
+<script type="module" src="/ui/0.6.0/js/time.js"></script>
 </head>
 <body>…</body>
 </html>
@@ -37,10 +37,10 @@ a module's specifier is `@ccpeed/uikit/dialog.js`. The Go module stays
 `git.8bitcloud.com/bruce/CCPEED-uikit`.
 
 **Served at its exact version.** The kit's path names its version
-(`/ui/0.5.1/`), its files are cached forever (`Cache-Control: public,
+(`/ui/0.6.0/`), its files are cached forever (`Cache-Control: public,
 max-age=31536000, immutable`), and only the page changes with a release.
 Never serve it at a path without the version, and never put two builds at
-one path: a build that isn't the tagged release is `0.5.1+<shortrev>`
+one path: a build that isn't the tagged release is `0.6.0+<shortrev>`
 (`-dirty`), at a path of its own. From Go: `base := uikit.Mount(mux,
 "/ui/")`, then `tag, hash := uikit.ImportMap(base)` in the page's head
 before any module, and `hash` in the CSP's `script-src`. The import map
@@ -130,7 +130,8 @@ base-uri 'none'; form-action 'self'`. If the page sets
 | `aria-current="page"` on more than one nav link | one: the page you are on |
 | `role="switch"` on anything but a checkbox | `<input type="checkbox" role="switch">` |
 | `aria-label` on a `<label>` | text in the label, or an `.sr-only` span inside it |
-| a `.kanban-card` without its Move form | keep the form: it is the touch and no-script path |
+| a `.kanban-card` with no way to move it but dragging | its Move form (works with no script), or a visible `<ccp-menu>` with the same moves |
+| drawing a kanban's cards from script while one is held, or after a move the kit made | cancel `ccp-move`, draw the new state yourself, and nothing while `moving` (until `ccp-move-end`) |
 | `<ccp-context-menu>` with no visible way to the same actions | a menu button opening the same `<ccp-menu>` |
 | `dialog[role="alertdialog"][closedby="any"]` | no `closedby`: an alert dialog needs a decision |
 | `.resize-handle` without `role="separator"`, `tabindex="0"` and a label | all three, and `aria-valuenow` |
@@ -164,7 +165,7 @@ base-uri 'none'; form-action 'self'`. If the page sets
 - Spinner: `data-size` = `sm`, (md), `lg`, `xl`. Buttons: `aria-busy="true"` loading.
 - Stepper: `li[data-state="done"]`, `li[aria-current="step"]`;
   `data-orientation="vertical"`.
-- Kanban: `.kanban[data-columns]` = `2`–`5`.
+- Kanban: `.kanban[data-columns]` = `2`–`5`, with lanes; `.kanban-cols` of `.kanban-col`, without.
 - Task rows: `li[data-attention]` (Needs input: a bolder title), `li[data-muted]` (Done).
 
 ## Choosing a component
@@ -217,7 +218,7 @@ globals). Without script, each degrades to the native markup inside it.
 | `<ccp-calendar>` | `calendar.js` | `for` |
 | `<ccp-tags>` | `tags.js` | `name` |
 | `<ccp-data-table>` | `data-table.js` | `page-size` |
-| `<ccp-kanban>` | `kanban.js` | `move-action` |
+| `<ccp-kanban>` | `kanban.js` | `move-action`; `ccp-move` (cancelable), `ccp-move-end`, `moving` |
 
 ### The exceptions, and why
 
