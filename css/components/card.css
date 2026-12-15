@@ -33,3 +33,21 @@ details.card { gap: 0; }
 details.card > summary { padding-inline: 1.5rem; list-style-position: inside; }
 details.card[data-size="sm"] > summary { padding-inline: 1rem; }
 details.card[open] > summary { margin-bottom: 1rem; }
+
+/*
+ * Flat: a matte block, not a bubble. For what is part of the page rather
+ * than standing on it: a notice, a form, a task's facts. No rounding, no
+ * shadow, a tint of the page.
+ *   <div class="card" data-variant="flat" data-size="sm">
+ * data-layout="row": the header and its actions side by side (wrapping when
+ * narrow), so a notice with a button takes one row, not two.
+ * .card-group stacks cards edge to edge with a line between them.
+ */
+.card[data-variant="flat"] {
+  --block: color-mix(in oklab, var(--muted) 40%, var(--background));
+  border-radius: 0; box-shadow: none; background: var(--block);
+}
+.card[data-variant="flat"][data-layout="row"] { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.card[data-variant="flat"][data-layout="row"] > header { flex: 1 1 18rem; }
+.card-group { display: flex; flex-direction: column; }
+.card-group > .card[data-variant="flat"] + .card[data-variant="flat"] { border-top: 1px solid var(--border); }

@@ -6,6 +6,14 @@
   once there is text) is drawn as the kit's small X, in its colour, not the browser's.
   Firefox has no such control.
 
+- Flatter surfaces, fewer bubbles. Kanban columns (and swimlanes) are solid
+  stripes with no gaps, borders or rounding, the full height of the board,
+  every other one a little deeper. The composer is a flat band across the
+  page with a rule above it, the text area its one box.
+- Cards: `data-variant="flat"` (a matte block: no rounding or shadow),
+  `data-layout="row"` (words and actions on one row), and `.card-group`
+  (flat cards stacked edge to edge, a line between).
+
 ## v0.7.3 (2026-12-15)
 
 - Dialogs: by touch, a sheet along the bottom (and a dialog on a narrow
