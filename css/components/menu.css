@@ -56,6 +56,7 @@ ccp-context-menu { display: block; }
 .data-table-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
 .data-table-toolbar > input[type="search"] { flex: 1 1 12rem; max-width: 20rem; }
 .data-table-toolbar > [data-selected-count] { font-size: var(--text-sm); color: var(--muted-foreground); }
+.data-table-toolbar > select { width: auto; flex: 0 0 auto; }
 .data-table-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.75rem; font-size: var(--text-sm); color: var(--muted-foreground); }
 .data-table-footer > .pagination { justify-content: flex-end; }
 .pagination > button { min-width: var(--control-height); }

@@ -2430,6 +2430,11 @@
     color: var(--muted-foreground);
   }
 
+.data-table-toolbar > select {
+  width: auto;
+  flex: none;
+}
+
   .data-table-footer {
     font-size: var(--text-sm);
     color: var(--muted-foreground);
