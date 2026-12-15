@@ -5645,6 +5645,29 @@
     margin: -.5rem auto .5rem;
   }
 
+  @media (pointer: coarse) {
+    .sheet[data-side="bottom"][data-ccp-dialog][closedby="any"] > * > .dialog-close:not(:focus-visible) {
+      clip-path: inset(50%);
+      border: 0;
+      width: 1px;
+      min-width: 0;
+      height: 1px;
+      min-height: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+  }
+
+  .sheet > [autofocus] {
+    outline: none;
+  }
+
+  @media (pointer: fine) {
+    .sheet[data-side="bottom"]:has( > * > .dialog-close) > * > .drawer-handle {
+      display: none;
+    }
+  }
+
   .hover-card[popover] {
     position-area: block-end;
     position-try-fallbacks: flip-block, flip-inline;

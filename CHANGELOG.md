@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## v0.7.3 (2026-12-15)
 
+- Dialogs: by touch, a sheet along the bottom (and a dialog on a narrow
+  screen) with `closedby="any"` is closed by swiping it down. Such a sheet
+  shows its `.drawer-handle` by touch, and its `.dialog-close` X with a mouse.
 - Kanban: v0.7.2's touch rule is gone: with it an iPhone selected text and
   dragged nothing. **Don't use v0.7.2.**
 

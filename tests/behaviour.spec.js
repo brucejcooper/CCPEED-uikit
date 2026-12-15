@@ -56,6 +56,64 @@ test("sheet: opens from the edge and closes by its button", async ({ page }, inf
   await expect(page.locator("#facts")).toBeHidden();
 });
 
+test("sheet: swiped down by touch it closes; let go early, or moved up, it stays", async ({ page }, info) => {
+  test.skip(!isPhone(info), "by touch");
+  await open(page, "examples/dialog/sheet.html");
+  const d = page.locator("#more"), panel = page.locator("#more > div");
+  // A finger on the title, moved by dy in steps; what the page did with it.
+  const swipe = (dy, { ms = 30, scrolled = 0 } = {}) => panel.evaluate(async (panel, { dy, ms, scrolled }) => {
+    const at = panel.querySelector("h2");
+    if (scrolled) {
+      const tall = document.createElement("div"); tall.id = "tall"; tall.className = "tall";
+      tall.style.height = "2000px"; tall.style.flexShrink = "0"; panel.append(tall);
+      panel.scrollTop = scrolled;
+    }
+    const send = (type, y) => {
+      const e = new Event(type, { bubbles: true, cancelable: true });
+      Object.defineProperty(e, "touches", { value: type === "touchend" ? [] : [{ clientX: 100, clientY: y }] });
+      at.dispatchEvent(e);
+      return e.defaultPrevented;
+    };
+    send("touchstart", 500);
+    let taken = false;
+    for (let i = 1; i <= 5; i++) { await new Promise((r) => setTimeout(r, ms)); taken = send("touchmove", 500 + (dy * i) / 5) || taken; }
+    const moved = getComputedStyle(panel).translate;
+    await new Promise((r) => setTimeout(r, 150)); // held still: no flick
+    send("touchend", 0);
+    document.getElementById("tall")?.remove();
+    return { taken, moved };
+  }, { dy, ms, scrolled });
+  const show = async () => { await page.locator('[commandfor="more"][command="show-modal"]').tap(); await expect(d).toBeVisible(); await page.waitForTimeout(350); };
+
+  await show();
+  expect(await swipe(20)).toEqual({ taken: true, moved: "0px 20px" });
+  await page.waitForTimeout(400);
+  await expect(d).toBeVisible();
+  expect(await panel.evaluate((x) => x.style.translate)).toBe("");
+  expect((await swipe(-60)).taken).toBe(false); // up: the panel's own
+  expect((await swipe(200, { scrolled: 50 })).taken).toBe(false); // it scrolls first
+  await expect(d).toBeVisible();
+  await swipe(200);
+  await expect(d).toBeHidden();
+  await show(); // and opens again where it was
+  await expect(panel.locator(".drawer-handle")).toBeVisible();
+  expect((await panel.locator(".dialog-close").boundingBox()).width).toBeLessThan(2); // for a screen reader
+  const b = await panel.boundingBox();
+  expect(Math.round(b.y + b.height)).toBe(page.viewportSize().height);
+});
+
+test("sheet: from the bottom, with a mouse it has an X and no handle", async ({ page }, info) => {
+  test.skip(isPhone(info), "with a mouse");
+  await open(page, "examples/dialog/sheet.html");
+  await page.locator('[commandfor="more"][command="show-modal"]').click();
+  await page.waitForTimeout(300);
+  await expect(page.locator("#more .drawer-handle")).toBeHidden();
+  const x = page.locator("#more .dialog-close");
+  expect((await x.boundingBox()).width).toBeGreaterThan(23);
+  await x.click();
+  await expect(page.locator("#more")).toBeHidden();
+});
+
 test("menu: anchored under its button, closed by Escape", async ({ page }, info) => {
   await open(page, "examples/menu/menu.html");
   const btn = page.locator("#open-menu");

@@ -15,6 +15,11 @@
 // transitionend. Without it, dialogs still open and close; they just don't
 // animate out. The kit's dialogs fill the viewport with the panel as their
 // one child, so a click on the <dialog> itself is a click outside.
+//
+// By touch, a panel along the bottom that a click outside may close is also
+// closed by swiping it down, as a phone's own sheets are: it follows the
+// finger, and goes back if let go early. Inside, a swipe scrolls as usual
+// until what it scrolls is at its top.
 
 /** Close a dialog after its exit transition. */
 export function closeDialog(d, returnValue) {
@@ -33,6 +38,49 @@ export function closeDialog(d, returnValue) {
   d.addEventListener("transitionend", onEnd);
 }
 
+// Swipe down to close. The listeners are on the dialog, not the page, so
+// nothing else's scrolling waits for them.
+const wired = new WeakSet();
+function swipe(d) {
+  if (wired.has(d)) return;
+  wired.add(d);
+  let s; // the finger on the panel: { panel, x, y, dy, v, t, on }
+  const drop = () => {
+    if (s) { s.panel.style.transition = ""; s.panel.style.translate = ""; }
+    s = undefined;
+  };
+  d.addEventListener("touchstart", (e) => {
+    drop();
+    const panel = d.firstElementChild;
+    if (e.touches.length !== 1 || d.getAttribute("closedby") !== "any" || d.hasAttribute("data-closing")) return;
+    if (!panel || !panel.contains(e.target) || e.target.closest("input, textarea, select, [contenteditable]")) return;
+    const b = panel.getBoundingClientRect();
+    if (b.bottom < innerHeight - 1 || b.width < innerWidth - 1 || b.top < 1) return; // not along the bottom
+    for (let x = e.target; x !== d; x = x.parentElement) if (x.scrollTop > 0) return;
+    const t = e.touches[0];
+    s = { panel, x: t.clientX, y: t.clientY, dy: 0, v: 0, t: e.timeStamp, on: false };
+  }, { passive: true });
+  d.addEventListener("touchmove", (e) => {
+    if (!s) return;
+    const t = e.touches[0], dy = t.clientY - s.y;
+    // The first move says what it is: down, or the panel's own business.
+    if (e.touches.length !== 1 || !e.cancelable || (!s.on && (dy <= 0 || dy < Math.abs(t.clientX - s.x)))) { drop(); return; }
+    e.preventDefault();
+    s.on = true;
+    s.v = (dy - s.dy) / Math.max(1, e.timeStamp - s.t);
+    s.dy = dy; s.t = e.timeStamp;
+    s.panel.style.transition = "none";
+    s.panel.style.translate = `0 ${Math.max(0, dy)}px`;
+  }, { passive: false });
+  d.addEventListener("touchend", (e) => {
+    if (!s) return;
+    const flick = s.v > 0.5 && s.dy > 30 && e.timeStamp - s.t < 100;
+    if (s.on && (flick || s.dy > s.panel.offsetHeight * 0.3)) closeDialog(d);
+    drop();
+  });
+  d.addEventListener("touchcancel", drop);
+}
+
 const opted = (d) => d instanceof HTMLDialogElement && d.hasAttribute("data-ccp-dialog");
 let installed = false;
 
@@ -48,6 +96,11 @@ export function enhanceDialogs() {
       closeDialog(d, e.source && e.source.value ? e.source.value : undefined);
     }
   }, true);
+
+  document.addEventListener("toggle", (e) => {
+    if (e.newState === "open" && opted(e.target)) swipe(e.target);
+  }, true);
+  for (const d of document.querySelectorAll("dialog[open][data-ccp-dialog]")) swipe(d);
 
   document.addEventListener("cancel", (e) => {
     const d = e.target;

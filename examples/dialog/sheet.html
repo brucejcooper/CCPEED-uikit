@@ -26,9 +26,10 @@
   </div>
 </dialog>
 <dialog data-ccp-dialog id="more" class="sheet" data-side="bottom" aria-labelledby="more-title" closedby="any">
-  <div>
-    <header><h2 id="more-title">A bottom sheet</h2><p>Good for a short choice on a phone.</p></header>
-    <footer><button type="button" commandfor="more" command="close">Close</button></footer>
+  <div tabindex="-1" autofocus>
+    <div class="drawer-handle" aria-hidden="true"></div>
+    <header><h2 id="more-title">A bottom sheet</h2><p>Good for a short choice on a phone. Swipe it down to close it; with a mouse it has an X.</p></header>
+    <button type="button" class="dialog-close" data-variant="ghost" data-size="icon" commandfor="more" command="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
 </dialog>
 </body>

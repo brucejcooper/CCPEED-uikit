@@ -17,6 +17,18 @@ dialog[role="alertdialog"] .actions { justify-content: flex-end; }
 .sheet[data-side="top"][data-closing] > * { translate: 0 -100%; }
 /* A drawer's grab handle (decorative). */
 .drawer-handle { width: 2.5rem; height: 0.25rem; border-radius: 999px; background: var(--border); margin: -0.5rem auto 0.5rem; }
+/* A sheet from the bottom that a click outside closes: swiped down by touch
+   (js/dialog.js), so the handle shows there and the X is for screen readers
+   and a keyboard; with a mouse, the X and no handle. */
+@media (pointer: coarse) {
+  .sheet[data-side="bottom"][data-ccp-dialog][closedby="any"] > * > .dialog-close:not(:focus-visible) {
+    width: 1px; height: 1px; min-width: 0; min-height: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%);
+  }
+}
+.sheet > [autofocus] { outline: none; } /* the panel takes the focus, not the X */
+@media (pointer: fine) {
+  .sheet[data-side="bottom"]:has(> * > .dialog-close) > * > .drawer-handle { display: none; }
+}
 
 /* Hover card: a richer tooltip (popover="manual" class="hover-card"),
    a <ccp-tooltip class="hover-card"> shown on hover and focus, and kept open while the
