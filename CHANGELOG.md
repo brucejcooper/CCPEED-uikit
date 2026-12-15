@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.7.2 (2026-12-15)
+
+- Kanban on an iPhone: a long press picks a card up without the link's
+  preview flashing up first.
+
 ## v0.7.1 (2026-12-15)
 
 - Menus: an arrow key pressed just as a menu opens is no longer undone by
