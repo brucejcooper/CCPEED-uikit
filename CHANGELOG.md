@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Kanban: v0.7.2's touch rule is gone: with it an iPhone selected text and
+  dragged nothing. **Don't use v0.7.2.**
+
 ## v0.7.2 (2026-12-15)
 
 - Kanban on an iPhone: a long press picks a card up without the link's

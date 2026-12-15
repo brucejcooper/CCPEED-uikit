@@ -5968,10 +5968,6 @@
     outline: none;
   }
 
-  ccp-kanban :is(.kanban-card, .kanban-card a) {
-    -webkit-touch-callout: none;
-  }
-
   .kanban-card[data-dragging] {
     background: var(--accent);
     border: 1px dashed var(--ring);
