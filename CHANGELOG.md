@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Search fields: an `<input type="search">`'s own clear control (WebKit/Blink show it
+  once there is text) is drawn as the kit's small X, in its colour, not the browser's.
+  Firefox has no such control.
+
 ## v0.7.3 (2026-12-15)
 
 - Dialogs: by touch, a sheet along the bottom (and a dialog on a narrow
