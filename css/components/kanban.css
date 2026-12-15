@@ -7,14 +7,15 @@
  *   <ccp-kanban><div class="kanban" data-columns="3"> … see examples/kanban/.
  * data-columns="2|3|4|5" sets the number of columns (3 by default).
  */
-.kanban { --columns: 3; display: grid; gap: 0.75rem; container-type: inline-size; font-size: var(--text-sm); }
+.kanban { --columns: 3; display: grid; gap: 0; container-type: inline-size; font-size: var(--text-sm); }
 .kanban[data-columns="2"] { --columns: 2; } .kanban[data-columns="4"] { --columns: 4; } .kanban[data-columns="5"] { --columns: 5; }
 .kanban-head, .kanban-lane > .kanban-cells { display: grid; grid-template-columns: repeat(var(--columns), minmax(14rem, 1fr)); gap: 0.75rem; }
 .kanban-head { padding-inline: calc(0.5rem + 1px); }
 .kanban-head > * { display: flex; align-items: center; gap: 0.5rem; padding: 0 0.25rem; font-weight: 500; }
 .kanban-wip { margin-inline-start: auto; font-size: var(--text-xs); font-weight: 400; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
 .kanban-wip[data-over] { color: var(--destructive); font-weight: 600; }
-.kanban-lane { border: 1px solid var(--border); border-radius: var(--radius-lg); background: color-mix(in oklab, var(--muted) 40%, var(--background)); }
+.kanban-lane { --block: color-mix(in oklab, var(--muted) 40%, var(--background)); --block-alt: color-mix(in oklab, var(--muted) 70%, var(--background)); background: var(--block); }
+.kanban-lane:nth-of-type(even) { background: var(--block-alt); }
 .kanban-lane > summary { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; cursor: pointer; list-style: none; font-weight: 500; }
 .kanban-lane > summary::-webkit-details-marker { display: none; }
 .kanban-lane > summary::before { content: ""; width: 0.375rem; height: 0.375rem; border: solid var(--muted-foreground); border-width: 0 1.5px 1.5px 0; rotate: -45deg; margin-inline: 0.125rem 0.25rem; transition: rotate var(--duration-fast); }
@@ -45,8 +46,10 @@ ccp-kanban:defined .kanban-move:not(:focus-within) { position: absolute; width: 
  * <h2>…<span class="count">3</span></h2><ul class="kanban-cell" data-column>
  * Each column has its own heading. Narrow, they stand one above the other.
  */
-.kanban-cols { display: grid; gap: 0.75rem; font-size: var(--text-sm); align-items: start; }
-.kanban-col { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: color-mix(in oklab, var(--muted) 40%, var(--background)); padding: 0.5rem; }
+/* Flat: the columns are solid stripes side by side, no gaps, edges or rounding, each the full height of the board; every other one a little deeper. */
+.kanban-cols { --block: color-mix(in oklab, var(--muted) 40%, var(--background)); --block-alt: color-mix(in oklab, var(--muted) 70%, var(--background)); display: grid; gap: 0; font-size: var(--text-sm); align-items: stretch; }
+.kanban-col { min-width: 0; background: var(--block); padding: 0.5rem 0.75rem; }
+.kanban-col:nth-child(even) { background: var(--block-alt); }
 .kanban-col > h2 { display: flex; align-items: center; gap: 0.5rem; padding: 0 0.25rem 0.375rem; font-size: var(--text-sm); font-weight: 500; }
 .kanban-col > h2 > .count { margin-inline-start: auto; font-size: var(--text-xs); font-weight: 400; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
 .kanban-col > .kanban-cell { min-height: 2.5rem; }

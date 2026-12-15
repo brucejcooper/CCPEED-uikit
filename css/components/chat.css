@@ -76,23 +76,22 @@ ccp-stream { display: block; }
   margin-top: 1rem;
   padding: 0.75rem 0 max(0.75rem, env(safe-area-inset-bottom));
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom), var(--keyboard-inset, 0px));
-  background: linear-gradient(to bottom, transparent, var(--background) 1rem);
+  /* A flat band across the page; the text area is the one box in it. */
+  background: color-mix(in oklab, var(--muted) 40%, var(--background));
+  border-top: 1px solid var(--border);
 }
 .composer-box {
   max-width: var(--content-width); margin-inline: auto;
   display: flex; flex-direction: column; gap: 0.25rem;
   padding: 0.5rem;
-  border: 1px solid var(--input); border-radius: var(--radius-xl);
-  background: var(--background);
-  box-shadow: var(--shadow-sm);
+}
+.composer-box > textarea {
+  resize: none; background: var(--background);
+  border: 1px solid var(--input); border-radius: var(--radius-md);
+  min-height: 2.5rem; max-height: 40dvh; padding: 0.375rem 0.5rem;
   transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
 }
-.composer-box:focus-within { border-color: var(--ring); box-shadow: var(--ring-shadow); }
-.composer-box > textarea {
-  border: 0; box-shadow: none; background: transparent; resize: none;
-  min-height: 2.5rem; max-height: 40dvh; padding: 0.375rem 0.5rem;
-}
-.composer-box > textarea:focus-visible { box-shadow: none; }
+.composer-box > textarea:focus-visible { outline: none; border-color: var(--ring); box-shadow: var(--ring-shadow); }
 .composer-bar { display: flex; align-items: center; gap: 0.5rem; }
 .composer-bar > :last-child { margin-inline-start: auto; }
 .composer-hint { font-size: var(--text-xs); color: var(--muted-foreground); padding-inline: 0.5rem; }
