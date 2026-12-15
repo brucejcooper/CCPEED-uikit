@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Data table: facet filters. A `select[data-table-facet="n"]` inside
+  `<ccp-data-table>` keeps the rows whose column n has the chosen value (the
+  cell's `data-value`, else its text; a `data-value` of several words matches
+  any one of them; the empty option shows all). Facets combine with each other
+  and with the text filter, and reset the page.
+
 - Flat blocks bleed. A flat card, `.card-group`, the kanban stripes and the
   composer band anywhere in `.app-main` or `.app-aside` now run to the pane's
   edges instead of sitting inside its padding (no white border round a

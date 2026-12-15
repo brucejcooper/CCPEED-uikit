@@ -199,6 +199,10 @@ test("data table: pages, filter, selection, columns", async ({ page }, info) => 
   await press(info, isPhone(info) ? page.locator("tbody tr:visible input[data-select-row]") : page.locator("input[data-select-all]"));
   await expect(page.locator("[data-selected-count]")).toHaveText("1 selected");
   await page.locator("input[data-table-filter]").fill("");
+  await page.locator("select[data-table-facet]").selectOption("done-accepted");
+  await expect(page.locator("[data-table-summary]")).toHaveText("1–3 of 3");
+  await page.locator("select[data-table-facet]").selectOption("");
+  await expect(page.locator("[data-table-summary]")).toHaveText("1–5 of 8");
   await expect(page.locator("input[data-select-all]")).toHaveJSProperty("indeterminate", true);
   await press(info, page.locator('[popovertarget="dt-cols"]'));
   await press(info, page.locator('input[data-column="3"]'));

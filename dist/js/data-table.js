@@ -1,6 +1,9 @@
 // <ccp-data-table page-size="10"> around a table (it may also be inside a
 // <ccp-sortable-table> for sorting). It adds, from markup it finds inside:
 //   input[data-table-filter]         filter rows by their text
+//   select[data-table-facet="n"]    keep rows whose column n has the chosen value
+//                                   (a cell's data-value, else its text; a data-value
+//                                   of several words matches any one of them; "" = all)
 //   [data-table-pages]               page buttons (a nav.pagination), page-size rows a page
 //   [data-table-summary]             "1–10 of 42"
 //   input[data-select-all]           in the header: selects the visible rows
@@ -24,6 +27,7 @@ export class CcpDataTable extends HTMLElement {
     this.count = this.querySelector("[data-selected-count]");
     this.all = this.querySelector("input[data-select-all]");
     this.filterInput?.addEventListener("input", () => { this.page = 0; this.render(); });
+    this.facets = [...this.querySelectorAll("select[data-table-facet]")];
     this.addEventListener("ccp-sort", () => this.render());
     this.addEventListener("change", (e) => {
       const t = e.target;
@@ -31,6 +35,7 @@ export class CcpDataTable extends HTMLElement {
         for (const cb of this.visibleRows().map((r) => r.querySelector("input[data-select-row]")).filter(Boolean)) cb.checked = t.checked;
         this.selection();
       } else if (t.matches("input[data-select-row]")) this.selection();
+      else if (t.matches("select[data-table-facet]")) { this.page = 0; this.render(); }
       else if (t.matches("input[data-column]")) this.column(Number(t.dataset.column), t.checked);
     });
     this.pages?.addEventListener("click", (e) => {
@@ -47,7 +52,14 @@ export class CcpDataTable extends HTMLElement {
   rows() { return [...this.table.tBodies[0].rows]; }
   matches(row) {
     const q = this.filterInput?.value.trim().toLocaleLowerCase();
-    return !q || row.textContent.toLocaleLowerCase().includes(q);
+    if (q && !row.textContent.toLocaleLowerCase().includes(q)) return false;
+    return this.facets.every((f) => {
+      if (!f.value) return true;
+      const cell = row.cells[Number(f.dataset.tableFacet)];
+      if (!cell) return false;
+      const v = cell.dataset.value ?? cell.textContent.trim();
+      return v === f.value || v.split(/\s+/).includes(f.value);
+    });
   }
   visibleRows() { return this.rows().filter((r) => !r.hidden); }
 
