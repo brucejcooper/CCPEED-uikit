@@ -762,6 +762,7 @@
   }
 
   .app-main {
+    --bleed: 1rem;
     min-width: 0;
     padding: 1rem;
     padding-bottom: max(1rem, env(safe-area-inset-bottom));
@@ -773,10 +774,42 @@
   }
 
   .app-aside {
+    --bleed: 1rem;
     border-top: 1px solid var(--border);
     grid-area: aside;
     min-width: 0;
     padding: 1rem;
+  }
+
+  :is(.app-main, .app-aside) :is(.card[data-variant="flat"]:not(.card-group > *), .card-group, .kanban, .kanban-cols, .composer):not(:is(.card, .center, dialog, .popover, .sheet) *) {
+    margin-inline: calc(-1 * var(--bleed));
+  }
+
+  :is(.app-main, .app-aside) .card[data-variant="flat"]:not(:is(.card, .center, dialog, .popover, .sheet) *) {
+    --card-px: calc(var(--bleed) + .5rem);
+    padding-block: 1.5rem;
+  }
+
+  :is(.app-main, .app-aside) .card[data-variant="flat"][data-size="sm"]:not(:is(.card, .center, dialog, .popover, .sheet) *) {
+    padding-block: 1.25rem;
+  }
+
+  :is(.app-main, .app-aside) .kanban-cols:not(:is(.card, .center, dialog, .popover, .sheet) *) > .kanban-col {
+    padding-inline: calc(var(--bleed) / 2 + .5rem);
+  }
+
+  :is(.app-main, .app-aside) .kanban:not(:is(.card, .center, dialog, .popover, .sheet) *) > .kanban-head, :is(.app-main, .app-aside) .composer:not(:is(.card, .center, dialog, .popover, .sheet) *) {
+    padding-inline: var(--bleed);
+  }
+
+  .app-aside > .card-group {
+    margin-block: -1rem;
+  }
+
+  @media (width >= 64rem) {
+    .app-aside > .card-group {
+      margin-block: -1.5rem;
+    }
   }
 
   .app-nav {
@@ -966,6 +999,7 @@
     }
 
     .app-main {
+      --bleed: 2rem;
       padding: 1.5rem 2rem;
     }
 
@@ -974,6 +1008,7 @@
     }
 
     .app-aside {
+      --bleed: 2rem;
       padding: 1.5rem 2rem;
     }
   }
@@ -1675,10 +1710,10 @@
   }
 
   .card > header {
+    padding-inline: var(--card-px, 1.5rem);
     grid-template-columns: 1fr auto;
     align-items: start;
     gap: .375rem;
-    padding-inline: 1.5rem;
     display: grid;
   }
 
@@ -1701,14 +1736,14 @@
   }
 
   .card > :is(section, div, dl, ol, ul, form, pre) {
-    padding-inline: 1.5rem;
+    padding-inline: var(--card-px, 1.5rem);
   }
 
   .card > footer {
+    padding-inline: var(--card-px, 1.5rem);
     flex-wrap: wrap;
     align-items: center;
     gap: .5rem;
-    padding-inline: 1.5rem;
     display: flex;
   }
 
@@ -1717,17 +1752,14 @@
   }
 
   .card[data-size="sm"] {
+    --card-px: 1rem;
     gap: 1rem;
     padding-block: 1rem;
   }
 
-  .card[data-size="sm"] > :is(header, section, div, footer, dl, ol, ul, form, pre) {
-    padding-inline: 1rem;
-  }
-
   @container (width < 22rem) {
     .card > :is(header, section, div, footer, dl, ol, ul, form, pre) {
-      padding-inline: 1rem;
+      padding-inline: min(var(--card-px, 1.5rem), 1rem);
     }
   }
 
@@ -1746,12 +1778,8 @@
   }
 
   details.card > summary {
-    padding-inline: 1.5rem;
+    padding-inline: var(--card-px, 1.5rem);
     list-style-position: inside;
-  }
-
-  details.card[data-size="sm"] > summary {
-    padding-inline: 1rem;
   }
 
   details.card[open] > summary {

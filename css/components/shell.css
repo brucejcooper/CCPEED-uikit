@@ -47,9 +47,34 @@ ccp-shortcuts { display: contents; }
 }
 .app-header > .app-actions { margin-inline-start: auto; flex-shrink: 0; display: flex; align-items: center; gap: 0.25rem; }
 
-.app-main { grid-area: main; min-width: 0; padding: 1rem; padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+.app-main { --bleed: 1rem; grid-area: main; min-width: 0; padding: 1rem; padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
 .app-main:has(> .composer:last-child) { padding-bottom: 0; }
-.app-aside { grid-area: aside; min-width: 0; padding: 1rem; border-top: 1px solid var(--border); }
+.app-aside { --bleed: 1rem; grid-area: aside; min-width: 0; padding: 1rem; border-top: 1px solid var(--border); }
+
+/*
+ * Bleed: a coloured block (a flat card, a card-group, the kanban stripes,
+ * the composer band) anywhere inside main or the aside runs to the pane's
+ * edges instead of sitting inside its padding, however many plain wrappers
+ * (a custom element, a .stack) it is in. Its own padding is the pane's
+ * (--bleed) plus a little more, so words stay clear of the edge and a
+ * block's text lines up with the page's. Inside a card, a .center column,
+ * a dialog or a popover it stays where it is.
+ */
+:is(.app-main, .app-aside) :is(.card[data-variant="flat"]:not(.card-group > *), .card-group, .kanban, .kanban-cols, .composer):not(:is(.card, .center, dialog, .popover, .sheet) *) {
+  margin-inline: calc(-1 * var(--bleed));
+}
+:is(.app-main, .app-aside) .card[data-variant="flat"]:not(:is(.card, .center, dialog, .popover, .sheet) *) {
+  --card-px: calc(var(--bleed) + 0.5rem);
+  padding-block: 1.5rem;
+}
+:is(.app-main, .app-aside) .card[data-variant="flat"][data-size="sm"]:not(:is(.card, .center, dialog, .popover, .sheet) *) { padding-block: 1.25rem; }
+/* The stripes' and the band's own insides keep clear of the edge. */
+:is(.app-main, .app-aside) .kanban-cols:not(:is(.card, .center, dialog, .popover, .sheet) *) > .kanban-col { padding-inline: calc(var(--bleed) / 2 + 0.5rem); }
+:is(.app-main, .app-aside) .kanban:not(:is(.card, .center, dialog, .popover, .sheet) *) > .kanban-head { padding-inline: var(--bleed); }
+:is(.app-main, .app-aside) .composer:not(:is(.card, .center, dialog, .popover, .sheet) *) { padding-inline: var(--bleed); }
+/* The aside's stack of blocks also reaches its top and bottom. */
+.app-aside > .card-group { margin-block: -1rem; }
+@media (width >= 64rem) { .app-aside > .card-group { margin-block: -1.5rem; } }
 
 /* The nav as a drawer (narrow): a popover sliding in from the start edge. */
 .app-nav {
@@ -114,9 +139,9 @@ ccp-shortcuts { display: contents; }
     transition: none;
   }
   .app-menu { display: none; }
-  .app-main { padding: 1.5rem 2rem; }
+  .app-main { --bleed: 2rem; padding: 1.5rem 2rem; }
   .app-main:has(> .composer:last-child) { padding-bottom: 0; }
-  .app-aside { padding: 1.5rem 2rem; }
+  .app-aside { --bleed: 2rem; padding: 1.5rem 2rem; }
 }
 @media (width >= 80rem) {
   .app:has(> .app-aside) {

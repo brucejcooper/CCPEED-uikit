@@ -169,7 +169,7 @@ base-uri 'none'; form-action 'self'`. If the page sets
 - Spinner: `data-size` = `sm`, (md), `lg`, `xl`. Buttons: `aria-busy="true"` loading.
 - Stepper: `li[data-state="done"]`, `li[aria-current="step"]`;
   `data-orientation="vertical"`.
-- Cards: `data-size="sm"`; `data-variant="flat"` for a matte block that is part of the page (a notice, a form, a task's facts), with `data-layout="row"` to put its actions beside its words, and `.card-group` to stack flat cards edge to edge. Not every panel is a bubble: use a plain card for what stands apart.
+- Cards: `data-size="sm"`; `data-variant="flat"` for a matte block that is part of the page (a notice, a form, a task's facts), with `data-layout="row"` to put its actions beside its words, and `.card-group` to stack flat cards edge to edge. Flat blocks in main or the aside bleed to the pane's edges by themselves (no wrapper needed). Not every panel is a bubble: use a plain card for what stands apart.
 - Kanban: `.kanban[data-columns]` = `2`–`5`, with lanes; `.kanban-cols` of `.kanban-col`, without. `data-unordered` on a `.kanban-cell` whose order is not the person's.
 - Task rows: `li[data-attention]` (Needs input: a bolder title), `li[data-muted]` (Done).
 
