@@ -5969,7 +5969,13 @@
   }
 
   .kanban-card[data-dragging] {
-    opacity: .5;
+    background: var(--accent);
+    border: 1px dashed var(--ring);
+    box-shadow: none;
+  }
+
+  .kanban-card[data-dragging] > * {
+    visibility: hidden;
   }
 
   .kanban-card[aria-grabbed="true"], .kanban-card[data-grabbed] {

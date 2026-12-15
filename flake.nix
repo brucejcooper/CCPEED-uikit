@@ -9,7 +9,7 @@
       pkgs = nixpkgs.legacyPackages.${system};
       lib = pkgs.lib;
 
-      version = "0.6.0";
+      version = "0.7.0";
 
       # axe-core, for the accessibility scans (MPL-2.0; test-time only, never shipped).
       axe-core = pkgs.runCommand "axe-core-4.14.1" {

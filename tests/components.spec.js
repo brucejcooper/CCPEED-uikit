@@ -285,6 +285,51 @@ test("kanban: a page that draws its own cards cancels the move and gets the card
   expect(await page.evaluate(() => [window.moves[2].id, window.moves[2].column, window.ends, window.same()])).toEqual(["c2", "done", 4, true]);
 });
 
+test("kanban: a gap shows where a dragged card would land", async ({ page }, info) => {
+  desktopOnly(info, "a mouse");
+  if (engine(info) === "webkit") return; // it does not deliver HTML drag and drop
+  await open(page, "examples/kanban/columns.html");
+  await page.evaluate(() => {
+    document.querySelector('[data-column="done"]').setAttribute("data-unordered", "");
+    window.moves = [];
+    document.querySelector("ccp-kanban").addEventListener("ccp-move", (e) => window.moves.push(e.detail));
+  });
+  const ids = (c) => page.locator(`.kanban-cell[data-column="${c}"] .kanban-card`).evaluateAll((l) => l.map((x) => x.dataset.id + (x.hasAttribute("data-dragging") ? "*" : "")));
+  const at = async (sel, part) => { const b = await page.locator(sel).boundingBox(); return [b.x + b.width / 2, b.y + b.height * part]; };
+  const c1 = '.kanban-card[data-id="c1"]';
+  const grab = async () => { await page.mouse.move(...await at(c1, 0.85)); await page.mouse.down(); };
+  const to = async ([x, y]) => { await page.mouse.move(x, y, { steps: 6 }); await page.waitForTimeout(120); await page.mouse.move(x + 1, y); await page.waitForTimeout(80); };
+  await grab();
+  await to(await at('.kanban-card[data-id="c2"]', 0.8));
+  expect(await ids("backlog")).toEqual(["c2", "c1*", "c3"]);
+  expect(await page.locator(`${c1} > header`).evaluate((e) => getComputedStyle(e).visibility)).toBe("hidden");
+  await to(await at('.kanban-card[data-id="c3"]', 0.9));
+  expect(await ids("backlog")).toEqual(["c2", "c3", "c1*"]);
+  await to(await at('.kanban-card[data-id="c4"]', 0.1));
+  expect(await ids("working")).toEqual(["c1*", "c4"]);
+  // No place of its own there: the column is marked, the card shown at home.
+  await to(await at('.kanban-cell[data-column="done"]', 0.5));
+  expect(await ids("done")).toEqual(["c5"]);
+  expect(await ids("backlog")).toEqual(["c1*", "c2", "c3"]);
+  await expect(page.locator('.kanban-cell[data-column="done"]')).toHaveAttribute("data-over", "");
+  // Let go off the board: nothing moved.
+  await to(await at('.kanban-card[data-id="c3"]', 0.9));
+  const b = await page.locator("ccp-kanban").boundingBox();
+  await to([b.x + 200, b.y + b.height + 60]);
+  expect(await ids("backlog")).toEqual(["c1*", "c2", "c3"]);
+  await page.mouse.up();
+  await page.waitForTimeout(100);
+  expect(await page.evaluate(() => window.moves)).toEqual([]);
+  expect(await ids("backlog")).toEqual(["c1", "c2", "c3"]);
+  // What was shown is what a drop does, on a heading too.
+  await grab();
+  await to(await at('.kanban-card[data-id="c2"]', 0.8));
+  await page.mouse.up();
+  await page.waitForTimeout(100);
+  expect(await ids("backlog")).toEqual(["c2", "c1", "c3"]);
+  expect(await page.evaluate(() => window.moves.map((m) => [m.column, m.index]))).toEqual([["backlog", 1]]);
+});
+
 test("kanban: columns stand one above the other when narrow", async ({ page }, info) => {
   await open(page, "examples/kanban/columns.html");
   const [a, b] = [await page.locator(".kanban-col").nth(0).boundingBox(), await page.locator(".kanban-col").nth(1).boundingBox()];

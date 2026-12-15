@@ -46,9 +46,9 @@ Link the CSS, and the module of each custom element the page uses (no
 more), from the same origin:
 
 ```html
-<link rel="stylesheet" href="/ui/0.6.0/ccpeed.css">
-<script type="module" src="/ui/0.6.0/js/shell.js"></script>
-<script type="module" src="/ui/0.6.0/js/time.js"></script>
+<link rel="stylesheet" href="/ui/0.7.0/ccpeed.css">
+<script type="module" src="/ui/0.7.0/js/shell.js"></script>
+<script type="module" src="/ui/0.7.0/js/time.js"></script>
 ```
 
 Each component's docs page shows its exact script lines; each module
@@ -61,14 +61,14 @@ AGENTS.md.
 As a JS package the kit is `@ccpeed/uikit` (`package.json`; not published
 to npm), and its modules are `@ccpeed/uikit/<module>.js`.
 
-The kit is served at its exact version (`/ui/0.6.0/`) and cached forever;
-a build that isn't a tagged release is `0.6.0+<shortrev>` at a path of its
+The kit is served at its exact version (`/ui/0.7.0/`) and cached forever;
+a build that isn't a tagged release is `0.7.0+<shortrev>` at a path of its
 own. From Go, serve the embedded files and give the page its import map:
 
 ```go
 import uikit "git.8bitcloud.com/bruce/CCPEED-uikit"
 
-base := uikit.Mount(mux, "/ui/")   // "/ui/0.6.0/", immutable cache headers
+base := uikit.Mount(mux, "/ui/")   // "/ui/0.7.0/", immutable cache headers
 tag, hash := uikit.ImportMap(base) // <script type="importmap"> for the head; 'sha256-…' for script-src
 ```
 

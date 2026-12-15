@@ -146,11 +146,11 @@ func TestBuildVersion(t *testing.T) {
 	}{
 		{"no build info", nil, Version + "+dev"},
 		{"the tagged release", dep("v" + Version), Version},
-		{"a commit after it", dep("v0.6.1-0.20261214093000-abcdef123456"), Version + "+abcdef1"},
+		{"a commit after it", dep("v0.7.1-0.20261214093000-abcdef123456"), Version + "+abcdef1"},
 		{"a commit before a tag", dep("v0.0.0-20261214093000-0123456789ab"), Version + "+0123456"},
 		{"a local replace", &debug.BuildInfo{Main: debug.Module{Path: "example.com/app"}, Deps: []*debug.Module{{Path: modulePath, Version: "v0.4.0", Replace: &debug.Module{Path: "../CCPEED-uikit"}}}}, Version + "+dev"},
 		{"this repo at the tag", main("v" + Version), Version},
-		{"this repo, dirty", main("v0.6.1-0.20261214093000-abcdef123456+dirty"), Version + "+abcdef1-dirty"},
+		{"this repo, dirty", main("v0.7.1-0.20261214093000-abcdef123456+dirty"), Version + "+abcdef1-dirty"},
 		{"this repo, vcs settings", main("(devel)", "vcs.revision", "fedcba9876543210", "vcs.modified", "true"), Version + "+fedcba9-dirty"},
 		{"go test", main(""), Version + "+dev"},
 	} {

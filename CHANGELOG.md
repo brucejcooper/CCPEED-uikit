@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.7.0 (2026-12-15)
+
+- Kanban: while a card is dragged, a gap shows where it would land, and the
+  others make room. What is shown is what a drop does, over a heading or
+  between columns too; let go off the board, nothing moves.
+- `data-unordered` on a `.kanban-cell` whose order isn't the person's: it is
+  marked as the target, with no place in it.
+
 ## v0.6.0 (2026-12-15)
 
 For the agents' page, whose board becomes an app that draws its own cards

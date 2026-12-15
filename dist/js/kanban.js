@@ -1,6 +1,8 @@
 // <ccp-kanban move-action="/t/move"> around a .kanban board (see
 // css/components/kanban.css). Moving a card:
-//   - drag it to another cell (HTML drag and drop);
+//   - drag it (HTML drag and drop): a gap shows where it would land. A cell
+//     whose order isn't the person's has data-unordered: it is only marked
+//     as the target, with no place in it;
 //   - or focus it, Space to pick up, arrow keys to move (←/→ a column,
 //     ↑/↓ within the cell, past the ends into the next lane), Space to drop,
 //     Escape to put it back;
@@ -28,31 +30,66 @@ export class CcpKanban extends HTMLElement {
       const card = e.target.closest?.(".kanban-card");
       if (!card) return;
       this.dragging = card; this.origin = this.place(card);
-      card.setAttribute("data-dragging", "");
+      this.over = null; this.dropped = false;
+      // After the browser has taken its picture of the card to drag.
+      requestAnimationFrame(() => { if (this.dragging === card) card.setAttribute("data-dragging", ""); });
       e.dataTransfer.effectAllowed = "move";
       e.dataTransfer.setData("text/plain", card.dataset.id || "");
     });
-    this.addEventListener("dragend", () => { this.dragging?.removeAttribute("data-dragging"); this.dragging = null; this.clearOver(); this.ended(); });
+    this.addEventListener("dragend", () => {
+      const card = this.dragging;
+      if (!card) return;
+      card.removeAttribute("data-dragging");
+      if (!this.dropped) this.back(card, this.origin);
+      this.dragging = null; this.clearOver(); this.ended();
+    });
+    // The card itself goes where it would land, as a gap in the list, so
+    // what is shown is what a drop does, anywhere on the board.
     this.addEventListener("dragover", (e) => {
-      const cell = e.target.closest?.(".kanban-cell");
-      if (!cell || !this.dragging) return;
+      if (!this.dragging) return;
       e.preventDefault();
-      if (!cell.hasAttribute("data-over")) { this.clearOver(); cell.setAttribute("data-over", ""); }
+      const cell = e.target.closest?.(".kanban-cell") ?? e.target.closest?.(".kanban-col")?.querySelector(".kanban-cell");
+      if (cell) this.show(cell, e.clientY);
+    });
+    // Off the board: nothing would move. (By place: not every browser says
+    // what is entered.)
+    this.addEventListener("dragleave", (e) => {
+      if (!this.dragging) return;
+      const b = this.getBoundingClientRect();
+      if (e.clientX > b.left && e.clientX < b.right && e.clientY > b.top && e.clientY < b.bottom) return;
+      this.back(this.dragging, this.origin); this.clearOver(); this.over = null;
     });
     this.addEventListener("drop", (e) => {
-      const cell = e.target.closest?.(".kanban-cell");
-      if (!cell || !this.dragging) return;
+      const card = this.dragging;
+      if (!card) return;
       e.preventDefault();
-      const after = [...cell.querySelectorAll(".kanban-card:not([data-dragging])")].find((c) => e.clientY < c.getBoundingClientRect().top + c.offsetHeight / 2);
-      cell.insertBefore(this.dragging, after || null);
-      this.commit(this.dragging, this.origin);
+      this.dropped = true;
+      if (this.over?.hasAttribute("data-unordered") && this.over !== this.origin.cell) this.over.append(card);
       this.clearOver();
+      this.commit(card, this.origin);
     });
     this.addEventListener("keydown", (e) => this.key(e));
     this.update();
   }
 
   cards() { return [...this.querySelectorAll(".kanban-card")]; }
+  // show draws where the held card would land in cell, at height y.
+  show(cell, y) {
+    const card = this.dragging;
+    if (this.over !== cell) { this.clearOver(); cell.setAttribute("data-over", ""); this.over = cell; }
+    if (cell.hasAttribute("data-unordered")) {
+      if (card.nextSibling !== this.origin.node || card.parentNode !== this.origin.cell) this.back(card, this.origin);
+      return;
+    }
+    const next = [...cell.children].find((c) => {
+      if (c === card || !c.matches(".kanban-card")) return false;
+      const b = c.getBoundingClientRect();
+      return y < b.top + b.height / 2;
+    }) ?? null;
+    // Already there: leave it, so nothing flickers.
+    if (card.parentElement === cell && (next ? card.nextElementSibling === next : !card.nextElementSibling)) return;
+    cell.insertBefore(card, next);
+  }
   clearOver() { for (const c of this.querySelectorAll(".kanban-cell[data-over]")) c.removeAttribute("data-over"); }
   say(m) { this.live.textContent = m; }
   name(card) { return card.querySelector("strong")?.textContent.trim() || "card"; }
