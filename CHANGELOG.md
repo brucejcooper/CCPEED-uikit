@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Flat blocks bleed. A flat card, `.card-group`, the kanban stripes and the
+  composer band anywhere in `.app-main` or `.app-aside` now run to the pane's
+  edges instead of sitting inside its padding (no white border round a
+  coloured panel), with more padding of their own to keep the words clear of
+  the edge. `--bleed` on the pane is its padding. Not inside a card, `.center`,
+  dialog, popover or sheet. Cards' inline padding is now `--card-px`.
+
 - Search fields: an `<input type="search">`'s own clear control (WebKit/Blink show it
   once there is text) is drawn as the kit's small X, in its colour, not the browser's.
   Firefox has no such control.
