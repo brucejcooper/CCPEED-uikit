@@ -979,7 +979,7 @@
           "name": "CcpMenu",
           "tagName": "ccp-menu",
           "customElement": true,
-          "description": "A menu: the popover itself (<ccp-menu popover id class=\"menu\">), opened by its popovertarget button with no script. Adds \u2191/\u2193, Home, End between its items; opened in a menubar or with data-focus-first, focus moves into it.",
+          "description": "A menu: the popover itself (<ccp-menu popover id class=\"menu\">), opened by its popovertarget button with no script. Adds ↑/↓, Home, End between its items; opened in a menubar or with data-focus-first, focus moves into it.",
           "attributes": [
             {
               "name": "data-focus-first",
@@ -1002,14 +1002,14 @@
           "name": "CcpMenubar",
           "tagName": "ccp-menubar",
           "customElement": true,
-          "description": "A menubar (class=\"menubar\" role=\"toolbar\"): \u2190/\u2192 move between its .menubar-item buttons; \u2193 opens the focused one's <ccp-menu>; with a menu open, \u2190/\u2192 open the neighbour's."
+          "description": "A menubar (class=\"menubar\" role=\"toolbar\"): ←/→ move between its .menubar-item buttons; ↓ opens the focused one's <ccp-menu>; with a menu open, ←/→ open the neighbour's."
         },
         {
           "kind": "class",
           "name": "CcpToolbar",
           "tagName": "ccp-toolbar",
           "customElement": true,
-          "description": "A toolbar (role=\"toolbar\"): \u2190/\u2192 (and \u2191/\u2193), Home, End move focus between its buttons."
+          "description": "A toolbar (role=\"toolbar\"): ←/→ (and ↑/↓), Home, End move focus between its buttons."
         }
       ],
       "exports": [
@@ -1086,7 +1086,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "The pull request's number: shown as 'PR #n \u00b7 Word'."
+              "description": "The pull request's number: shown as 'PR #n · Word'."
             },
             {
               "name": "href",
@@ -1108,13 +1108,6 @@
                 "text": "number"
               },
               "description": "Seconds between reads of src (default 60)."
-            },
-            {
-              "name": "icons",
-              "type": {
-                "text": "string"
-              },
-              "description": "The icon sprite's address; found from the kit's stylesheet if not given."
             }
           ],
           "events": [

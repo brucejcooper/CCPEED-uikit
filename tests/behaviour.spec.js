@@ -256,7 +256,7 @@ test("pr-status: shows each standing as a word and an icon; src keeps it true", 
   const badges = page.locator("ccp-pr-status .badge");
   await expect(badges).toHaveCount(7);
   await expect(page.locator('ccp-pr-status[standing=feedback] .badge')).toHaveText("PR #1914 · Has feedback");
-  await expect(page.locator('ccp-pr-status[standing=closed] .badge svg.icon use')).toHaveAttribute("href", /icons\.svg#git-pull-request-closed$/);
+  await expect(page.locator('ccp-pr-status[standing=closed] .badge svg.icon use')).toHaveAttribute("href", /\/dist\/icons\.svg#git-pull-request-closed$/); // the sprite beside the kit's js, whatever the stylesheet is called
   // A read of src changes it, fires the event, and a failed read leaves it as it was.
   let ok = true;
   await page.route("**/status.json", (route) => ok

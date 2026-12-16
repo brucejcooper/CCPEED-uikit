@@ -18,6 +18,8 @@
 // The words and icons are the kit's; the standing itself is the server's
 // to work out (who must approve is the server's business, not the widget's).
 
+import { icon } from "./icon.js";
+
 export const standings = {
   draft: { word: "Draft", hint: "still being worked on", icon: "git-pull-request-draft" },
   ready: { word: "Ready", hint: "ready to be looked at", icon: "git-pull-request" },
@@ -27,19 +29,10 @@ export const standings = {
   closed: { word: "Closed", hint: "closed without merging", icon: "git-pull-request-closed" },
 };
 
-const SVG = "http://www.w3.org/2000/svg";
 const all = new Set();
 let timer = 0;
 const tick = () => { if (!document.hidden) for (const e of all) if (e.hasAttribute("src") && e._due()) e.refresh(); };
 const link = /^https?:\/\//;
-
-// The sprite the page serves beside its CSS (…/icons.svg), found from the
-// stylesheet the kit is loaded from, unless the element says icons="…".
-function sprite(el) {
-  if (el.hasAttribute("icons")) return el.getAttribute("icons");
-  const css = [...document.querySelectorAll('link[rel=stylesheet]')].map((l) => l.getAttribute("href") || "").find((h) => /ccpeed(\.min)?\.css/.test(h));
-  return css ? css.replace(/ccpeed(\.min)?\.css.*$/, "icons.svg") : "icons.svg";
-}
 
 export class CcpPrStatus extends HTMLElement {
   static observedAttributes = ["standing", "number", "href"];
@@ -72,14 +65,15 @@ export class CcpPrStatus extends HTMLElement {
     const src = this.getAttribute("src");
     if (!src) return null;
     this._seen = Date.now();
+    const mine = (this._read = (this._read || 0) + 1);
     try {
       const r = await fetch(src, { credentials: "same-origin", headers: { Accept: "application/json" } });
       if (!r.ok) return null;
       const d = await r.json();
-      if (!d || !standings[d.standing]) return null;
+      if (!d || !standings[d.standing] || mine !== this._read) return null; // an older read landed late
       const was = this.getAttribute("standing");
       if (typeof d.url === "string" && link.test(d.url)) this.setAttribute("href", d.url);
-      if (d.number) this.setAttribute("number", String(d.number));
+      if (Number.isInteger(d.number) && d.number > 0) this.setAttribute("number", String(d.number));
       if (was !== d.standing) {
         this.setAttribute("standing", d.standing);
         this.dispatchEvent(new CustomEvent("ccp-pr-status-change", { bubbles: true, detail: { standing: d.standing } }));
@@ -100,13 +94,7 @@ export class CcpPrStatus extends HTMLElement {
     b.dataset.standing = this.standing;
     b.title = `Pull request${n ? ` #${n}` : ""} ${s.hint}`;
     if (b.localName === "a") { b.href = href; b.target = "_blank"; b.rel = "noopener noreferrer"; }
-    const svg = document.createElementNS(SVG, "svg");
-    svg.setAttribute("class", "icon");
-    svg.setAttribute("aria-hidden", "true");
-    const use = document.createElementNS(SVG, "use");
-    use.setAttribute("href", `${sprite(this)}#${s.icon}`);
-    svg.append(use);
-    b.append(svg, document.createTextNode(text));
+    b.append(icon(s.icon), document.createTextNode(text));
     this.replaceChildren(b);
   }
 }

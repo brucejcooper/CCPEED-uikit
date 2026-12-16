@@ -1108,13 +1108,6 @@
                 "text": "number"
               },
               "description": "Seconds between reads of src (default 60)."
-            },
-            {
-              "name": "icons",
-              "type": {
-                "text": "string"
-              },
-              "description": "The icon sprite's address; found from the kit's stylesheet if not given."
             }
           ],
           "events": [
