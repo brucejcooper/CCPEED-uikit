@@ -27,27 +27,11 @@
 // (data-variant, data-duration in ms, data-persist).
 //   <ccp-toaster><div data-toast data-variant="success"><strong>Task raised.</strong> It is on the board homelab.</div></ccp-toaster>
 
-const SVG = "http://www.w3.org/2000/svg";
-const ICONS = {
-  success: [["circle", { cx: 12, cy: 12, r: 10 }], ["path", { d: "m8 12 3 3 5-6" }]],
-  warning: [["path", { d: "M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" }], ["path", { d: "M12 9v4M12 17h.01" }]],
-  error: [["circle", { cx: 12, cy: 12, r: 10 }], ["path", { d: "M12 8v4M12 16h.01" }]],
-  info: [["circle", { cx: 12, cy: 12, r: 10 }], ["path", { d: "M12 16v-4M12 8h.01" }]],
-  close: [["path", { d: "M18 6 6 18M6 6l12 12" }]],
-};
+import { icon } from "./icon.js";
+
+const ICONS = { success: "circle-check", warning: "triangle-alert", error: "circle-alert", info: "info", close: "x" };
 const GAP = 12; // px between toasts in the list
 const PEEK = 12; // px of each toast showing behind the front one
-
-function icon(name) {
-  const svg = document.createElementNS(SVG, "svg");
-  for (const [k, v] of Object.entries({ viewBox: "0 0 24 24", width: 16, height: 16, fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" })) svg.setAttribute(k, v);
-  for (const [tag, attrs] of ICONS[name] || []) {
-    const el = document.createElementNS(SVG, tag);
-    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
-    svg.append(el);
-  }
-  return svg;
-}
 
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
@@ -150,7 +134,7 @@ export class CcpToaster extends HTMLElement {
     li.dataset.variant = variant;
     const inner = el("div", "toast-inner");
     if (variant === "loading") { const sp = el("span", "spinner toast-icon"); sp.setAttribute("aria-hidden", "true"); inner.append(sp); }
-    else if (ICONS[variant]) { const i = el("span", "toast-icon"); i.append(icon(variant)); inner.append(i); }
+    else if (ICONS[variant]) { const i = el("span", "toast-icon"); i.append(icon(ICONS[variant])); inner.append(i); }
     const body = el("div", "toast-body");
     const title = el("p", "toast-title");
     if (typeof message === "string") title.textContent = message; else if (message) title.append(message);
@@ -179,7 +163,7 @@ export class CcpToaster extends HTMLElement {
       c.dataset.variant = "ghost";
       c.dataset.size = "icon-sm";
       c.setAttribute("aria-label", "Close notification");
-      c.append(icon("close"));
+      c.append(icon(ICONS.close));
       inner.append(c);
     }
     li.replaceChildren(inner);

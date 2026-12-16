@@ -18,6 +18,8 @@
 // The server can render every row or one page of them; with no script the
 // table is simply the table.
 
+import { icon } from "./icon.js";
+
 export class CcpDataTable extends HTMLElement {
   connectedCallback() {
     if (this._ready) return;
@@ -96,14 +98,13 @@ export class CcpDataTable extends HTMLElement {
       const th = this.table.tHead?.rows[0]?.cells[Number(col)];
       const name = menu.querySelector(".menu-label")?.textContent.trim() || th?.textContent.trim() || `Column ${col}`;
       this.cols.set(col, { name, buttons: [] });
-      const svg = () => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("width", "16"); s.setAttribute("height", "16"); s.setAttribute("fill", "none"); s.setAttribute("stroke", "currentColor"); s.setAttribute("stroke-width", "2"); s.setAttribute("stroke-linecap", "round"); s.setAttribute("stroke-linejoin", "round"); s.setAttribute("aria-hidden", "true"); const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", "M3 5h18l-7 8v6l-4 2v-8z"); s.append(p); return s; };
       if (th) {
         const b = el("button", { type: "button", popovertarget: menu.id, "data-variant": "ghost", "data-size": "icon-sm", class: "data-table-facet-button", "aria-label": `Filter ${name}` });
-        b.append(svg()); th.append(b); this.cols.get(col).buttons.push(b);
+        b.append(icon("funnel")); th.append(b); this.cols.get(col).buttons.push(b);
       }
       if (toolbar) {
         const b = el("button", { type: "button", popovertarget: menu.id, "data-size": "sm", class: "data-table-facet-toggle" }, name);
-        b.prepend(svg()); toolbar.querySelector("[data-table-summary]") ? toolbar.insertBefore(b, toolbar.querySelector("[data-table-summary]")) : toolbar.append(b);
+        b.prepend(icon("funnel")); toolbar.querySelector("[data-table-summary]") ? toolbar.insertBefore(b, toolbar.querySelector("[data-table-summary]")) : toolbar.append(b);
         this.cols.get(col).buttons.push(b);
       }
     }

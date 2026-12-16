@@ -59,8 +59,12 @@ base-uri 'none'; form-action 'self'`. If the page sets
   `popover`, `<select>`, `<input type=checkbox role=switch>`, `<time datetime>`.
 - Open and close dialogs, sheets, menus and the drawer with invoker commands:
   `<button commandfor="id" command="show-modal|close|toggle-popover">`.
-- Give every icon-only button and link a name (`aria-label`) and put
-  `aria-hidden="true"` on its `<svg>`.
+- Use the kit's icons (all of Lucide, `dist/icons.svg`; the ones the kit itself uses are in `examples/icon/icons.html`):
+  `<svg class="icon" aria-hidden="true"><use href="/ui/0.7.3/icons.svg#check"/></svg>`.
+  Give every icon-only button and link a name (`aria-label`). `data-size="sm|lg"`
+  resizes one outside a component that sizes it. The sprite is all
+  of Lucide (about 2,500 icons; names at https://lucide.dev/icons), so there is
+  always one: never draw an icon or paste SVG paths into a page.
 - Say a task's state in words: `<span class="badge" data-state="needs-input">Needs input</span>`.
   Where the word is not shown (a dot), keep it in `<span class="sr-only">`.
 - Render on the server. Every page must be usable with no script: forms post,
@@ -100,6 +104,7 @@ base-uri 'none'; form-action 'self'`. If the page sets
   warm hue (beige, cream, peach, orange, terracotta) anywhere.
 - No avatars, chat bubbles, or right-aligned messages in a thread; no "The
   agent asks" framing.
+- No inline SVG for an icon, and no icon font or other icon library: use the sprite.
 - No CDN, web font service, framework, shadow DOM, or Tailwind.
 - No ARIA `role="menu"` on the popover menu: it holds plain buttons and links
   (Tab moves; Escape and a click outside close).

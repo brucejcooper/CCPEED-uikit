@@ -47,7 +47,7 @@ const modulePath = "git.8bitcloud.com/bruce/CCPEED-uikit"
 var dist embed.FS
 
 // FS is dist/ with the prefix removed: ccpeed.css, ccpeed.min.css,
-// js/*.js, importmap.json, tokens.json, custom-elements.json.
+// icons.svg, js/*.js, importmap.json, tokens.json, custom-elements.json.
 var FS fs.FS
 
 func init() {

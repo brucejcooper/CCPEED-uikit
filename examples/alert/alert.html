@@ -14,13 +14,13 @@
 </head>
 <body class="example">
 <div class="stack">
-  <div class="alert"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><strong>Plain</strong><p>Something worth knowing, nothing wrong.</p></div>
-  <div class="alert" data-variant="warning"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 18h.01"/></svg><strong>The board can't be read</strong><p>bruce/homelab is private and no read token is installed, so the last copy (2 h old) is shown. See the README, "Boards".</p></div>
-  <div class="alert" data-variant="destructive"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 18h.01"/></svg><strong>Run died twice</strong><p>The runtime exited during start; the task is waiting for you.</p></div>
-  <div class="alert" data-variant="info"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg><strong>Working</strong><p>Started 4 minutes ago.</p></div>
-  <div class="alert" data-variant="success"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><strong>Granted</strong><p>Read access to docs.python.org, for this task.</p></div>
+  <div class="alert"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#info"/></svg><strong>Plain</strong><p>Something worth knowing, nothing wrong.</p></div>
+  <div class="alert" data-variant="warning"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#triangle-alert"/></svg><strong>The board can't be read</strong><p>bruce/homelab is private and no read token is installed, so the last copy (2 h old) is shown. See the README, "Boards".</p></div>
+  <div class="alert" data-variant="destructive"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#triangle-alert"/></svg><strong>Run died twice</strong><p>The runtime exited during start; the task is waiting for you.</p></div>
+  <div class="alert" data-variant="info"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#info"/></svg><strong>Working</strong><p>Started 4 minutes ago.</p></div>
+  <div class="alert" data-variant="success"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#check"/></svg><strong>Granted</strong><p>Read access to docs.python.org, for this task.</p></div>
 </div>
 <h2 class="example-label">Banner</h2>
-<div class="banner" data-variant="destructive" role="status"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 18h.01"/></svg><strong>Can't reach the scheduler.</strong><span>Showing what was known at 09:41 (3 min ago). It says: connection refused.</span><div class="actions"><button type="button" data-size="sm">Retry</button></div></div>
+<div class="banner" data-variant="destructive" role="status"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#triangle-alert"/></svg><strong>Can't reach the scheduler.</strong><span>Showing what was known at 09:41 (3 min ago). It says: connection refused.</span><div class="actions"><button type="button" data-size="sm">Retry</button></div></div>
 </body>
 </html>

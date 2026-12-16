@@ -12,6 +12,7 @@
 @import "base.css" layer(base);
 @import "layout.css" layer(layout);
 @import "components/button.css" layer(components);
+@import "components/icon.css" layer(components);
 @import "components/shell.css" layer(components);
 @import "components/form.css" layer(components);
 @import "components/badge.css" layer(components);

@@ -29,15 +29,15 @@
     <header><svg class="logo" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="currentColor"/><path d="M8 12.5l2.5 2.5L16 9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> <span>Agents</span></header>
     <section>
       <ul>
-        <li><a href="waiting.html" data-shortcut="w"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/></svg> <span>Waiting on me</span> <span class="badge" data-state="needs-input">3</span></a></li>
+        <li><a href="waiting.html" data-shortcut="w"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#inbox"/></svg> <span>Waiting on me</span> <span class="badge" data-state="needs-input">3</span></a></li>
       </ul>
     </section>
     <section>
       <h3>Boards</h3>
       <ul>
-        <li><a href="tasks.html" data-shortcut="t"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg> <span>homelab</span> <span class="count">6</span></a></li>
-        <li><a href="board.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg> <span>homelab as a board</span></a></li>
-        <li><a href="tasks.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg> <span>melissacameron.net</span> <span class="count">1</span></a></li>
+        <li><a href="tasks.html" data-shortcut="t"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#list"/></svg> <span>homelab</span> <span class="count">6</span></a></li>
+        <li><a href="board.html"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#columns-3"/></svg> <span>homelab as a board</span></a></li>
+        <li><a href="tasks.html"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#list"/></svg> <span>melissacameron.net</span> <span class="count">1</span></a></li>
       </ul>
     </section>
     <section>
@@ -50,19 +50,19 @@
     </section>
     <footer>
       <ul>
-        <li><button type="button" commandfor="shortcuts" command="show-modal" class="only-keyboard"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg> <span>Keyboard shortcuts</span> <kbd>?</kbd></button></li>
-        <li><a href="signin.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg> <span>Bruce · Sign out</span></a></li>
+        <li><button type="button" commandfor="shortcuts" command="show-modal" class="only-keyboard"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#keyboard"/></svg> <span>Keyboard shortcuts</span> <kbd>?</kbd></button></li>
+        <li><a href="signin.html"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#log-out"/></svg> <span>Bruce · Sign out</span></a></li>
       </ul>
     </footer>
   </nav>
   <header class="app-header">
-    <button type="button" class="app-menu" data-variant="ghost" data-size="icon" commandfor="app-nav" command="toggle-popover" aria-label="Open navigation"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <button type="button" class="app-menu" data-variant="ghost" data-size="icon" commandfor="app-nav" command="toggle-popover" aria-label="Open navigation"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#menu"/></svg></button>
     <h1>Why did the nightly backup report not arrive?</h1>
-    <div class="app-actions"><span class="badge" data-state="needs-input">Needs input</span><button type="button" class="only-narrow" data-variant="ghost" data-size="icon" commandfor="facts" command="show-modal" aria-label="Facts and measures"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg></button><button type="button" data-variant="ghost" data-size="icon" popovertarget="task-menu" aria-label="Task actions" data-tooltip="tip-actions"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+    <div class="app-actions"><span class="badge" data-state="needs-input">Needs input</span><button type="button" class="only-narrow" data-variant="ghost" data-size="icon" commandfor="facts" command="show-modal" aria-label="Facts and measures"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#info"/></svg></button><button type="button" data-variant="ghost" data-size="icon" popovertarget="task-menu" aria-label="Task actions" data-tooltip="tip-actions"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#ellipsis"/></svg></button>
 <ccp-tooltip popover="manual" id="tip-actions" class="tooltip" role="tooltip">Task actions</ccp-tooltip>
 <ccp-menu popover id="task-menu" class="menu" data-align="end">
   <div class="menu-label">t-01JF3K2Q8ZB7</div>
-  <ccp-copy value="t-01JF3K2Q8ZB7"><button type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg> Copy the id</button></ccp-copy>
+  <ccp-copy value="t-01JF3K2Q8ZB7"><button type="button"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#copy"/></svg> Copy the id</button></ccp-copy>
   <a href="#">Crossings and grants</a>
   <hr>
   <button type="button" data-variant="destructive" commandfor="abandon" command="show-modal">Abandon…</button>
@@ -123,7 +123,7 @@ Dec 14 02:41:18 pbs postfix/smtp[1290]: connect to email-smtp.ap-southeast-2.ama
         <textarea id="say" name="text" rows="1" enterkeyhint="send" placeholder="Your answer" data-shortcut="/"></textarea>
         <div class="composer-bar">
           <span class="composer-hint" data-keyboard>Enter to send · Shift+Enter for a new line</span>
-          <button data-variant="primary" data-size="icon" aria-label="Send"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+          <button data-variant="primary" data-size="icon" aria-label="Send"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#arrow-up"/></svg></button>
         </div>
       </div>
     </form>

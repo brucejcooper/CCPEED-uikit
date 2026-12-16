@@ -10,6 +10,14 @@
   `<ccp-sortable-table>` now leaves buttons and links in the header beside the
   sort button.
 
+- An icon set. `dist/icons.svg` is a sprite of all of Lucide (about 2,500 icons, ISC;
+  `icons/lucide.svg` is the source, `scripts/sprite.sh` builds it, about 100 KB gzipped), used as
+  `<svg class="icon" aria-hidden="true"><use href="…/icons.svg#check"/></svg>`;
+  `.icon` takes the text colour, `data-size="sm|lg"` resizes it. The examples,
+  mockups and docs templates now use it instead of inline paths, so their
+  icons are Lucide's, not the earlier hand-drawn strokes. A gallery is at
+  `examples/icon/icons.html`. Served by `uikit.Mount` with the other files.
+
 - Data table: column filters. A checkbox `input[data-table-facet="n"]` in a
   `<ccp-menu popover>` inside `<ccp-data-table>` filters column n by its value
   (the cell's `data-value`, else its text; a `data-value` of several words

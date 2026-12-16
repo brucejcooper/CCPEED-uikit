@@ -21,6 +21,7 @@ lightningcss --bundle --minify --targets "$targets" css/ccpeed.css -o dist/ccpee
 lightningcss --bundle --targets "$targets" css/chroma.css -o dist/chroma.css
 rm -f dist/js/*.js
 cp js/*.js dist/js/
+bash scripts/sprite.sh dist/icons.svg
 cp custom-elements.json dist/custom-elements.json
 # The import map (@ccpeed/uikit/<module>.js, with integrity), base left for uikit.ImportMap.
 $(tool ccpeed-importmap) -dir dist

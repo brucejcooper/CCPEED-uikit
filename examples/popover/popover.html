@@ -13,7 +13,7 @@
 <script type="module" src="../../examples/example.js"></script>
 </head>
 <body class="example">
-<button type="button" popovertarget="pv" id="open-popover"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg> Limits</button>
+<button type="button" popovertarget="pv" id="open-popover"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#settings"/></svg> Limits</button>
 <div popover id="pv" class="popover" aria-labelledby="pv-title">
   <div><h3 id="pv-title" class="text-sm">Limits</h3><p class="muted text-sm">For new tasks on homelab.</p></div>
   <form class="stack" data-gap="sm"><div class="field" data-orientation="horizontal"><label for="pv-b">Budget</label><input id="pv-b" value="$2.00"></div><div class="field" data-orientation="horizontal"><label for="pv-t">Turns</label><input id="pv-t" type="number" value="20"></div></form>
