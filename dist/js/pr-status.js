@@ -13,6 +13,9 @@
 //           it is added, again each interval seconds (default 60) while the page
 //           is visible, and when refresh() is called. A failed read leaves the
 //           badge as it was.
+// variant="chip": a pull request's chip instead of a bare badge: its icon, its
+//           title, its number and the status badge, in one bordered link. The
+//           title is pull-title=, or read from src ({"title": "..."}) with the rest.
 // Event ccp-pr-status-change (bubbles; detail {standing}) when it changes.
 //
 // The words and icons are the kit's; the standing itself is the server's
@@ -35,7 +38,7 @@ const tick = () => { if (!document.hidden) for (const e of all) if (e.hasAttribu
 const link = /^https?:\/\//;
 
 export class CcpPrStatus extends HTMLElement {
-  static observedAttributes = ["standing", "number", "href"];
+  static observedAttributes = ["standing", "number", "href", "pull-title", "variant"];
 
   connectedCallback() {
     all.add(this);
@@ -73,6 +76,7 @@ export class CcpPrStatus extends HTMLElement {
       if (!d || !standings[d.standing] || mine !== this._read) return null; // an older read landed late
       const was = this.getAttribute("standing");
       if (typeof d.url === "string" && link.test(d.url)) this.setAttribute("href", d.url);
+      if (typeof d.title === "string" && d.title) this.setAttribute("pull-title", d.title.slice(0, 300));
       if (Number.isInteger(d.number) && d.number > 0) this.setAttribute("number", String(d.number));
       if (was !== d.standing) {
         this.setAttribute("standing", d.standing);
@@ -88,14 +92,36 @@ export class CcpPrStatus extends HTMLElement {
     const s = standings[this.standing];
     const n = this.getAttribute("number");
     const href = this.getAttribute("href");
-    const text = `${n ? `PR #${n} · ` : ""}${s.word}`;
-    const b = document.createElement(href && link.test(href) ? "a" : "span");
-    b.className = "badge";
-    b.dataset.standing = this.standing;
-    b.title = `Pull request${n ? ` #${n}` : ""} ${s.hint}`;
-    if (b.localName === "a") { b.href = href; b.target = "_blank"; b.rel = "noopener noreferrer"; }
-    b.append(icon(s.icon), document.createTextNode(text));
-    this.replaceChildren(b);
+    const chip = this.getAttribute("variant") === "chip";
+    const tip = `Pull request${n ? ` #${n}` : ""} ${s.hint}`;
+    const badge = document.createElement(!chip && href && link.test(href) ? "a" : "span");
+    badge.className = "badge";
+    badge.dataset.standing = this.standing;
+    if (badge.localName === "a") { badge.href = href; badge.target = "_blank"; badge.rel = "noopener noreferrer"; }
+    if (!chip) {
+      badge.title = tip;
+      badge.append(icon(s.icon), document.createTextNode(`${n ? `PR #${n} · ` : ""}${s.word}`));
+      return this.replaceChildren(badge);
+    }
+    // The chip: the pull request itself, with its standing on the end.
+    badge.append(icon(s.icon), document.createTextNode(s.word));
+    const c = document.createElement(href && link.test(href) ? "a" : "span");
+    c.className = "pr-chip";
+    c.dataset.standing = this.standing;
+    c.title = tip;
+    if (c.localName === "a") { c.href = href; c.target = "_blank"; c.rel = "noopener noreferrer"; }
+    const name = document.createElement("span");
+    name.className = "pr-chip-title";
+    name.textContent = this.getAttribute("pull-title") || "";
+    c.append(icon("git-pull-request"), name);
+    if (n) {
+      const num = document.createElement("span");
+      num.className = "pr-chip-number";
+      num.textContent = `#${n}`;
+      c.append(num);
+    }
+    c.append(badge);
+    this.replaceChildren(c);
   }
 }
 if (!customElements.get("ccp-pr-status")) customElements.define("ccp-pr-status", CcpPrStatus);
