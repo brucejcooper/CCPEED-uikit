@@ -253,10 +253,10 @@ test("stream: appends, streams a message, replaces it, replays after a cut", asy
 
 test("pr-status: shows each standing as a word and an icon; src keeps it true", async ({ page }) => {
   await open(page, "examples/pr-status/standings.html");
-  const badges = page.locator("ccp-pr-status .badge");
+  const badges = page.locator("ccp-pr-status:not([variant]) .badge");
   await expect(badges).toHaveCount(7);
-  await expect(page.locator('ccp-pr-status[standing=feedback] .badge')).toHaveText("PR #1914 · Has feedback");
-  await expect(page.locator('ccp-pr-status[standing=closed] .badge svg.icon use')).toHaveAttribute("href", /\/dist\/icons\.svg#git-pull-request-closed$/); // the sprite beside the kit's js, whatever the stylesheet is called
+  await expect(page.locator('ccp-pr-status:not([variant])[standing=feedback] .badge')).toHaveText("PR #1914 · Has feedback");
+  await expect(page.locator('ccp-pr-status:not([variant])[standing=closed] .badge svg.icon use')).toHaveAttribute("href", /\/dist\/icons\.svg#git-pull-request-closed$/); // the sprite beside the kit's js, whatever the stylesheet is called
   // A read of src changes it, fires the event, and a failed read leaves it as it was.
   let ok = true;
   await page.route("**/status.json", (route) => ok
@@ -277,4 +277,21 @@ test("pr-status: shows each standing as a word and an icon; src keeps it true", 
   // Only a web address makes it a link.
   await page.evaluate(() => document.querySelector("ccp-pr-status[src]").setAttribute("href", "javascript:alert(1)"));
   await expect(page.locator('ccp-pr-status[src] a')).toHaveCount(0);
+});
+
+test("pr-status chip: icon, title, number and standing in one link; the title comes from src too", async ({ page }) => {
+  await open(page, "examples/pr-status/standings.html");
+  const chip = page.locator('ccp-pr-status[variant=chip][number="58"] a.pr-chip');
+  await expect(chip).toContainText("Show each pull request's standing");
+  await expect(chip).toContainText("#58");
+  await expect(chip.locator(".badge")).toHaveText("Approved");
+  await expect(chip).toHaveAttribute("href", /pulls\/58$/);
+  await page.route("**/pull.json", (route) => route.fulfill({ json: { standing: "merged", number: 58, title: "A title from the server", url: "https://forge.example/o/r/pulls/58" } }));
+  await page.evaluate(() => {
+    const el = document.querySelector('ccp-pr-status[variant=chip][number="58"]');
+    el.setAttribute("src", "pull.json");
+    return el.refresh();
+  });
+  await expect(chip).toContainText("A title from the server");
+  await expect(chip.locator(".badge")).toHaveText("Merged");
 });

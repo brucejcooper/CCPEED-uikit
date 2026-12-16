@@ -224,7 +224,7 @@ globals). Without script, each degrades to the native markup inside it.
 | `<ccp-copy>` | `copy.js` | `for` or `value` |
 | `<ccp-sortable-table>` | `sortable-table.js` | `th[data-sort]` |
 | `<ccp-time>` | `time.js` | relative time, local title |
-| `<ccp-pr-status>` | `pr-status.js` | a pull request's standing as a badge; `standing`, `number`, `href`; `src` (same-origin JSON `{standing}`) and `interval` keep it true; `ccp-pr-status-change` |
+| `<ccp-pr-status>` | `pr-status.js` | a pull request's standing as a badge; `standing`, `number`, `href`; `src` (same-origin JSON `{standing}`) and `interval` keep it true; `variant="chip"` shows the pull request itself (icon, `pull-title` or `src`'s title, number, standing); `ccp-pr-status-change` |
 | `<ccp-command>` | `command.js` | command palette in a `dialog.command`; Ctrl/Cmd+K (`shortcut`) |
 | `<ccp-combobox>` | `command.js` | an input that picks from a list |
 | `<ccp-calendar>` | `calendar.js` | `for` |

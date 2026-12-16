@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `<ccp-pr-status variant="chip">`: the pull request as a whole in one bordered
+  link: its icon, its title (`pull-title=`, or read from `src`'s `title`), its
+  number and its standing badge. The bare badge is unchanged.
+
 - `<ccp-pr-status>` and `.badge[data-standing]`: a pull request's standing as a
   badge (draft, ready, feedback, approved, merged, closed), each an icon, a word
   and a dot. The server renders the badge; with `src=` the element reads a

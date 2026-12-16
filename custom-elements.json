@@ -1103,6 +1103,20 @@
               "description": "A same-origin address answering {standing, number?, url?}, read with the page's credentials when added, every interval seconds while the page is visible, and on refresh()."
             },
             {
+              "name": "variant",
+              "type": {
+                "text": "string"
+              },
+              "description": "chip: the pull request's icon, title, number and standing in one bordered link, rather than a bare badge."
+            },
+            {
+              "name": "pull-title",
+              "type": {
+                "text": "string"
+              },
+              "description": "The title shown in a chip; read from src's title too."
+            },
+            {
               "name": "interval",
               "type": {
                 "text": "number"
