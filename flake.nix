@@ -55,7 +55,7 @@
       src = lib.fileset.toSource {
         root = ./.;
         fileset = lib.fileset.unions [
-          ./go.mod ./uikit.go ./uikit_test.go ./cmd ./css ./js ./icons ./tokens ./dist ./examples ./tests
+          ./go.mod ./uikit.go ./uikit_test.go ./icons_test.go ./cmd ./css ./js ./icons ./tokens ./dist ./examples ./tests
           ./custom-elements.json ./package.json ./flake.nix ./scripts ./README.md ./AGENTS.md ./llms.txt ./CHANGELOG.md
         ];
       };

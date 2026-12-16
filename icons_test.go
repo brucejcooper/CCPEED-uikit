@@ -1,6 +1,7 @@
 package uikit
 
 import (
+	"encoding/xml"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -57,8 +58,15 @@ func TestIconSpriteIsCurrent(t *testing.T) {
 	if !sort.StringsAreSorted(order) {
 		t.Errorf("dist/icons.svg is not in name order: %v", order)
 	}
-	if !strings.Contains(sprite, "ISC licence") || !strings.Contains(sprite, "Cole Bemis") {
-		t.Error("dist/icons.svg must carry the Lucide and Feather licence notice")
+	// The served sprite carries both licences in full (ISC for Lucide, MIT for
+	// the Feather glyphs), so an unserved NOTICE is not the only copy.
+	for _, want := range []string{"Lucide Icons and Contributors", "THE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS", "Cole Bemis", "Permission is hereby granted, free of charge", "The above copyright notice and this permission notice shall be included in all"} {
+		if !strings.Contains(sprite, want) {
+			t.Errorf("dist/icons.svg must carry the full licence texts: missing %q", want)
+		}
+	}
+	if err := xml.Unmarshal(b, new(struct{})); err != nil {
+		t.Errorf("dist/icons.svg is not well-formed XML (a double hyphen in the comment?): %v", err)
 	}
 }
 
@@ -73,7 +81,7 @@ func TestIconsUsedExist(t *testing.T) {
 	toastIcons := regexp.MustCompile(`(?m)^const ICONS = \{(.*)\};`)
 	toastValue := regexp.MustCompile(`: "([a-z0-9-]+)"`)
 	used := 0
-	for _, root := range []string{"examples", "cmd/ccpeed-docs/templates", "scripts", "js", "prototype"} {
+	for _, root := range []string{"examples", "cmd/ccpeed-docs/templates", "scripts", "js"} {
 		_ = filepath.WalkDir(root, func(p string, d fs.DirEntry, err error) error {
 			if err != nil || d.IsDir() || p == "scripts/example-page.sh" || !strings.HasSuffix(p, ".html") && !strings.HasSuffix(p, ".sh") && !strings.HasSuffix(p, ".js") {
 				return nil
