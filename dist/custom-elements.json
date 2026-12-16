@@ -1079,7 +1079,7 @@
               "type": {
                 "text": "string"
               },
-              "description": "draft, ready, feedback, approved, merged or closed."
+              "description": "draft, ready, feedback, conflicts, approved, merged or closed."
             },
             {
               "name": "number",

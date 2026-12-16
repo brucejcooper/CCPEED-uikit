@@ -271,7 +271,15 @@ test("pr-status: shows each standing as a word and an icon; src keeps it true", 
   });
   expect(got).toEqual({ s: "approved", ev: "approved" });
   await expect(page.locator('ccp-pr-status[src] .badge')).toHaveText("PR #1912 · Approved");
-  ok = false;
+  // A pull request that can't be merged says so, by word and icon.
+  await page.unroute("**/status.json");
+  await page.route("**/status.json", (route) => route.fulfill({ json: { standing: "conflicts", number: 1912 } }));
+  expect(await page.evaluate(() => document.querySelector("ccp-pr-status[src]").refresh())).toBe("conflicts");
+  await expect(page.locator('ccp-pr-status[src] .badge')).toHaveText("PR #1912 · Conflicts");
+  await expect(page.locator('ccp-pr-status[src] .badge svg.icon use')).toHaveAttribute("href", /icons\.svg#git-merge-conflict$/);
+  await page.unroute("**/status.json");
+  await page.route("**/status.json", (route) => route.fulfill({ status: 500, body: "no" }));
+  await page.evaluate(() => document.querySelector("ccp-pr-status[src]").setAttribute("standing", "approved"));
   expect(await page.evaluate(() => document.querySelector("ccp-pr-status[src]").refresh())).toBeNull();
   await expect(page.locator('ccp-pr-status[src] .badge')).toHaveText("PR #1912 · Approved");
   // Only a web address makes it a link.

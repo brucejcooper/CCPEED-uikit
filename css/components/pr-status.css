@@ -1,7 +1,7 @@
 /*
  * A pull request's standing (<ccp-pr-status>, js/pr-status.js). The markup is
  * a badge: <span class="badge" data-standing="approved"><svg class="icon">…</svg>PR #58 · Approved</span>
- * (or an <a>). draft | ready | feedback | approved | merged | closed.
+ * (or an <a>). draft | ready | feedback | conflicts | approved | merged | closed.
  * The word and the icon say it; the dot's colour only helps. Closed is the
  * one tinted badge, as a destructive one is.
  */
@@ -12,6 +12,7 @@ ccp-pr-status { display: inline-flex; }
 .badge[data-standing="draft"]::before { background: transparent; border: 1.5px solid var(--tone); }
 .badge[data-standing="ready"] { --tone: var(--info); }
 .badge[data-standing="feedback"] { --tone: var(--warning); }
+.badge[data-standing="conflicts"] { --tone: var(--destructive); }
 .badge[data-standing="approved"] { --tone: var(--success); }
 .badge[data-standing="merged"] { --tone: var(--muted-foreground); }
 .badge[data-standing="closed"] {

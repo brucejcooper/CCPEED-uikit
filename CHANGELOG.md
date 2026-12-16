@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `<ccp-pr-status standing="conflicts">`: a pull request that can't be merged
+  because it conflicts with its base ("Conflicts", the git-merge-conflict icon,
+  a destructive dot), so it doesn't look ready. Server-decided, like the rest.
+
 - `<ccp-pr-status variant="chip">`: the pull request as a whole in one bordered
   link: its icon, its title (`pull-title=`, or read from `src`'s `title`), its
   number and its standing badge. The bare badge is unchanged.
