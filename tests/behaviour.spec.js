@@ -254,9 +254,8 @@ test("stream: appends, streams a message, replaces it, replays after a cut", asy
 test("pr-status: shows each standing as a word and an icon; src keeps it true", async ({ page }) => {
   await open(page, "examples/pr-status/standings.html");
   const badges = page.locator("ccp-pr-status:not([variant]) .badge");
-  await expect(badges).toHaveCount(8);
+  await expect(badges).toHaveCount(7);
   await expect(page.locator('ccp-pr-status:not([variant])[standing=feedback] .badge')).toHaveText("PR #1914 · Has feedback");
-  await expect(page.locator('ccp-pr-status:not([variant])[standing=conflicts] .badge')).toHaveText("PR #1918 · Conflicts");
   await expect(page.locator('ccp-pr-status:not([variant])[standing=closed] .badge svg.icon use')).toHaveAttribute("href", /\/dist\/icons\.svg#git-pull-request-closed$/); // the sprite beside the kit's js, whatever the stylesheet is called
   // A read of src changes it, fires the event, and a failed read leaves it as it was.
   let ok = true;
@@ -272,7 +271,15 @@ test("pr-status: shows each standing as a word and an icon; src keeps it true", 
   });
   expect(got).toEqual({ s: "approved", ev: "approved" });
   await expect(page.locator('ccp-pr-status[src] .badge')).toHaveText("PR #1912 · Approved");
-  ok = false;
+  // A pull request that can't be merged says so, by word and icon.
+  await page.unroute("**/status.json");
+  await page.route("**/status.json", (route) => route.fulfill({ json: { standing: "conflicts", number: 1912 } }));
+  expect(await page.evaluate(() => document.querySelector("ccp-pr-status[src]").refresh())).toBe("conflicts");
+  await expect(page.locator('ccp-pr-status[src] .badge')).toHaveText("PR #1912 · Conflicts");
+  await expect(page.locator('ccp-pr-status[src] .badge svg.icon use')).toHaveAttribute("href", /icons\.svg#git-merge-conflict$/);
+  await page.unroute("**/status.json");
+  await page.route("**/status.json", (route) => route.fulfill({ status: 500, body: "no" }));
+  await page.evaluate(() => document.querySelector("ccp-pr-status[src]").setAttribute("standing", "approved"));
   expect(await page.evaluate(() => document.querySelector("ccp-pr-status[src]").refresh())).toBeNull();
   await expect(page.locator('ccp-pr-status[src] .badge')).toHaveText("PR #1912 · Approved");
   // Only a web address makes it a link.
