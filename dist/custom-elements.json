@@ -695,7 +695,7 @@
           "name": "CcpDataTable",
           "tagName": "ccp-data-table",
           "customElement": true,
-          "description": "Adds to a server-rendered table, from markup inside it: a filter (input[data-table-filter]), pages ([data-table-pages], [data-table-summary]), row selection (input[data-select-all], input[data-select-row], [data-selected-count]; rows get data-selected) and column visibility (input[data-column=n] in a menu). Re-renders after a ccp-sort from an inner <ccp-sortable-table>.",
+          "description": "Adds to a server-rendered table, from markup inside it: a filter (input[data-table-filter]), column filters (input[data-table-facet=n] checkboxes in a menu; active values shown as removable chips), pages ([data-table-pages], [data-table-summary]), row selection (input[data-select-all], input[data-select-row], [data-selected-count]; rows get data-selected) and column visibility (input[data-column=n] in a menu). Re-renders after a ccp-sort from an inner <ccp-sortable-table>.",
           "attributes": [
             {
               "name": "page-size",

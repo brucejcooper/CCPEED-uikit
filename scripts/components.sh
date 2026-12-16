@@ -582,11 +582,12 @@ EOF
 row() { # id title state-attr state-word host minutes
   echo "<tr><td><input type=\"checkbox\" data-select-row name=\"task\" value=\"$1\" aria-label=\"Select $2\"></td><td data-label=\"Task\">$2</td><td data-label=\"State\" data-value=\"$3\"><span class=\"badge\" data-state=\"$3\">$4</span></td><td data-label=\"Host\">$5</td><td data-label=\"Time\" data-value=\"$6\">$6 min</td></tr>"
 }
-$P examples/data-table/data-table.html "Data table" "Data table" "A server-rendered table with sorting, a filter, pages, row selection (real checkboxes, posted by the form) and column visibility (<ccp-data-table>, <ccp-sortable-table>)." <<EOF
+$P examples/data-table/data-table.html "Data table" "Data table" "A server-rendered table with sorting, a filter, column filters, pages, row selection (real checkboxes, posted by the form) and column visibility (<ccp-data-table>, <ccp-sortable-table>)." <<EOF
 <form method="post" action="/example/tasks/bulk">
 <ccp-data-table page-size="5">
   <div class="data-table-toolbar">
     <input type="search" data-table-filter aria-label="Filter tasks" placeholder="Filter tasks">
+    <ccp-menu popover id="dt-state" class="menu" data-align="start"><div class="menu-label">State</div><label><input type="checkbox" data-table-facet="2" value="needs-input"> Needs input</label><label><input type="checkbox" data-table-facet="2" value="working"> Working</label><label><input type="checkbox" data-table-facet="2" value="done-accepted"> Done</label><label><input type="checkbox" data-table-facet="2" value="done-abandoned"> Abandoned</label></ccp-menu>
     <button type="button" popovertarget="dt-cols" data-size="sm">Columns $I_DOWN</button>
     <ccp-menu popover id="dt-cols" class="menu" data-align="end"><div class="menu-label">Show columns</div><label><input type="checkbox" data-column="2" checked> State</label><label><input type="checkbox" data-column="3" checked> Host</label><label><input type="checkbox" data-column="4" checked> Time</label></ccp-menu>
     <span data-selected-count aria-live="polite"></span>
