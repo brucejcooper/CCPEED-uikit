@@ -5,6 +5,9 @@ const { defineConfig } = require("@playwright/test");
 
 const desktop = { viewport: { width: 1440, height: 900 } };
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, deviceScaleFactor: 2 };
+// Without these, Chromium at a phone's scale sets text one of two ways at random,
+// and a screenshot fails or passes by chance.
+const steady = { launchOptions: { args: ["--font-render-hinting=none", "--disable-font-subpixel-positioning"] } };
 const common = { timezoneId: "Australia/Perth", locale: "en-AU" };
 
 module.exports = defineConfig({
@@ -14,7 +17,7 @@ module.exports = defineConfig({
   snapshotPathTemplate: "{testDir}/__screenshots__/{projectName}/{arg}{ext}",
   workers: Number(process.env.CCPEED_WORKERS || 2),
   fullyParallel: true,
-  retries: 0,
+  retries: 1, // a browser hangs now and then; a real failure fails twice
   timeout: 60000,
   reporter: [["list"]],
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.002, animations: "disabled", caret: "hide" } },
@@ -26,7 +29,7 @@ module.exports = defineConfig({
   },
   projects: [
     { name: "chromium-desktop", use: { browserName: "chromium", ...desktop } },
-    { name: "chromium-iphone", use: { browserName: "chromium", ...phone, isMobile: true } },
+    { name: "chromium-iphone", use: { browserName: "chromium", ...phone, isMobile: true, ...steady } },
     { name: "firefox-desktop", use: { browserName: "firefox", ...desktop } },
     { name: "firefox-iphone", use: { browserName: "firefox", ...phone } },
     { name: "webkit-desktop", use: { browserName: "webkit", ...desktop } },

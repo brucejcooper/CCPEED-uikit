@@ -28,4 +28,4 @@ jobs:
           persist-credentials: false
       # The log has an end: the forge holds a job's log in memory.
       - shell: bash
-        run: nix flake check --print-build-logs 2>&1 | head -n 50000 | head -c 2000000
+        run: nix flake check --keep-going --print-build-logs 2>&1 | head -n 50000 | head -c 2000000
