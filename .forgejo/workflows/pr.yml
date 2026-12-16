@@ -1,0 +1,31 @@
+# The checks of a pull request, at each new commit, before anybody has read it:
+# the Go tests, that dist/ is what the sources build, and every example in
+# Chromium and Firefox. This file is main's whatever the pull request says
+# (pull_request_target), so a change to it counts from the next one on.
+#
+# What it runs is the pull request's own code, so only on `pr`: a runner slot of
+# the homelab's that reaches the internet and the forge, and nothing else at
+# home (homelab D68). No secret, no ID token, and the checkout keeps no token.
+name: pr
+
+on:
+  pull_request_target:
+    branches: [main]
+
+# A newer commit ends the check of the one before.
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: pr
+    timeout-minutes: 50
+    steps:
+      - uses: https://data.forgejo.org/actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      # The log has an end: the forge holds a job's log in memory.
+      - shell: bash
+        run: nix flake check --print-build-logs 2>&1 | head -n 50000 | head -c 2000000
