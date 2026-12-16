@@ -106,7 +106,7 @@ var moduleUses = []struct {
 	{"<ccp-context-menu", "contextmenu.js", true}, {"<ccp-menu", "menu.js", false}, {"<ccp-toolbar", "menu.js", false},
 	{"<ccp-tags", "tags.js", false}, {"<ccp-data-table", "data-table.js", false}, {"<ccp-kanban", "kanban.js", false},
 	{"data-sidebar-toggle", "shell.js", true}, {"<ccp-shell", "shell.js", false}, {"<ccp-dropzone", "dropzone.js", false},
-	{"<ccp-toaster", "toast.js", true}, {"data-ccp-dialog", "dialog.js", false},
+	{"<ccp-toaster", "toast.js", true}, {"data-ccp-dialog", "dialog.js", false}, {"<ccp-pr-status", "pr-status.js", false},
 }
 
 // modulesFor says which modules a page's markup needs (sorted), and its status.

@@ -15,6 +15,7 @@ import "./dialog.js";
 import "./dropzone.js";
 import "./kanban.js";
 import "./menu.js";
+import "./pr-status.js";
 import "./resizable.js";
 import "./shell.js";
 import "./shortcuts.js";

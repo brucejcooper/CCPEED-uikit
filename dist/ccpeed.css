@@ -1716,6 +1716,57 @@
     background: none;
   }
 
+  ccp-pr-status {
+    display: inline-flex;
+  }
+
+  .badge[data-standing] {
+    --badge-bg: var(--background);
+    --badge-fg: var(--foreground);
+    --badge-border: var(--border);
+  }
+
+  .badge[data-standing]:before {
+    content: "";
+    background: var(--tone);
+    border-radius: 50%;
+    flex-shrink: 0;
+    width: .45rem;
+    height: .45rem;
+  }
+
+  .badge[data-standing="draft"] {
+    --tone: var(--muted-foreground);
+  }
+
+  .badge[data-standing="draft"]:before {
+    border: 1.5px solid var(--tone);
+    background: none;
+  }
+
+  .badge[data-standing="ready"] {
+    --tone: var(--info);
+  }
+
+  .badge[data-standing="feedback"] {
+    --tone: var(--warning);
+  }
+
+  .badge[data-standing="approved"] {
+    --tone: var(--success);
+  }
+
+  .badge[data-standing="merged"] {
+    --tone: var(--muted-foreground);
+  }
+
+  .badge[data-standing="closed"] {
+    --tone: var(--destructive);
+    --badge-bg: color-mix(in oklab, var(--tone) 10%, var(--background));
+    --badge-fg: color-mix(in oklab, var(--tone) 70%, var(--foreground));
+    --badge-border: color-mix(in oklab, var(--tone) 22%, transparent);
+  }
+
   .card {
     border-radius: var(--radius-xl);
     background: var(--card);

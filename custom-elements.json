@@ -1065,6 +1065,97 @@
     },
     {
       "kind": "javascript-module",
+      "path": "js/pr-status.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpPrStatus",
+          "tagName": "ccp-pr-status",
+          "customElement": true,
+          "description": "A pull request's standing as a badge: an icon, a word and a dot. The server renders the badge inside it; with src= it is read again from a same-origin address and kept true.",
+          "attributes": [
+            {
+              "name": "standing",
+              "type": {
+                "text": "string"
+              },
+              "description": "draft, ready, feedback, approved, merged or closed."
+            },
+            {
+              "name": "number",
+              "type": {
+                "text": "string"
+              },
+              "description": "The pull request's number: shown as 'PR #n · Word'."
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "description": "Makes the badge a link, to a tab of its own (http and https only)."
+            },
+            {
+              "name": "src",
+              "type": {
+                "text": "string"
+              },
+              "description": "A same-origin address answering {standing, number?, url?}, read with the page's credentials when added, every interval seconds while the page is visible, and on refresh()."
+            },
+            {
+              "name": "interval",
+              "type": {
+                "text": "number"
+              },
+              "description": "Seconds between reads of src (default 60)."
+            },
+            {
+              "name": "icons",
+              "type": {
+                "text": "string"
+              },
+              "description": "The icon sprite's address; found from the kit's stylesheet if not given."
+            }
+          ],
+          "events": [
+            {
+              "name": "ccp-pr-status-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "The standing changed after a read of src; detail.standing."
+            }
+          ],
+          "members": [
+            {
+              "kind": "method",
+              "name": "refresh",
+              "description": "Read src now; resolves to the standing, or null if it could not be read."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CcpPrStatus",
+          "declaration": {
+            "name": "CcpPrStatus",
+            "module": "js/pr-status.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-pr-status",
+          "declaration": {
+            "name": "CcpPrStatus",
+            "module": "js/pr-status.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "js/ccpeed.js",
       "description": "Imports every module: for trying the kit out, not for apps (a page imports only the modules it uses). Re-exports toast, closeDialog and enhanceDialogs.",
       "declarations": [],

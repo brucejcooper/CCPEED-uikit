@@ -16,6 +16,7 @@
 @import "components/shell.css" layer(components);
 @import "components/form.css" layer(components);
 @import "components/badge.css" layer(components);
+@import "components/pr-status.css" layer(components);
 @import "components/card.css" layer(components);
 @import "components/list.css" layer(components);
 @import "components/board.css" layer(components);

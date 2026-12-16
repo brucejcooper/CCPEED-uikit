@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- `<ccp-pr-status>` and `.badge[data-standing]`: a pull request's standing as a
+  badge (draft, ready, feedback, approved, merged, closed), each an icon, a word
+  and a dot. The server renders the badge; with `src=` the element reads a
+  same-origin JSON address (`{standing, number?, url?}`) with the page's own
+  credentials, again each `interval` seconds while the page is visible, and
+  fires `ccp-pr-status-change`. Who must approve, and what counts as feedback,
+  is the server's to decide; the widget only shows it. `js/pr-status.js`,
+  `css/components/pr-status.css`, `examples/pr-status/standings.html`.
+
 - Fix: a sortable column's filter button no longer lands inside its sort
   button. `<ccp-data-table>` upgrades before the `<ccp-sortable-table>` inside
   it, so the filter button was already in the header when the sort button
