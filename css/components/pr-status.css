@@ -1,0 +1,22 @@
+/*
+ * A pull request's standing (<ccp-pr-status>, js/pr-status.js). The markup is
+ * a badge: <span class="badge" data-standing="approved"><svg class="icon">…</svg>PR #58 · Approved</span>
+ * (or an <a>). draft | ready | feedback | approved | merged | closed.
+ * The word and the icon say it; the dot's colour only helps. Closed is the
+ * one tinted badge, as a destructive one is.
+ */
+ccp-pr-status { display: inline-flex; }
+.badge[data-standing] { --badge-bg: var(--background); --badge-fg: var(--foreground); --badge-border: var(--border); }
+.badge[data-standing]::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--tone); flex-shrink: 0; }
+.badge[data-standing="draft"] { --tone: var(--muted-foreground); }
+.badge[data-standing="draft"]::before { background: transparent; border: 1.5px solid var(--tone); }
+.badge[data-standing="ready"] { --tone: var(--info); }
+.badge[data-standing="feedback"] { --tone: var(--warning); }
+.badge[data-standing="approved"] { --tone: var(--success); }
+.badge[data-standing="merged"] { --tone: var(--muted-foreground); }
+.badge[data-standing="closed"] {
+  --tone: var(--destructive);
+  --badge-bg: color-mix(in oklab, var(--tone) 10%, var(--background));
+  --badge-fg: color-mix(in oklab, var(--tone) 70%, var(--foreground));
+  --badge-border: color-mix(in oklab, var(--tone) 22%, transparent);
+}

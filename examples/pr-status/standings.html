@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>PR status: Standings · CCPEED-uikit</title>
+<meta name="description" content="A pull request's standing as a badge: draft, ready, has feedback, approved, merged or closed, each an icon, a word and a dot. The server renders the badge; ccp-pr-status keeps it true from src.">
+<meta name="ccp-component" content="PR status">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/pr-status.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<div class="stack">
+<div class="cluster">
+  <ccp-pr-status standing="draft" number="1912" href="https://forge.example/o/r/pulls/1912"><a class="badge" data-standing="draft" href="https://forge.example/o/r/pulls/1912" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#git-pull-request-draft"/></svg>PR #1912 · Draft</a></ccp-pr-status>
+  <ccp-pr-status standing="ready" number="1913" href="https://forge.example/o/r/pulls/1913"><a class="badge" data-standing="ready" href="https://forge.example/o/r/pulls/1913" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#git-pull-request"/></svg>PR #1913 · Ready</a></ccp-pr-status>
+  <ccp-pr-status standing="feedback" number="1914" href="https://forge.example/o/r/pulls/1914"><a class="badge" data-standing="feedback" href="https://forge.example/o/r/pulls/1914" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#message-square"/></svg>PR #1914 · Has feedback</a></ccp-pr-status>
+  <ccp-pr-status standing="approved" number="1915" href="https://forge.example/o/r/pulls/1915"><a class="badge" data-standing="approved" href="https://forge.example/o/r/pulls/1915" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#check"/></svg>PR #1915 · Approved</a></ccp-pr-status>
+  <ccp-pr-status standing="merged" number="1916" href="https://forge.example/o/r/pulls/1916"><a class="badge" data-standing="merged" href="https://forge.example/o/r/pulls/1916" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#git-merge"/></svg>PR #1916 · Merged</a></ccp-pr-status>
+  <ccp-pr-status standing="closed" number="1917" href="https://forge.example/o/r/pulls/1917"><a class="badge" data-standing="closed" href="https://forge.example/o/r/pulls/1917" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#git-pull-request-closed"/></svg>PR #1917 · Closed</a></ccp-pr-status>
+</div>
+<p class="muted text-sm">Without a number or a link: <ccp-pr-status standing="approved"><span class="badge" data-standing="approved"><svg class="icon" aria-hidden="true"><use href="../../dist/icons.svg#check"/></svg>Approved</span></ccp-pr-status></p>
+</div>
+</body>
+</html>

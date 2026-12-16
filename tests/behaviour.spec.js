@@ -250,3 +250,31 @@ test("stream: appends, streams a message, replaces it, replays after a cut", asy
   await expect(page.locator("#s3 img")).toHaveCount(0);
   await expect(page.locator("#s3")).toContainText("<img src=x");
 });
+
+test("pr-status: shows each standing as a word and an icon; src keeps it true", async ({ page }) => {
+  await open(page, "examples/pr-status/standings.html");
+  const badges = page.locator("ccp-pr-status .badge");
+  await expect(badges).toHaveCount(7);
+  await expect(page.locator('ccp-pr-status[standing=feedback] .badge')).toHaveText("PR #1914 · Has feedback");
+  await expect(page.locator('ccp-pr-status[standing=closed] .badge svg.icon use')).toHaveAttribute("href", /\/dist\/icons\.svg#git-pull-request-closed$/); // the sprite beside the kit's js, whatever the stylesheet is called
+  // A read of src changes it, fires the event, and a failed read leaves it as it was.
+  let ok = true;
+  await page.route("**/status.json", (route) => ok
+    ? route.fulfill({ json: { standing: "approved", number: 1912, url: "https://forge.example/o/r/pulls/1912" } })
+    : route.fulfill({ status: 500, body: "no" }));
+  const got = await page.evaluate(async () => {
+    const el = document.querySelector("ccp-pr-status[standing=draft]");
+    el.setAttribute("src", "status.json");
+    const ev = new Promise((r) => el.addEventListener("ccp-pr-status-change", (e) => r(e.detail.standing), { once: true }));
+    const s = await el.refresh();
+    return { s, ev: await ev };
+  });
+  expect(got).toEqual({ s: "approved", ev: "approved" });
+  await expect(page.locator('ccp-pr-status[src] .badge')).toHaveText("PR #1912 · Approved");
+  ok = false;
+  expect(await page.evaluate(() => document.querySelector("ccp-pr-status[src]").refresh())).toBeNull();
+  await expect(page.locator('ccp-pr-status[src] .badge')).toHaveText("PR #1912 · Approved");
+  // Only a web address makes it a link.
+  await page.evaluate(() => document.querySelector("ccp-pr-status[src]").setAttribute("href", "javascript:alert(1)"));
+  await expect(page.locator('ccp-pr-status[src] a')).toHaveCount(0);
+});

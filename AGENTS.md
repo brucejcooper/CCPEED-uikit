@@ -65,6 +65,7 @@ base-uri 'none'; form-action 'self'`. If the page sets
   resizes one outside a component that sizes it. The sprite is all
   of Lucide (about 2,500 icons; names at https://lucide.dev/icons), so there is
   always one: never draw an icon or paste SVG paths into a page.
+- Say a pull request's standing with `<ccp-pr-status standing="approved" number="58" href="…">` (draft, ready, feedback, approved, merged, closed; an icon, a word and a dot), the server rendering the `.badge[data-standing]` inside it; `src=` (a same-origin JSON address answering `{standing}`) keeps it true. Never draw one by hand.
 - Say a task's state in words: `<span class="badge" data-state="needs-input">Needs input</span>`.
   Where the word is not shown (a dot), keep it in `<span class="sr-only">`.
 - Render on the server. Every page must be usable with no script: forms post,
@@ -223,6 +224,7 @@ globals). Without script, each degrades to the native markup inside it.
 | `<ccp-copy>` | `copy.js` | `for` or `value` |
 | `<ccp-sortable-table>` | `sortable-table.js` | `th[data-sort]` |
 | `<ccp-time>` | `time.js` | relative time, local title |
+| `<ccp-pr-status>` | `pr-status.js` | a pull request's standing as a badge; `standing`, `number`, `href`; `src` (same-origin JSON `{standing}`) and `interval` keep it true; `ccp-pr-status-change` |
 | `<ccp-command>` | `command.js` | command palette in a `dialog.command`; Ctrl/Cmd+K (`shortcut`) |
 | `<ccp-combobox>` | `command.js` | an input that picks from a list |
 | `<ccp-calendar>` | `calendar.js` | `for` |
