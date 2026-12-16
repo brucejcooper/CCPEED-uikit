@@ -2,11 +2,15 @@
 
 ## Unreleased
 
-- Data table: facet filters. A `select[data-table-facet="n"]` inside
-  `<ccp-data-table>` keeps the rows whose column n has the chosen value (the
-  cell's `data-value`, else its text; a `data-value` of several words matches
-  any one of them; the empty option shows all). Facets combine with each other
-  and with the text filter, and reset the page.
+- Data table: column filters. A checkbox `input[data-table-facet="n"]` in a
+  `<ccp-menu popover>` inside `<ccp-data-table>` filters column n by its value
+  (the cell's `data-value`, else its text; a `data-value` of several words
+  matches any one of them). The script adds a filter button to that column's
+  header (and a toolbar button for a narrow, header-less table), and shows each
+  active value as a chip, `State: Done ×`, above the table, with Clear all.
+  Values of one column are alternatives; columns, and the text filter, combine.
+  A change returns to page 1. `ccp-data-table` is now `display: block` and a
+  size container.
 
 - Flat blocks bleed. A flat card, `.card-group`, the kanban stripes and the
   composer band anywhere in `.app-main` or `.app-aside` now run to the pane's

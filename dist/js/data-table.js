@@ -1,9 +1,14 @@
 // <ccp-data-table page-size="10"> around a table (it may also be inside a
 // <ccp-sortable-table> for sorting). It adds, from markup it finds inside:
 //   input[data-table-filter]         filter rows by their text
-//   select[data-table-facet="n"]    keep rows whose column n has the chosen value
-//                                   (a cell's data-value, else its text; a data-value
-//                                   of several words matches any one of them; "" = all)
+//   input[data-table-facet="n"]     in a <ccp-menu popover>: a checkbox (its value) that keeps
+//                                   rows whose column n has that value (a cell's data-value,
+//                                   else its text; a data-value of several words matches any
+//                                   one). Values of one column are alternatives, columns
+//                                   combine. The script adds a filter button to the column's
+//                                   header (and to the toolbar, for a narrow table with no
+//                                   header), and shows each active value as a removable chip
+//                                   in [data-table-chips] (made in the toolbar if absent).
 //   [data-table-pages]               page buttons (a nav.pagination), page-size rows a page
 //   [data-table-summary]             "1–10 of 42"
 //   input[data-select-all]           in the header: selects the visible rows
@@ -27,7 +32,8 @@ export class CcpDataTable extends HTMLElement {
     this.count = this.querySelector("[data-selected-count]");
     this.all = this.querySelector("input[data-select-all]");
     this.filterInput?.addEventListener("input", () => { this.page = 0; this.render(); });
-    this.facets = [...this.querySelectorAll("select[data-table-facet]")];
+    this.facets = [...this.querySelectorAll("input[data-table-facet]")];
+    this.facetUI();
     this.addEventListener("ccp-sort", () => this.render());
     this.addEventListener("change", (e) => {
       const t = e.target;
@@ -35,7 +41,7 @@ export class CcpDataTable extends HTMLElement {
         for (const cb of this.visibleRows().map((r) => r.querySelector("input[data-select-row]")).filter(Boolean)) cb.checked = t.checked;
         this.selection();
       } else if (t.matches("input[data-select-row]")) this.selection();
-      else if (t.matches("select[data-table-facet]")) { this.page = 0; this.render(); }
+      else if (t.matches("input[data-table-facet]")) { this.page = 0; this.render(); }
       else if (t.matches("input[data-column]")) this.column(Number(t.dataset.column), t.checked);
     });
     this.pages?.addEventListener("click", (e) => {
@@ -53,13 +59,15 @@ export class CcpDataTable extends HTMLElement {
   matches(row) {
     const q = this.filterInput?.value.trim().toLocaleLowerCase();
     if (q && !row.textContent.toLocaleLowerCase().includes(q)) return false;
-    return this.facets.every((f) => {
-      if (!f.value) return true;
-      const cell = row.cells[Number(f.dataset.tableFacet)];
+    const want = new Map();
+    for (const f of this.facets) if (f.checked) (want.get(f.dataset.tableFacet) ?? want.set(f.dataset.tableFacet, []).get(f.dataset.tableFacet)).push(f.value);
+    for (const [col, values] of want) {
+      const cell = row.cells[Number(col)];
       if (!cell) return false;
-      const v = cell.dataset.value ?? cell.textContent.trim();
-      return v === f.value || v.split(/\s+/).includes(f.value);
-    });
+      const words = (cell.dataset.value ?? cell.textContent.trim()).split(/\s+/);
+      if (!values.some((v) => words.includes(v) || words.join(" ") === v)) return false;
+    }
+    return true;
   }
   visibleRows() { return this.rows().filter((r) => !r.hidden); }
 
@@ -73,6 +81,66 @@ export class CcpDataTable extends HTMLElement {
     if (this.summary) this.summary.textContent = hits.length ? `${from + 1}–${to} of ${hits.length}` : "No rows match";
     if (this.pages) this.renderPages(pages);
     this.selection();
+    this.chips();
+  }
+
+  // The header's and toolbar's filter buttons, once.
+  facetUI() {
+    const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text) e.textContent = text; return e; };
+    const toolbar = this.querySelector(".data-table-toolbar");
+    this.chipBox = this.querySelector("[data-table-chips]");
+    this.cols = new Map();
+    for (const f of this.facets) {
+      const col = f.dataset.tableFacet, menu = f.closest("[popover]");
+      if (!menu || this.cols.has(col)) continue;
+      const th = this.table.tHead?.rows[0]?.cells[Number(col)];
+      const name = menu.querySelector(".menu-label")?.textContent.trim() || th?.textContent.trim() || `Column ${col}`;
+      this.cols.set(col, { name, buttons: [] });
+      const svg = () => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("width", "16"); s.setAttribute("height", "16"); s.setAttribute("fill", "none"); s.setAttribute("stroke", "currentColor"); s.setAttribute("stroke-width", "2"); s.setAttribute("stroke-linecap", "round"); s.setAttribute("stroke-linejoin", "round"); s.setAttribute("aria-hidden", "true"); const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", "M3 5h18l-7 8v6l-4 2v-8z"); s.append(p); return s; };
+      if (th) {
+        const b = el("button", { type: "button", popovertarget: menu.id, "data-variant": "ghost", "data-size": "icon-sm", class: "data-table-facet-button", "aria-label": `Filter ${name}` });
+        b.append(svg()); th.append(b); this.cols.get(col).buttons.push(b);
+      }
+      if (toolbar) {
+        const b = el("button", { type: "button", popovertarget: menu.id, "data-size": "sm", class: "data-table-facet-toggle" }, name);
+        b.prepend(svg()); toolbar.querySelector("[data-table-summary]") ? toolbar.insertBefore(b, toolbar.querySelector("[data-table-summary]")) : toolbar.append(b);
+        this.cols.get(col).buttons.push(b);
+      }
+    }
+    if (!this.chipBox && this.cols.size && toolbar) {
+      this.chipBox = el("div", { "data-table-chips": "", class: "data-table-chips", "aria-live": "polite" });
+      toolbar.after(this.chipBox);
+    }
+    this.chipBox?.addEventListener("click", (e) => {
+      if (e.target.closest("[data-table-clear]")) { for (const f of this.facets) f.checked = false; this.page = 0; this.render(); return; }
+      const c = e.target.closest("button[data-chip]");
+      if (c) { this.facets[Number(c.dataset.chip)].checked = false; this.page = 0; this.render(); this.chipBox.querySelector("button")?.focus(); }
+    });
+  }
+
+  chips() {
+    if (!this.chipBox) return;
+    const items = [];
+    this.facets.forEach((f, i) => {
+      if (!f.checked) return;
+      const col = this.cols.get(f.dataset.tableFacet);
+      const text = `${col?.name ?? ""}: ${f.closest("label")?.textContent.trim() || f.value}`;
+      const b = document.createElement("button");
+      b.type = "button"; b.dataset.chip = String(i); b.className = "badge"; b.setAttribute("data-variant", "secondary");
+      b.setAttribute("aria-label", `Remove filter ${text}`);
+      b.append(text + " ×");
+      items.push(b);
+    });
+    if (items.length) {
+      const c = document.createElement("button");
+      c.type = "button"; c.setAttribute("data-table-clear", ""); c.setAttribute("data-variant", "ghost"); c.setAttribute("data-size", "sm"); c.textContent = "Clear all";
+      items.push(c);
+    }
+    this.chipBox.replaceChildren(...items);
+    for (const [col, { buttons }] of this.cols) {
+      const on = this.facets.some((f) => f.checked && f.dataset.tableFacet === col);
+      for (const b of buttons) b.toggleAttribute("data-active", on);
+    }
   }
 
   renderPages(pages) {
