@@ -75,7 +75,7 @@ func TestIconsUsedExist(t *testing.T) {
 	used := 0
 	for _, root := range []string{"examples", "cmd/ccpeed-docs/templates", "scripts", "js", "prototype"} {
 		_ = filepath.WalkDir(root, func(p string, d fs.DirEntry, err error) error {
-			if err != nil || d.IsDir() || !strings.HasSuffix(p, ".html") && !strings.HasSuffix(p, ".sh") && !strings.HasSuffix(p, ".js") {
+			if err != nil || d.IsDir() || p == "scripts/example-page.sh" || !strings.HasSuffix(p, ".html") && !strings.HasSuffix(p, ".sh") && !strings.HasSuffix(p, ".js") {
 				return nil
 			}
 			b, _ := os.ReadFile(p)

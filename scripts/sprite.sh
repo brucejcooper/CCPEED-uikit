@@ -23,8 +23,8 @@ Glyphs derived from Feather: Copyright (c) 2013-present Cole Bemis, MIT licence.
 The full texts are in icons/LICENSE.
 -->
 NOTE
-  for f in icons/*.svg; do
-    n=$(basename "$f" .svg)
+  for n in $(printf '%s\n' icons/*.svg | sed 's#^icons/##; s#\.svg$##' | sort); do
+    f=icons/$n.svg
     printf '<symbol id="%s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">\n' "$n"
     sed '1d;$d' "$f"
     echo '</symbol>'
