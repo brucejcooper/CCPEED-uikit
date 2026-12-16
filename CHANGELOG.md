@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Fix: a sortable column's filter button no longer lands inside its sort
+  button. `<ccp-data-table>` upgrades before the `<ccp-sortable-table>` inside
+  it, so the filter button was already in the header when the sort button
+  swallowed the header's children: clicking the filter sorted the column, and
+  the header had a button inside a button (axe `nested-interactive`).
+  `<ccp-sortable-table>` now leaves buttons and links in the header beside the
+  sort button.
+
 - An icon set. `dist/icons.svg` is a sprite of all of Lucide (about 2,500 icons, ISC;
   `icons/lucide.svg` is the source, `scripts/sprite.sh` builds it, about 100 KB gzipped), used as
   `<svg class="icon" aria-hidden="true"><use href="…/icons.svg#check"/></svg>`;
