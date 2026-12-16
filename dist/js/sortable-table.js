@@ -15,8 +15,9 @@ export class CcpSortableTable extends HTMLElement {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "sort";
-      b.append(...th.childNodes);
-      th.append(b);
+      // Controls another module put in the header (a column filter button) stay beside the sort button, not inside it.
+      b.append(...[...th.childNodes].filter((n) => !(n instanceof Element && n.matches("button, a[href], [popovertarget]"))));
+      th.prepend(b);
       if (!th.hasAttribute("aria-sort")) th.setAttribute("aria-sort", "none");
       b.addEventListener("click", () => this.sort(th));
     }

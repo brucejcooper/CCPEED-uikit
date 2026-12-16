@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Fix: a sortable column's filter button no longer lands inside its sort
+  button. `<ccp-data-table>` upgrades before the `<ccp-sortable-table>` inside
+  it, so the filter button was already in the header when the sort button
+  swallowed the header's children: clicking the filter sorted the column, and
+  the header had a button inside a button (axe `nested-interactive`).
+  `<ccp-sortable-table>` now leaves buttons and links in the header beside the
+  sort button.
+
 - Data table: column filters. A checkbox `input[data-table-facet="n"]` in a
   `<ccp-menu popover>` inside `<ccp-data-table>` filters column n by its value
   (the cell's `data-value`, else its text; a `data-value` of several words
