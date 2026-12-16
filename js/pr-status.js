@@ -5,7 +5,7 @@
 //   <ccp-pr-status standing="approved" number="58" href="https://forge/o/r/pulls/58"
 //                  src="/api/v1/pulls/status?repository=o/r&number=58"></ccp-pr-status>
 //
-// standing: draft | ready | feedback | approved | merged | closed.
+// standing: draft | ready | feedback | conflicts | approved | merged | closed.
 // number:   shown as "PR #58 · Approved"; without it, just "Approved".
 // href:     makes the badge a link (to the forge, in a tab of its own).
 // src:      a same-origin address that answers {"standing": "...", "number"?,
@@ -27,6 +27,7 @@ export const standings = {
   draft: { word: "Draft", hint: "still being worked on", icon: "git-pull-request-draft" },
   ready: { word: "Ready", hint: "ready to be looked at", icon: "git-pull-request" },
   feedback: { word: "Has feedback", hint: "changes were asked for, or something was said, since the last push", icon: "message-square" },
+  conflicts: { word: "Conflicts", hint: "can't be merged: it conflicts with its base branch", icon: "git-merge-conflict" },
   approved: { word: "Approved", hint: "its newest commit is approved", icon: "check" },
   merged: { word: "Merged", hint: "merged", icon: "git-merge" },
   closed: { word: "Closed", hint: "closed without merging", icon: "git-pull-request-closed" },

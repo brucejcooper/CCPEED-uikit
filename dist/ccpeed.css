@@ -1752,6 +1752,10 @@
     --tone: var(--warning);
   }
 
+  .badge[data-standing="conflicts"] {
+    --tone: var(--destructive);
+  }
+
   .badge[data-standing="approved"] {
     --tone: var(--success);
   }

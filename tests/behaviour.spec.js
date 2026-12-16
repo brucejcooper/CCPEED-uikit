@@ -254,8 +254,9 @@ test("stream: appends, streams a message, replaces it, replays after a cut", asy
 test("pr-status: shows each standing as a word and an icon; src keeps it true", async ({ page }) => {
   await open(page, "examples/pr-status/standings.html");
   const badges = page.locator("ccp-pr-status:not([variant]) .badge");
-  await expect(badges).toHaveCount(7);
+  await expect(badges).toHaveCount(8);
   await expect(page.locator('ccp-pr-status:not([variant])[standing=feedback] .badge')).toHaveText("PR #1914 · Has feedback");
+  await expect(page.locator('ccp-pr-status:not([variant])[standing=conflicts] .badge')).toHaveText("PR #1918 · Conflicts");
   await expect(page.locator('ccp-pr-status:not([variant])[standing=closed] .badge svg.icon use')).toHaveAttribute("href", /\/dist\/icons\.svg#git-pull-request-closed$/); // the sprite beside the kit's js, whatever the stylesheet is called
   // A read of src changes it, fires the event, and a failed read leaves it as it was.
   let ok = true;
