@@ -88,7 +88,7 @@ needs script, and the JS budget.
 | `tokens/` | DTCG tokens (light, dark, resolver): the source of every colour, radius, duration and size |
 | `css/` | the CSS in layers: reset, tokens, base, layout, components, utilities |
 | `js/` | the modules (ESM, one per element or group of elements) and `ccpeed.js`, which imports them all (for trying the kit out, not for apps) |
-| `icons/` | the icon set (Lucide, ISC), one SVG per icon; `scripts/sprite.sh` builds `dist/icons.svg` from it |
+| `icons/` | the icon set: all of Lucide (ISC) as one file; `scripts/sprite.sh` builds `dist/icons.svg` from it |
 | `dist/` | the build, committed: `ccpeed.css`, `ccpeed.min.css`, `icons.svg`, `js/`, `tokens.json`, `custom-elements.json` |
 | `examples/` | one page per component; `examples/aae/` the agents' page mocked up, with screenshots |
 | `cmd/` | `ccpeed-tokens` (tokens to CSS), `ccpeed-docs` (the site and `llms.txt`), `ccpeed-serve` (the strict-CSP server the tests use) |

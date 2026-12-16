@@ -59,11 +59,12 @@ base-uri 'none'; form-action 'self'`. If the page sets
   `popover`, `<select>`, `<input type=checkbox role=switch>`, `<time datetime>`.
 - Open and close dialogs, sheets, menus and the drawer with invoker commands:
   `<button commandfor="id" command="show-modal|close|toggle-popover">`.
-- Use the kit's icons (Lucide, `dist/icons.svg`, listed in `examples/icon/icons.html`):
+- Use the kit's icons (all of Lucide, `dist/icons.svg`; the ones the kit itself uses are in `examples/icon/icons.html`):
   `<svg class="icon" aria-hidden="true"><use href="/ui/0.7.3/icons.svg#check"/></svg>`.
   Give every icon-only button and link a name (`aria-label`). `data-size="sm|lg"`
-  resizes one outside a component that sizes it. If the icon you need is not in
-  the sprite, add it to `icons/` (see `icons/README.md`); never paste SVG paths into a page.
+  resizes one outside a component that sizes it. The sprite is all
+  of Lucide (about 2,500 icons; names at https://lucide.dev/icons), so there is
+  always one: never draw an icon or paste SVG paths into a page.
 - Say a task's state in words: `<span class="badge" data-state="needs-input">Needs input</span>`.
   Where the word is not shown (a dot), keep it in `<span class="sr-only">`.
 - Render on the server. Every page must be usable with no script: forms post,

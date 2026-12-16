@@ -1,5 +1,6 @@
 /*
- * Icons: the kit's set is Lucide, in dist/icons.svg (one <symbol> per icon).
+ * Icons: the kit's set is all of Lucide, in dist/icons.svg (one <symbol> per icon;
+ * names at https://lucide.dev/icons).
  *   <svg class="icon" aria-hidden="true"><use href="/ui/0.7.3/icons.svg#check"/></svg>
  * It takes the text colour and is 1em-ish (1rem); components that place an
  * icon (button, badge, alert, item, input group) set its size themselves.

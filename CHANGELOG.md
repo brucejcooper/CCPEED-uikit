@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- An icon set. `dist/icons.svg` is a sprite of 60 Lucide icons (ISC; `icons/`
-  holds the sources, `scripts/sprite.sh` builds it), used as
+- An icon set. `dist/icons.svg` is a sprite of all of Lucide (about 2,500 icons, ISC;
+  `icons/lucide.svg` is the source, `scripts/sprite.sh` builds it, about 100 KB gzipped), used as
   `<svg class="icon" aria-hidden="true"><use href="…/icons.svg#check"/></svg>`;
   `.icon` takes the text colour, `data-size="sm|lg"` resizes it. The examples,
   mockups and docs templates now use it instead of inline paths, so their
