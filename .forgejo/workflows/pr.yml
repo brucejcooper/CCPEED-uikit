@@ -26,6 +26,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
+          # An agent's pull request is from a fork, which the action refuses
+          # here unless told. What it warns of isn't so: the forge gives a
+          # fork's job a token that only reads, and there are no secrets.
+          allow-unsafe-pr-checkout: true
       # The log has an end: the forge holds a job's log in memory.
       - shell: bash
         run: nix flake check --keep-going --print-build-logs 2>&1 | head -n 50000 | head -c 2000000
