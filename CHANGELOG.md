@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- `.avatar`: `data-size="xs"` (1.25rem, for a line of text), `data-shape="free"`
+  (a picture that carries its own shape is not cropped round and has no tile
+  behind it), and `.avatar-who` (a picture beside its name). AGENTS.md now allows
+  a small avatar beside the author's name in a thread's message header (bubbles
+  and right-aligned messages stay forbidden): Bruce, 2026-12-21, for AAE's
+  record of who did what.
+
 - `<ccp-pr-status standing="conflicts">`: a pull request that can't be merged
   because it conflicts with its base ("Conflicts", the git-merge-conflict icon,
   a destructive dot), so it doesn't look ready. Server-decided, like the rest.

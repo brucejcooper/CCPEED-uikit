@@ -103,8 +103,12 @@ base-uri 'none'; form-action 'self'`. If the page sets
   border wider than 1px in the built CSS.
 - No tinted surfaces (a pale wash of a colour over a card or callout), and no
   warm hue (beige, cream, peach, orange, terracotta) anywhere.
-- No avatars, chat bubbles, or right-aligned messages in a thread; no "The
-  agent asks" framing.
+- No chat bubbles, or right-aligned messages in a thread; no "The agent asks"
+  framing. A small `.avatar` (`data-size` `xs` or `sm`) may stand beside the
+  author's or actor's name in a message's header line, to say who wrote it:
+  never in place of the name, and never to the side of a bubble. (Bruce,
+  2026-12-21, for AAE's record: this replaces "no avatars in a thread", which
+  conflicted with his ask that every record entry show who wrote it.)
 - No inline SVG for an icon, and no icon font or other icon library: use the sprite.
 - No CDN, web font service, framework, shadow DOM, or Tailwind.
 - No ARIA `role="menu"` on the popover menu: it holds plain buttons and links
@@ -158,7 +162,7 @@ base-uri 'none'; form-action 'self'`. If the page sets
 - Alerts and banners: `data-variant` = `info`, `success`, `warning`, `destructive`.
 - Tabs: `.tabs` (links, `aria-current`), `data-variant="line"`; `.segmented`
   (a radio group).
-- Avatars: `data-size` = `sm`, (md), `lg`, `xl`; `data-shape="square"`;
+- Avatars: `data-size` = `xs`, `sm`, (md), `lg`, `xl`; `data-shape="square"` or `"free"` (the picture carries its own shape); `.avatar-who` puts a name beside one;
   `data-status` = `online`, `away`, `busy`, `offline`; `.avatar-group`.
 - Counts and dots: `.badge[data-count]`, `.dot[data-state|data-variant]`.
 - Sheets: `data-side` = `top`, `right`, `bottom`, `left`; `.drawer-handle`.

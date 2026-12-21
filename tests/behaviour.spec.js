@@ -303,3 +303,16 @@ test("pr-status chip: icon, title, number and standing in one link; the title co
   await expect(chip).toContainText("A title from the server");
   await expect(chip.locator(".badge")).toHaveText("Merged");
 });
+
+test("avatar: xs and free sizes, a picture beside its name", async ({ page }) => {
+  await open(page, "examples/avatar/avatar.html");
+  const got = await page.evaluate(() => {
+    const who = document.createElement("span");
+    who.className = "avatar-who";
+    who.innerHTML = '<span class="avatar" data-size="xs" data-shape="free"><img alt="" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3C/svg%3E"></span> Reviewer';
+    document.body.append(who);
+    const a = who.querySelector(".avatar"), c = getComputedStyle(a);
+    return { w: a.getBoundingClientRect().width, h: a.getBoundingClientRect().height, radius: c.borderTopLeftRadius, bg: c.backgroundColor, fit: getComputedStyle(a.querySelector("img")).objectFit, flex: getComputedStyle(who).display, text: who.textContent.trim() };
+  });
+  expect(got).toEqual({ w: 20, h: 20, radius: "0px", bg: "rgba(0, 0, 0, 0)", fit: "contain", flex: "inline-flex", text: "Reviewer" });
+});
