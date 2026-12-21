@@ -34,10 +34,12 @@ for (const url of ["examples/shell/app.html", "examples/shell/inspector.html"]) 
     // the pane runs to the bottom edge.
     const aside = page.locator(".app-aside");
     if (await aside.count() && page.viewportSize().width >= 1280) {
-      const vh = page.viewportSize().height;
+      // (An example may have something above the shell: measure from the shell's top.)
+      const shell = await box(page.locator(".app"));
       const a = await box(aside);
-      expect(a.y + a.height).toBe(vh);
-      expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBe(0);
+      expect(shell.height).toBe(page.viewportSize().height);
+      expect(a.y + a.height).toBe(shell.y + shell.height);
+      expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBe(shell.y);
       const main = page.locator(".app-main");
       const top = await main.evaluate((m) => { m.scrollTop = m.scrollHeight; return m.scrollTop; });
       expect(top).toBeGreaterThan(500);
@@ -51,7 +53,7 @@ for (const url of ["examples/shell/app.html", "examples/shell/inspector.html"]) 
       expect(await nav.evaluate((e) => { e.scrollTop = e.scrollHeight; return e.scrollTop; })).toBeGreaterThan(0);
       expect(await box(nav)).toEqual(n);
       // The pane scrolls on its own too.
-      await aside.evaluate((e) => e.insertAdjacentHTML("beforeend", "<p style='height:2000px'>Tall</p>"));
+      await aside.evaluate((e) => e.insertAdjacentHTML("beforeend", "<p>Tall</p>".repeat(120)));
       expect(await aside.evaluate((e) => { e.scrollTop = 500; return e.scrollTop; })).toBeGreaterThan(0);
       expect(await box(aside)).toEqual(a);
       return;
