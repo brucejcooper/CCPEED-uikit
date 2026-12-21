@@ -1,6 +1,11 @@
 /*
  * Avatar: an image, or initials when there is none (or it fails: put the
  * initials in the element and the <img> over them). Sizes sm, (md), lg, xl.
+ * A picture that carries its own shape (a hexagon, a star: an actor of AAE) is
+ * data-shape="free": not cropped round, no tile behind it. data-size="xs" is
+ * 1.25rem, for a line of text. Beside a name: .avatar-who around both; the name
+ * stays as text, the picture never replaces it.
+ *   <span class="avatar-who"><span class="avatar" data-size="xs" data-shape="free"><img src="…" alt=""></span> Reviewer</span>
  * A status dot with data-status=online|busy|away|offline (say it in words
  * too: the alt text or an sr-only span). A group overlaps them.
  *   <span class="avatar"><img src="…" alt="Bruce Cooper"></span>
@@ -20,6 +25,10 @@
 .avatar[data-size="lg"] { --size: 2.5rem; }
 .avatar[data-size="xl"] { --size: 4rem; }
 .avatar[data-shape="square"] { border-radius: var(--radius-md); }
+.avatar[data-size="xs"] { --size: 1.25rem; }
+.avatar[data-shape="free"] { border-radius: 0; background: none; }
+.avatar[data-shape="free"] > img { object-fit: contain; }
+.avatar-who { display: inline-flex; align-items: center; gap: 0.3rem; vertical-align: middle; max-width: 100%; }
 .avatar[data-status]::after {
   content: ""; position: absolute; inset-inline-end: 0; inset-block-end: 0;
   width: max(0.5rem, calc(var(--size) * 0.28)); height: max(0.5rem, calc(var(--size) * 0.28));

@@ -3876,6 +3876,27 @@
     border-radius: var(--radius-md);
   }
 
+  .avatar[data-size="xs"] {
+    --size: 1.25rem;
+  }
+
+  .avatar[data-shape="free"] {
+    background: none;
+    border-radius: 0;
+  }
+
+  .avatar[data-shape="free"] > img {
+    object-fit: contain;
+  }
+
+  .avatar-who {
+    vertical-align: middle;
+    align-items: center;
+    gap: .3rem;
+    max-width: 100%;
+    display: inline-flex;
+  }
+
   .avatar[data-status]:after {
     content: "";
     width: max(.5rem, calc(var(--size) * .28));
