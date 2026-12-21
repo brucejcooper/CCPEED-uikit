@@ -1047,7 +1047,6 @@
 
     .app:has( > .app-aside) > .app-main {
       overscroll-behavior: contain;
-      --rv-top: 0px;
       min-height: 0;
       overflow-y: auto;
     }

@@ -157,7 +157,7 @@ ccp-shortcuts { display: contents; }
    * pane (not at the window's edge, beside the pane's own).
    */
   .app:has(> .app-aside) { height: 100dvh; min-height: 0; overflow: hidden; }
-  .app:has(> .app-aside) > .app-main { min-height: 0; overflow-y: auto; overscroll-behavior: contain; --rv-top: 0px; }
+  .app:has(> .app-aside) > .app-main { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   .app-aside {
     border-top: 0; border-inline-start: 1px solid var(--border);
     min-height: 0; overflow-y: auto; overscroll-behavior: contain;

@@ -42,10 +42,18 @@ for (const url of ["examples/shell/app.html", "examples/shell/inspector.html"]) 
       const top = await main.evaluate((m) => { m.scrollTop = m.scrollHeight; return m.scrollTop; });
       expect(top).toBeGreaterThan(500);
       expect(await box(aside)).toEqual(a);
-      expect(await box(header)).toEqual({ ...(await box(header)), y: 0 });
+      expect((await box(header)).y).toBe(0);
       // main's scrollbar is its own right edge, beside the pane, not the window's.
       const m = await main.evaluate((e) => e.getBoundingClientRect().right);
       expect(m).toBeCloseTo(a.x, 0);
+      // The sidebar scrolls its own list, and nothing else moves.
+      const n = await box(nav);
+      expect(await nav.evaluate((e) => { e.scrollTop = e.scrollHeight; return e.scrollTop; })).toBeGreaterThan(0);
+      expect(await box(nav)).toEqual(n);
+      // The pane scrolls on its own too.
+      await aside.evaluate((e) => e.insertAdjacentHTML("beforeend", "<p style='height:2000px'>Tall</p>"));
+      expect(await aside.evaluate((e) => { e.scrollTop = 500; return e.scrollTop; })).toBeGreaterThan(0);
+      expect(await box(aside)).toEqual(a);
       return;
     }
     // Past whatever the page puts above the shell, then compare at the bottom.
@@ -63,3 +71,14 @@ for (const url of ["examples/shell/app.html", "examples/shell/inspector.html"]) 
     expect(await box(nav)).toEqual(before.nav);
   });
 }
+
+// A stream beside a detail pane scrolls in main (not the window), and still
+// opens pinned to the latest message.
+test("shell: a <ccp-stream> in a locked shell opens pinned to the bottom", async ({ page }, info) => {
+  test.skip(isPhone(info), "the pane is beside main from 80rem");
+  await page.setViewportSize({ width: 1440, height: 500 });
+  await open(page, "examples/aae/task.html");
+  const main = page.locator(".app-main");
+  await expect.poll(() => main.evaluate((m) => m.scrollHeight - m.clientHeight - m.scrollTop)).toBeLessThan(4);
+  expect(await main.evaluate((m) => m.scrollTop)).toBeGreaterThan(0);
+});
