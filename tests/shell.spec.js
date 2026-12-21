@@ -44,7 +44,7 @@ for (const url of ["examples/shell/app.html", "examples/shell/inspector.html"]) 
       const top = await main.evaluate((m) => { m.scrollTop = m.scrollHeight; return m.scrollTop; });
       expect(top).toBeGreaterThan(500);
       expect(await box(aside)).toEqual(a);
-      expect((await box(header)).y).toBe(0);
+      expect((await box(header)).y).toBe(shell.y);
       // main's scrollbar is its own right edge, beside the pane, not the window's.
       const m = await main.evaluate((e) => e.getBoundingClientRect().right);
       expect(m).toBeCloseTo(a.x, 0);
