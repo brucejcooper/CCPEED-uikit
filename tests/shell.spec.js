@@ -29,6 +29,25 @@ for (const url of ["examples/shell/app.html", "examples/shell/inspector.html"]) 
       await expect.poll(async () => (await box(header)).y).toBe(0);
       return;
     }
+    // With a detail pane (wide enough for it) the shell is locked to the screen:
+    // main, the pane and the sidebar scroll apart, the window never does, and
+    // the pane runs to the bottom edge.
+    const aside = page.locator(".app-aside");
+    if (await aside.count() && page.viewportSize().width >= 1280) {
+      const vh = page.viewportSize().height;
+      const a = await box(aside);
+      expect(a.y + a.height).toBe(vh);
+      expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBe(0);
+      const main = page.locator(".app-main");
+      const top = await main.evaluate((m) => { m.scrollTop = m.scrollHeight; return m.scrollTop; });
+      expect(top).toBeGreaterThan(500);
+      expect(await box(aside)).toEqual(a);
+      expect(await box(header)).toEqual({ ...(await box(header)), y: 0 });
+      // main's scrollbar is its own right edge, beside the pane, not the window's.
+      const m = await main.evaluate((e) => e.getBoundingClientRect().right);
+      expect(m).toBeCloseTo(a.x, 0);
+      return;
+    }
     // Past whatever the page puts above the shell, then compare at the bottom.
     await page.evaluate(() => window.scrollTo(0, 200));
     const before = { header: await box(header), nav: await box(nav) };
@@ -42,14 +61,5 @@ for (const url of ["examples/shell/app.html", "examples/shell/inspector.html"]) 
     const scrolled = await nav.evaluate((n) => { n.scrollTop = n.scrollHeight; return n.scrollTop; });
     expect(scrolled).toBeGreaterThan(0);
     expect(await box(nav)).toEqual(before.nav);
-    // The inspector (wide enough for it) stays in place too.
-    const aside = page.locator(".app-aside");
-    if (await aside.count() && (await aside.evaluate((a) => getComputedStyle(a).position)) === "sticky") {
-      const a = await box(aside);
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-      expect(await box(aside)).toEqual(a);
-      expect(a.y).toBeCloseTo(before.header.height, 0);
-    }
   });
 }
