@@ -58,16 +58,17 @@ export class CcpStream extends HTMLElement {
       this.append(this.jump);
     }
 
-    this.scroller = this.getAttribute("scroller") === "self" ? this : document.scrollingElement;
-    this.scrollTarget = this.scroller === document.scrollingElement ? window : this;
-    this.onScroll = () => {
+    this.onScroll = (e) => {
+      // Scroll events don't bubble: this listens in the capture phase on the
+      // document, and answers only the scroller that is in use now.
+      if (e.target !== this.scroller && !(e.target === document && this.scroller === document.scrollingElement)) return;
       // Scroll events land a frame late, after more text may have grown the
       // thread: only a scroll above where we pinned it unsticks.
       if (this.stuck && this.scroller.scrollTop >= this.pinned - 2) return;
       this.stuck = this.near();
       if (this.stuck) { this.unseen = 0; this.jump.hidden = true; }
     };
-    this.scrollTarget.addEventListener("scroll", this.onScroll, { passive: true });
+    document.addEventListener("scroll", this.onScroll, { capture: true, passive: true });
 
     this.onVisibility = () => {
       if (document.visibilityState === "visible") this.reconnect("visible");
@@ -85,7 +86,7 @@ export class CcpStream extends HTMLElement {
 
   disconnectedCallback() {
     this.pause();
-    this.scrollTarget.removeEventListener("scroll", this.onScroll);
+    document.removeEventListener("scroll", this.onScroll, { capture: true });
     document.removeEventListener("visibilitychange", this.onVisibility);
     window.removeEventListener("pageshow", this.onPageShow);
     window.removeEventListener("online", this.onOnline);
@@ -95,6 +96,17 @@ export class CcpStream extends HTMLElement {
   get heartbeat() { return Number(this.getAttribute("heartbeat")) || 15000; }
 
   setState(s) { this.dataset.state = s; }
+
+  // The element that scrolls it, found again each time: itself (scroller="self"),
+  // else the nearest ancestor that scrolls (the shell's main beside a detail
+  // pane, from 80rem; the phone's), else the document.
+  get scroller() {
+    if (this.getAttribute("scroller") === "self") return this;
+    for (let e = this.parentElement; e && e !== document.body; e = e.parentElement) {
+      if (/auto|scroll/.test(getComputedStyle(e).overflowY)) return e;
+    }
+    return document.scrollingElement;
+  }
 
   near() { const s = this.scroller; return s.scrollHeight - s.scrollTop - s.clientHeight < 64; }
   pin() { const s = this.scroller; s.scrollTop = s.scrollHeight; this.pinned = s.scrollTop; }

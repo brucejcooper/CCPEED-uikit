@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Shell: with a detail pane (`.app-aside`, from 80rem) the shell is locked to the
+  screen. The sidebar, `.app-main` and the pane each scroll on their own, and the
+  pane runs to the bottom edge (it was only as tall as its content). Main's
+  scrollbar is now at its own right edge, beside the pane, instead of the
+  window's, where it sat next to the pane's own. Below 80rem, or with no pane,
+  nothing changes: the document scrolls.
+  `<ccp-stream>` now finds its scroller each time (itself with `scroller="self"`,
+  else the nearest scrolling ancestor, else the document), so it still pins to
+  the latest message when main is the scroller.
+
 - `.avatar`: `data-size="xs"` (1.25rem, for a line of text), `data-shape="free"`
   (a picture that carries its own shape is not cropped round and has no tile
   behind it), and `.avatar-who` (a picture beside its name). AGENTS.md now allows

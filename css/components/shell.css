@@ -1,7 +1,8 @@
 /*
  * The app shell. It is the one thing that switches on the viewport;
  * everything else switches on its container. Breakpoints: the sidebar
- * from 64rem, the detail pane from 80rem. In the components layer so its
+ * from 64rem, the detail pane from 80rem (where the shell, with a pane, is
+ * locked to the screen and its three columns scroll apart). In the components layer so its
  * rules beat the classless button and link styles inside it.
  */
 /* ---- the app shell -------------------------------------------------------- */
@@ -146,16 +147,22 @@ ccp-shortcuts { display: contents; }
 @media (width >= 80rem) {
   .app:has(> .app-aside) {
     grid-template-columns: var(--sidebar-width) minmax(0, 1fr) 22rem;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
     grid-template-areas: "nav header header" "nav main aside";
   }
+  /*
+   * With a detail pane the shell is locked to the screen: the sidebar, the
+   * content and the pane each scroll on their own, and the pane runs to the
+   * bottom edge. The content's scrollbar is then the one between it and the
+   * pane (not at the window's edge, beside the pane's own).
+   */
+  .app:has(> .app-aside) { height: 100dvh; min-height: 0; overflow: hidden; }
+  .app:has(> .app-aside) > .app-main { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
   .app-aside {
     border-top: 0; border-inline-start: 1px solid var(--border);
-    position: sticky; top: 3.5rem; align-self: start;
-    max-height: calc(100dvh - 3.5rem); overflow-y: auto;
+    min-height: 0; overflow-y: auto; overscroll-behavior: contain;
   }
 }
-
 
 /* Nested groups in the nav: a <details> whose summary looks like a link. */
 .app-nav details > summary { display: flex; align-items: center; gap: 0.5rem; padding: 0.375rem 0.5rem; min-height: 2rem; border-radius: var(--radius-md); font-size: var(--text-sm); cursor: pointer; list-style: none; }

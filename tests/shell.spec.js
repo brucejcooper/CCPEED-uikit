@@ -29,6 +29,35 @@ for (const url of ["examples/shell/app.html", "examples/shell/inspector.html"]) 
       await expect.poll(async () => (await box(header)).y).toBe(0);
       return;
     }
+    // With a detail pane (wide enough for it) the shell is locked to the screen:
+    // main, the pane and the sidebar scroll apart, the window never does, and
+    // the pane runs to the bottom edge.
+    const aside = page.locator(".app-aside");
+    if (await aside.count() && page.viewportSize().width >= 1280) {
+      // (An example may have something above the shell: measure from the shell's top.)
+      const shell = await box(page.locator(".app"));
+      const a = await box(aside);
+      expect(shell.height).toBe(page.viewportSize().height);
+      expect(a.y + a.height).toBe(shell.y + shell.height);
+      expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBe(shell.y);
+      const main = page.locator(".app-main");
+      const top = await main.evaluate((m) => { m.scrollTop = m.scrollHeight; return m.scrollTop; });
+      expect(top).toBeGreaterThan(500);
+      expect(await box(aside)).toEqual(a);
+      expect((await box(header)).y).toBe(shell.y);
+      // main's scrollbar is its own right edge, beside the pane, not the window's.
+      const m = await main.evaluate((e) => e.getBoundingClientRect().right);
+      expect(m).toBeCloseTo(a.x, 0);
+      // The sidebar scrolls its own list, and nothing else moves.
+      const n = await box(nav);
+      expect(await nav.evaluate((e) => { e.scrollTop = e.scrollHeight; return e.scrollTop; })).toBeGreaterThan(0);
+      expect(await box(nav)).toEqual(n);
+      // The pane scrolls on its own too.
+      await aside.evaluate((e) => e.insertAdjacentHTML("beforeend", "<p>Tall</p>".repeat(120)));
+      expect(await aside.evaluate((e) => { e.scrollTop = 500; return e.scrollTop; })).toBeGreaterThan(0);
+      expect(await box(aside)).toEqual(a);
+      return;
+    }
     // Past whatever the page puts above the shell, then compare at the bottom.
     await page.evaluate(() => window.scrollTo(0, 200));
     const before = { header: await box(header), nav: await box(nav) };
@@ -42,14 +71,16 @@ for (const url of ["examples/shell/app.html", "examples/shell/inspector.html"]) 
     const scrolled = await nav.evaluate((n) => { n.scrollTop = n.scrollHeight; return n.scrollTop; });
     expect(scrolled).toBeGreaterThan(0);
     expect(await box(nav)).toEqual(before.nav);
-    // The inspector (wide enough for it) stays in place too.
-    const aside = page.locator(".app-aside");
-    if (await aside.count() && (await aside.evaluate((a) => getComputedStyle(a).position)) === "sticky") {
-      const a = await box(aside);
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-      expect(await box(aside)).toEqual(a);
-      expect(a.y).toBeCloseTo(before.header.height, 0);
-    }
   });
 }
+
+// A stream beside a detail pane scrolls in main (not the window), and still
+// opens pinned to the latest message.
+test("shell: a <ccp-stream> in a locked shell opens pinned to the bottom", async ({ page }, info) => {
+  test.skip(isPhone(info), "the pane is beside main from 80rem");
+  await page.setViewportSize({ width: 1440, height: 500 });
+  await open(page, "examples/aae/task.html");
+  const main = page.locator(".app-main");
+  await expect.poll(() => main.evaluate((m) => m.scrollHeight - m.clientHeight - m.scrollTop)).toBeLessThan(4);
+  expect(await main.evaluate((m) => m.scrollTop)).toBeGreaterThan(0);
+});

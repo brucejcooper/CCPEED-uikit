@@ -1037,18 +1037,25 @@
   @media (width >= 80rem) {
     .app:has( > .app-aside) {
       grid-template-columns: var(--sidebar-width) minmax(0, 1fr) 22rem;
-      grid-template-rows: auto 1fr;
+      grid-template-rows: auto minmax(0, 1fr);
       grid-template-areas: "nav header header"
                            "nav main aside";
+      height: 100dvh;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .app:has( > .app-aside) > .app-main {
+      overscroll-behavior: contain;
+      min-height: 0;
+      overflow-y: auto;
     }
 
     .app-aside {
       border-top: 0;
       border-inline-start: 1px solid var(--border);
-      align-self: start;
-      max-height: calc(100dvh - 3.5rem);
-      position: sticky;
-      top: 3.5rem;
+      overscroll-behavior: contain;
+      min-height: 0;
       overflow-y: auto;
     }
   }
