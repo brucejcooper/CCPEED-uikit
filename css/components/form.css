@@ -130,8 +130,9 @@
 .input-group > .addon {
   display: inline-flex; align-items: center; gap: 0.375rem; padding: 0 0.75rem; flex-shrink: 0;
   border: 1px solid var(--input); background: var(--muted); color: var(--muted-foreground);
-  font-size: var(--text-sm); white-space: nowrap; border-radius: var(--radius-md);
+  font-size: var(--text-sm); white-space: nowrap;
 }
+:where(.input-group > .addon) { border-radius: var(--radius-md); } /* low specificity: the group's square joins above win */
 .input-group > .addon > svg { width: 1rem; height: 1rem; }
 .input-group > :is(input, select, textarea) { flex: 1; min-width: 0; }
 /* An icon inside the field: <span class="input-icon"><svg…/><input …></span> */

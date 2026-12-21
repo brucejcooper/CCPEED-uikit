@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `.input-group > .addon`: its own rounded corners no longer override the group's, so
+  the corners beside the field are square (the outer ones stay round).
+
 - Shell: with a detail pane (`.app-aside`, from 80rem) the shell is locked to the
   screen. The sidebar, `.app-main` and the pane each scroll on their own, and the
   pane runs to the bottom edge (it was only as tall as its content). Main's

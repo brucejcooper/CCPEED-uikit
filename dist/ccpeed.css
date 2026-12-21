@@ -1468,12 +1468,15 @@
     color: var(--muted-foreground);
     font-size: var(--text-sm);
     white-space: nowrap;
-    border-radius: var(--radius-md);
     flex-shrink: 0;
     align-items: center;
     gap: .375rem;
     padding: 0 .75rem;
     display: inline-flex;
+  }
+
+  :where(.input-group > .addon) {
+    border-radius: var(--radius-md);
   }
 
   .input-group > .addon > svg {
