@@ -1,8 +1,9 @@
 /*
  * The fan (js/fan.js): a .menu popover placed with its current choice over the
  * button that opened it, each choice its own pill. The same anchor positioning
- * as the menu, but by anchor() rather than position-area, and near an edge the
- * element shifts it (--fan-dx, --fan-dy) instead of flipping it. Until the
+ * as the menu, but by anchor() rather than position-area. The element then
+ * measures it and moves it (--fan-dx, --fan-dy) over the button where the
+ * anchoring is out, and back from an edge instead of flipping it. Until the
  * element is defined it is the ordinary menu.
  *   <ccp-fan popover id="p" class="menu">…buttons, aria-current on one…</ccp-fan>
  */

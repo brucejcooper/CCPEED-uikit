@@ -59,6 +59,20 @@ test("fan: over its button in a long column scrolled far", async ({ page }, info
   expect(Math.abs(middle(current)[1] - middle(at)[1])).toBeLessThan(2);
 });
 
+// The board's tag stack: the button's parent is moved by CSS, which Firefox's
+// anchoring does not see.
+test("fan: over its button where a parent is moved by CSS", async ({ page }, info) => {
+  await open(page, page_);
+  await page.locator("#open-row-2").evaluate((b) => {
+    b.scrollIntoView({ block: "center" });
+    b.parentElement.style.setProperty("translate", "12px 16px");
+  });
+  const { current, at } = await opened(page, info, "row-2");
+  const [cx, cy] = middle(current), [ax, ay] = middle(at);
+  expect(Math.abs(cy - ay)).toBeLessThan(2);
+  if (!isPhone(info)) expect(Math.abs(cx - ax)).toBeLessThan(2);
+});
+
 test("fan: over its button on a page that is scrolled", async ({ page }, info) => {
   await open(page, page_);
   await page.evaluate(() => { document.body.style.setProperty("padding-block", "1200px"); });
