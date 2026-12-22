@@ -4,6 +4,51 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "js/fan.js",
+      "description": "One choice from an ordered list, the current one over the button that opened it. Imports menu.js and roving.js.",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CcpFan",
+          "tagName": "ccp-fan",
+          "customElement": true,
+          "superclass": {
+            "name": "CcpMenu",
+            "module": "js/menu.js"
+          },
+          "description": "A menu (<ccp-fan popover id class=\"menu\">), opened by its popovertarget button, placed with its aria-current=\"true\" choice over that button and the others spread out from it, in order. Near an edge it shifts to stay whole; taller than the screen it scrolls. The current choice is focused on open; ↑/↓, Home, End. Choosing another fires ccp-choose and closes; the current one only closes. Without script it is an ordinary menu.",
+          "events": [
+            {
+              "name": "ccp-choose",
+              "type": {
+                "text": "CustomEvent<{value: string}>"
+              },
+              "description": "A choice other than the current one was made: its button's value."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CcpFan",
+          "declaration": {
+            "name": "CcpFan",
+            "module": "js/fan.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "ccp-fan",
+          "declaration": {
+            "name": "CcpFan",
+            "module": "js/fan.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "js/stream.js",
       "declarations": [
         {

@@ -23,6 +23,7 @@
 @import "components/table.css" layer(components);
 @import "components/dialog.css" layer(components);
 @import "components/menu.css" layer(components);
+@import "components/fan.css" layer(components);
 @import "components/tooltip.css" layer(components);
 @import "components/toast.css" layer(components);
 @import "components/tabs.css" layer(components);

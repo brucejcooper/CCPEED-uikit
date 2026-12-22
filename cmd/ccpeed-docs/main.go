@@ -104,6 +104,7 @@ var moduleUses = []struct {
 	{"<ccp-shortcuts", "shortcuts.js", true}, {"<ccp-command", "command.js", true}, {"<ccp-combobox", "command.js", false},
 	{"<ccp-calendar", "calendar.js", true}, {"<ccp-carousel", "carousel.js", false}, {"<ccp-resizable", "resizable.js", true},
 	{"<ccp-context-menu", "contextmenu.js", true}, {"<ccp-menu", "menu.js", false}, {"<ccp-toolbar", "menu.js", false},
+	{"<ccp-fan", "fan.js", false},
 	{"<ccp-tags", "tags.js", false}, {"<ccp-data-table", "data-table.js", false}, {"<ccp-kanban", "kanban.js", false},
 	{"data-sidebar-toggle", "shell.js", true}, {"<ccp-shell", "shell.js", false}, {"<ccp-dropzone", "dropzone.js", false},
 	{"<ccp-toaster", "toast.js", true}, {"data-ccp-dialog", "dialog.js", false}, {"<ccp-pr-status", "pr-status.js", false},

@@ -2640,6 +2640,67 @@
     background: color-mix(in oklab, var(--muted) 60%, transparent);
   }
 
+  ccp-fan.menu:defined[popover] {
+    --fan-edge: .5rem;
+    position-anchor: auto;
+    position-area: none;
+    position-try-fallbacks: none;
+    inset: auto;
+    top: clamp(var(--fan-edge), anchor(center, 50%) - var(--fan-at, 0px), 100% - var(--fan-h, 0px) - var(--fan-edge));
+    left: clamp(var(--fan-edge), anchor(center, 50%) - var(--fan-w, 0px) / 2, 100% - var(--fan-w, 0px) - var(--fan-edge));
+    width: max-content;
+    min-width: 9rem;
+    max-width: calc(100% - 2 * var(--fan-edge));
+    max-height: calc(100% - 2 * var(--fan-edge));
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    box-shadow: none;
+    background: none;
+    gap: .25rem;
+    margin: 0;
+    padding: .25rem;
+    overflow-y: auto;
+    scale: 1;
+  }
+
+  ccp-fan.menu > :is(button, a) {
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: var(--shadow-md), 0 0 0 1px color-mix(in oklab, var(--foreground) 15%, transparent);
+    text-align: center;
+    border-radius: 999px;
+    flex: none;
+    justify-content: center;
+    padding-inline: 1rem;
+    position: relative;
+  }
+
+  ccp-fan.menu > :is(button, a):is(:hover, :focus-visible) {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  ccp-fan.menu > [aria-current="true"] {
+    z-index: 1;
+    box-shadow: var(--shadow-md), 0 0 0 2px var(--foreground);
+    font-weight: 600;
+  }
+
+  ccp-fan.menu > [aria-current="true"]:after {
+    content: "✓" / "";
+  }
+
+  ccp-fan.menu > .menu-label {
+    text-align: center;
+    border-radius: var(--radius-md);
+    background: var(--popover);
+    max-width: 14rem;
+    box-shadow: var(--shadow-md), 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
+    flex: none;
+    align-self: center;
+    padding: .25rem .75rem;
+  }
+
   .tooltip[popover] {
     position-area: block-start;
     position-try-fallbacks: flip-block;

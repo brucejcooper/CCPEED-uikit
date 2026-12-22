@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- `<ccp-fan>` (`js/fan.js`): a choice of one from an ordered list, opened over the
+  button that shows the value: the current choice sits over it and the others
+  spread out, in order (not where less motion is asked for). It is the menu's
+  popover, anchored the same way, shifting at the screen's edges and scrolling
+  where it is too tall. `ccp-choose` `{value}` says another was chosen. Without
+  script it is an ordinary menu. `examples/fan/fan.html`.
+
 - `.ring`: a share of a whole as a small circle, an SVG with the number inside
   (no script), for where a `<meter>` has no room: `data-variant="warning"` or
   `"destructive"`, `data-size="lg"`, and a dashed track when the value is not
