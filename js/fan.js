@@ -42,21 +42,17 @@ export class CcpFan extends CcpMenu {
   }
 
   // While it is open, what moves its button (a scroll, a resized window) may
-  // take it over an edge: it is kept whole then too.
+  // take it over an edge: it is kept whole every frame. No event says when the
+  // anchoring has caught up: Chrome moves an anchored box after the frame's
+  // scroll events and animation frames.
   watch() {
     this.unwatch();
-    this._open = new AbortController();
-    const opts = { signal: this._open.signal, capture: true, passive: true };
-    const again = () => { this._frame ||= requestAnimationFrame(() => { this._frame = 0; this.keepWhole(); }); };
-    window.addEventListener("scroll", (e) => { if (e.target !== this) again(); }, opts);
-    window.addEventListener("resize", again, opts);
-    again(); // once it has been drawn where the anchoring puts it
+    const frame = () => { this.keepWhole(); this._frame = requestAnimationFrame(frame); };
+    this._frame = requestAnimationFrame(frame);
   }
 
   unwatch() {
-    this._open?.abort();
     cancelAnimationFrame(this._frame);
-    this._frame = 0;
   }
 
   // place: where the current choice is within the fan, and the fan's width. CSS
@@ -75,13 +71,15 @@ export class CcpFan extends CcpMenu {
   // is measured, not by CSS's clamp() of anchor(): engines differ in what frame
   // they work that out in on a scrolled page.
   keepWhole() {
-    this.style.setProperty("--fan-dx", "0px");
-    this.style.setProperty("--fan-dy", "0px");
     const r = this.getBoundingClientRect(), page = document.documentElement;
     const edge = parseFloat(getComputedStyle(this).getPropertyValue("--fan-edge")) || 8;
-    const back = (from, size, room) => Math.max(edge, Math.min(from, room - size - edge)) - from;
-    this.style.setProperty("--fan-dx", `${back(r.left, r.width, page.clientWidth)}px`);
-    this.style.setProperty("--fan-dy", `${back(r.top, r.height, page.clientHeight)}px`);
+    const move = (prop, from, size, room) => {
+      const by = parseFloat(this.style.getPropertyValue(prop)) || 0, anchored = from - by;
+      const next = Math.max(edge, Math.min(anchored, room - size - edge)) - anchored;
+      if (Math.abs(next - by) > 0.5) this.style.setProperty(prop, `${next}px`);
+    };
+    move("--fan-dx", r.left, r.width, page.clientWidth);
+    move("--fan-dy", r.top, r.height, page.clientHeight);
   }
 
   // spread: the others come out of the current one, the nearest first.
