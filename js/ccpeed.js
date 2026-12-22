@@ -13,6 +13,7 @@ import "./copy.js";
 import "./data-table.js";
 import "./dialog.js";
 import "./dropzone.js";
+import "./fan.js";
 import "./kanban.js";
 import "./menu.js";
 import "./pr-status.js";

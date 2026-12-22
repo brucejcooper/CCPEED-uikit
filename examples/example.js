@@ -30,3 +30,14 @@ document.addEventListener("submit", (e) => {
     toast(`(Example) the form would post to ${e.submitter?.getAttribute("formaction") || f.getAttribute("action") || "this page"}${d}.`);
   }
 });
+
+// The fan's example says what was chosen, and keeps it as the current one.
+document.addEventListener("ccp-choose", (e) => {
+  const fan = e.target, button = document.querySelector(`[popovertarget="${fan.id}"]`);
+  for (const b of fan.querySelectorAll(":scope > button")) {
+    if (b.value === e.detail.value) { b.setAttribute("aria-current", "true"); button.textContent = b.textContent; }
+    else b.removeAttribute("aria-current");
+  }
+  const said = document.getElementById("chosen");
+  if (said) said.textContent = `Chosen: ${button.textContent}.`;
+});

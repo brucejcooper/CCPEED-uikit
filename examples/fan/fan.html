@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Fan: One of an ordered list, over its button · CCPEED-uikit</title>
+<meta name="description" content="A choice of one from a few in an order (<ccp-fan>): the current one opens over the button, the others spread out from it. In all four corners and a scrolling column, it shifts to stay whole.">
+<meta name="ccp-component" content="Fan">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../dist/js/fan.js"></script>
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<h2 class="example-label">In the four corners</h2>
+<div class="fan-corners">
+  <ccp-fan popover id="fan-a" class="menu" aria-label="Priority"><button type="button" value="urgent">Urgent</button><button type="button" value="high">High</button><button type="button" value="normal" aria-current="true">Normal</button><button type="button" value="low">Low</button></ccp-fan>
+  <button type="button" popovertarget="fan-a" id="open-a" aria-haspopup="true" data-size="sm">Normal</button>
+  <ccp-fan popover id="fan-b" class="menu" aria-label="Priority"><button type="button" value="urgent" aria-current="true">Urgent</button><button type="button" value="high">High</button><button type="button" value="normal">Normal</button><button type="button" value="low">Low</button></ccp-fan>
+  <button type="button" popovertarget="fan-b" id="open-b" aria-haspopup="true" data-size="sm">Urgent</button>
+  <ccp-fan popover id="fan-c" class="menu" aria-label="Priority"><button type="button" value="urgent">Urgent</button><button type="button" value="high">High</button><button type="button" value="normal">Normal</button><button type="button" value="low" aria-current="true">Low</button></ccp-fan>
+  <button type="button" popovertarget="fan-c" id="open-c" aria-haspopup="true" data-size="sm">Low</button>
+  <ccp-fan popover id="fan-d" class="menu" aria-label="Model"><button type="button" value="">Automatic</button><button type="button" value="small" aria-current="true">Small</button><button type="button" value="large">Large</button><p class="menu-label">Used from the next run.</p></ccp-fan>
+  <button type="button" popovertarget="fan-d" id="open-d" aria-haspopup="true" data-size="sm">Small</button>
+</div>
+<h2 class="example-label">In a scrolling column</h2>
+<div class="scroll-area" data-height="sm" tabindex="0" aria-label="Rows" id="col">
+  <p class="cluster">Row 1 <button type="button" popovertarget="row-1" id="open-row-1" aria-haspopup="true" data-size="sm">High</button></p>
+  <ccp-fan popover id="row-1" class="menu" aria-label="Priority of row 1"><button type="button" value="urgent">Urgent</button><button type="button" value="high" aria-current="true">High</button><button type="button" value="normal">Normal</button><button type="button" value="low">Low</button></ccp-fan>
+  <p class="cluster">Row 2 <button type="button" popovertarget="row-2" id="open-row-2" aria-haspopup="true" data-size="sm">High</button></p>
+  <ccp-fan popover id="row-2" class="menu" aria-label="Priority of row 2"><button type="button" value="urgent">Urgent</button><button type="button" value="high" aria-current="true">High</button><button type="button" value="normal">Normal</button><button type="button" value="low">Low</button></ccp-fan>
+  <p class="cluster">Row 3 <button type="button" popovertarget="row-3" id="open-row-3" aria-haspopup="true" data-size="sm">High</button></p>
+  <ccp-fan popover id="row-3" class="menu" aria-label="Priority of row 3"><button type="button" value="urgent">Urgent</button><button type="button" value="high" aria-current="true">High</button><button type="button" value="normal">Normal</button><button type="button" value="low">Low</button></ccp-fan>
+  <p class="cluster">Row 4 <button type="button" popovertarget="row-4" id="open-row-4" aria-haspopup="true" data-size="sm">High</button></p>
+  <ccp-fan popover id="row-4" class="menu" aria-label="Priority of row 4"><button type="button" value="urgent">Urgent</button><button type="button" value="high" aria-current="true">High</button><button type="button" value="normal">Normal</button><button type="button" value="low">Low</button></ccp-fan>
+  <p class="cluster">Row 5 <button type="button" popovertarget="row-5" id="open-row-5" aria-haspopup="true" data-size="sm">High</button></p>
+  <ccp-fan popover id="row-5" class="menu" aria-label="Priority of row 5"><button type="button" value="urgent">Urgent</button><button type="button" value="high" aria-current="true">High</button><button type="button" value="normal">Normal</button><button type="button" value="low">Low</button></ccp-fan>
+  <p class="cluster">Row 6 <button type="button" popovertarget="row-6" id="open-row-6" aria-haspopup="true" data-size="sm">High</button></p>
+  <ccp-fan popover id="row-6" class="menu" aria-label="Priority of row 6"><button type="button" value="urgent">Urgent</button><button type="button" value="high" aria-current="true">High</button><button type="button" value="normal">Normal</button><button type="button" value="low">Low</button></ccp-fan>
+  <p class="cluster">Row 7 <button type="button" popovertarget="row-7" id="open-row-7" aria-haspopup="true" data-size="sm">High</button></p>
+  <ccp-fan popover id="row-7" class="menu" aria-label="Priority of row 7"><button type="button" value="urgent">Urgent</button><button type="button" value="high" aria-current="true">High</button><button type="button" value="normal">Normal</button><button type="button" value="low">Low</button></ccp-fan>
+  <p class="cluster">Row 8 <button type="button" popovertarget="row-8" id="open-row-8" aria-haspopup="true" data-size="sm">High</button></p>
+  <ccp-fan popover id="row-8" class="menu" aria-label="Priority of row 8"><button type="button" value="urgent">Urgent</button><button type="button" value="high" aria-current="true">High</button><button type="button" value="normal">Normal</button><button type="button" value="low">Low</button></ccp-fan>
+  <p class="cluster">Row 9 <button type="button" popovertarget="row-9" id="open-row-9" aria-haspopup="true" data-size="sm">High</button></p>
+  <ccp-fan popover id="row-9" class="menu" aria-label="Priority of row 9"><button type="button" value="urgent">Urgent</button><button type="button" value="high" aria-current="true">High</button><button type="button" value="normal">Normal</button><button type="button" value="low">Low</button></ccp-fan>
+  <p class="cluster">Row 10 <button type="button" popovertarget="row-10" id="open-row-10" aria-haspopup="true" data-size="sm">High</button></p>
+  <ccp-fan popover id="row-10" class="menu" aria-label="Priority of row 10"><button type="button" value="urgent">Urgent</button><button type="button" value="high" aria-current="true">High</button><button type="button" value="normal">Normal</button><button type="button" value="low">Low</button></ccp-fan>
+  <p class="cluster">Row 11 <button type="button" popovertarget="row-11" id="open-row-11" aria-haspopup="true" data-size="sm">High</button></p>
+  <ccp-fan popover id="row-11" class="menu" aria-label="Priority of row 11"><button type="button" value="urgent">Urgent</button><button type="button" value="high" aria-current="true">High</button><button type="button" value="normal">Normal</button><button type="button" value="low">Low</button></ccp-fan>
+  <p class="cluster">Row 12 <button type="button" popovertarget="row-12" id="open-row-12" aria-haspopup="true" data-size="sm">High</button></p>
+  <ccp-fan popover id="row-12" class="menu" aria-label="Priority of row 12"><button type="button" value="urgent">Urgent</button><button type="button" value="high" aria-current="true">High</button><button type="button" value="normal">Normal</button><button type="button" value="low">Low</button></ccp-fan>
+</div>
+<p class="muted text-sm" role="status" id="chosen">Nothing chosen yet.</p>
+</body>
+</html>

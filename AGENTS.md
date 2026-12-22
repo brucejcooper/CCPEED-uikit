@@ -193,6 +193,7 @@ says which need script. Common choices:
 | show and hide a section | `<details class="collapsible">`, `.accordion` (`<details name>`) | a button with script |
 | a two-state option | `.toggle` (a checkbox) or a switch | a button flipping `aria-pressed` by script |
 | one of a few, visible | `.segmented` or `.toggle-group` of radios, `.choice-card`s | a select |
+| change a value of a few, in an order, from where it is shown | `<ccp-fan>` on the button that shows it | a select, or a menu that hides which is current |
 | one of many, typed | `<ccp-combobox>` over `<input list>` | a select of hundreds |
 | a date | `<input type="date">`; a `<ccp-calendar>` in a popover only when the month view helps | a hand-made picker |
 | a code | `input.otp` (one input) | six inputs |
@@ -217,6 +218,7 @@ globals). Without script, each degrades to the native markup inside it.
 | `<ccp-shortcuts>` | `shortcuts.js` | keys for the `[data-shortcut]` elements inside it, from anywhere on the page; `?` opens `dialog#shortcuts` (or `help="id"`) |
 | `<ccp-tooltip popover="manual" class="tooltip">` | `tooltip.js` | shown by the elements with `data-tooltip="its id"` on hover and focus, mouse only; `class="hover-card"` stays open under the pointer |
 | `<ccp-menu popover class="menu">` | `menu.js` | a menu (opened by its `popovertarget` button) with ↑/↓, Home, End; `data-focus-first` moves focus in on open |
+| `<ccp-fan popover class="menu">` | `fan.js` | one choice from an ordered list: its `aria-current="true"` button opens over the `popovertarget` button, the others spread out from it; shifts to stay on screen, scrolls if too tall; `ccp-choose` `{value}` for another, and it closes; the current one only closes; without script an ordinary menu |
 | `<ccp-menubar class="menubar">` | `menu.js` | ←/→ between its menu buttons and open menus, ↓ opens |
 | `<ccp-toolbar role="toolbar">` | `menu.js` | ←/→, Home, End between its buttons |
 | `<ccp-context-menu menu="id">` | `contextmenu.js` | right-click, Shift+F10 or the Menu key inside it opens that `<ccp-menu>` at the pointer |
