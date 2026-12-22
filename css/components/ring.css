@@ -1,0 +1,31 @@
+/*
+ * A ring: a share of a whole as a circle, for where a <meter> has no room (a
+ * header, a card). An SVG of two circles and, if wanted, the number inside; the
+ * arc is stroke-dasharray, an attribute, so it needs no script and no style.
+ * The name says the value: role="img" and aria-label on the ring, or the label
+ * of the button it stands in (then aria-hidden on the ring).
+ *   <span class="ring" role="img" aria-label="58 % of the week left">
+ *     <svg viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-track" cx="18" cy="18" r="16"/><circle class="ring-value" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="58 100"/></svg>
+ *     <span aria-hidden="true">58</span>
+ *   </span>
+ * With no .ring-value and no data-variant the value isn't known: a dashed track.
+ * data-variant="warning" | "destructive" colours the arc; say the same in the
+ * name too. data-size="lg" for one that stands alone.
+ */
+.ring {
+  position: relative; display: inline-grid; place-items: center; flex-shrink: 0;
+  width: 2rem; height: 2rem;
+  font-size: 0.6875rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+.ring > svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; }
+.ring > :not(svg) { position: relative; }
+.ring circle { fill: none; stroke-width: 3.5; }
+.ring-track { stroke: color-mix(in oklab, var(--primary) 18%, transparent); }
+.ring-value { stroke: var(--primary); }
+.ring:not([data-variant], :has(.ring-value)) .ring-track { stroke: var(--muted-foreground); stroke-dasharray: 4 3; }
+.ring[data-variant="warning"] .ring-value { stroke: var(--warning); }
+.ring[data-variant="destructive"] .ring-value { stroke: var(--destructive); }
+/* A destructive ring with nothing in it (used up) is whole, not dashed. */
+.ring[data-variant="destructive"] .ring-track { stroke: color-mix(in oklab, var(--destructive) 40%, transparent); }
+.ring[data-size="lg"] { width: 5rem; height: 5rem; font-size: var(--text-lg); }

@@ -38,6 +38,7 @@
 @import "components/breadcrumb.css" layer(components);
 @import "components/toggle.css" layer(components);
 @import "components/progress.css" layer(components);
+@import "components/ring.css" layer(components);
 @import "components/slider.css" layer(components);
 @import "components/choice.css" layer(components);
 @import "components/content.css" layer(components);

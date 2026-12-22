@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<title>Ring: Ring · CCPEED-uikit</title>
+<meta name="description" content="A share of a whole as a small circle (.ring): plenty, low, used up, not known, and one in a button that opens its details.">
+<meta name="ccp-component" content="Ring">
+<link rel="stylesheet" href="../../dist/ccpeed.css">
+<link rel="stylesheet" href="../../examples/example.css">
+<script type="module" src="../../examples/example.js"></script>
+</head>
+<body class="example">
+<div class="stack center" data-width="narrow">
+  <div class="cluster">
+    <span class="ring" role="img" aria-label="58 % of the disk free"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-track" cx="18" cy="18" r="16"/><circle class="ring-value" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="58 100"/></svg><span aria-hidden="true">58</span></span>
+    <span class="ring" data-variant="warning" role="img" aria-label="8 % of the disk free, running low"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-track" cx="18" cy="18" r="16"/><circle class="ring-value" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="8 100"/></svg><span aria-hidden="true">8</span></span>
+    <span class="ring" data-variant="destructive" role="img" aria-label="The disk is full"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-track" cx="18" cy="18" r="16"/></svg><span aria-hidden="true">0</span></span>
+    <span class="ring" role="img" aria-label="Free space is not known"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-track" cx="18" cy="18" r="16"/></svg><span aria-hidden="true">?</span></span>
+    <span class="ring" data-size="lg" role="img" aria-label="58 % of the disk free"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-track" cx="18" cy="18" r="16"/><circle class="ring-value" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="58 100"/></svg><span aria-hidden="true">58 %</span></span>
+  </div>
+  <div>
+    <button type="button" data-variant="ghost" data-size="icon" popovertarget="ring-details" aria-label="58 % of the disk free: details"><span class="ring" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="ring-track" cx="18" cy="18" r="16"/><circle class="ring-value" cx="18" cy="18" r="16" pathLength="100" stroke-dasharray="58 100"/></svg><span>58</span></span></button>
+    <div popover id="ring-details" class="popover" aria-labelledby="ring-title"><h3 id="ring-title" class="text-sm">Disk on tank2</h3><p class="muted text-sm">58 % free.</p></div>
+  </div>
+</div>
+</body>
+</html>
