@@ -78,6 +78,7 @@ Read AGENTS.md first: the rules (must, must not), invalid combinations, and the 
 - [Radio group: Radio group and choice cards](examples/radio/radio.html) (native, no script): A fieldset of radios, and the same choice as cards: the whole card is the target; checked shows by a stronger border and the control.
 - [Rating: Rating](examples/rating/rating.html) (native, no script): Radios, styled as stars: a native group (arrow keys move), posted with its form; the chosen value is said by its label.
 - [Resizable: Resizable panels](examples/resizable/resizable.html) (a custom element: resizable.js): Panels with a draggable divider (role=separator, focusable, arrow keys move it 5%) from <ccp-resizable>; horizontal and vertical.
+- [Ring: Ring](examples/ring/ring.html) (native, no script): A share of a whole as a small circle (.ring): plenty, low, used up, not known, and one in a button that opens its details.
 - [Scroll area: Scroll area](examples/scroll-area/scroll-area.html) (native, no script): A bounded region that scrolls with a thin scrollbar; focusable and labelled so a keyboard can scroll it. Vertical and sideways.
 - [Select: Select](examples/select/select.html) (native, no script): The native <select>, styled (and the customisable base-select where the browser has it); single, with groups, and disabled.
 - [Separator: Separator](examples/separator/separator.html) (native, no script): An <hr>, a labelled separator, and a vertical one between items in a row.

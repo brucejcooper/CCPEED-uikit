@@ -4224,6 +4224,68 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .ring {
+    font-variant-numeric: tabular-nums;
+    width: 2rem;
+    height: 2rem;
+    color: var(--foreground);
+    flex-shrink: 0;
+    place-items: center;
+    font-size: .6875rem;
+    font-weight: 600;
+    line-height: 1;
+    display: inline-grid;
+    position: relative;
+  }
+
+  .ring > svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    rotate: -90deg;
+  }
+
+  .ring > :not(svg) {
+    position: relative;
+  }
+
+  .ring circle {
+    fill: none;
+    stroke-width: 3.5px;
+  }
+
+  .ring-track {
+    stroke: color-mix(in oklab, var(--primary) 18%, transparent);
+  }
+
+  .ring-value {
+    stroke: var(--primary);
+  }
+
+  .ring:not([data-variant], :has(.ring-value)) .ring-track {
+    stroke: var(--muted-foreground);
+    stroke-dasharray: 4 3;
+  }
+
+  .ring[data-variant="warning"] .ring-value {
+    stroke: var(--warning);
+  }
+
+  .ring[data-variant="destructive"] .ring-value {
+    stroke: var(--destructive);
+  }
+
+  .ring[data-variant="destructive"] .ring-track {
+    stroke: color-mix(in oklab, var(--destructive) 40%, transparent);
+  }
+
+  .ring[data-size="lg"] {
+    width: 5rem;
+    height: 5rem;
+    font-size: var(--text-lg);
+  }
+
   input[type="range"] {
     appearance: none;
     cursor: pointer;

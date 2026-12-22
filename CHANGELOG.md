@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `.ring`: a share of a whole as a small circle, an SVG with the number inside
+  (no script), for where a `<meter>` has no room: `data-variant="warning"` or
+  `"destructive"`, `data-size="lg"`, and a dashed track when the value is not
+  known. `examples/ring/ring.html`.
+
 - `.input-group > .addon`: its own rounded corners no longer override the group's, so
   the corners beside the field are square (the outer ones stay round).
 

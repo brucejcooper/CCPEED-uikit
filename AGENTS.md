@@ -197,6 +197,7 @@ says which need script. Common choices:
 | a date | `<input type="date">`; a `<ccp-calendar>` in a popover only when the month view helps | a hand-made picker |
 | a code | `input.otp` (one input) | six inputs |
 | progress, a measure | `<progress>`, `<meter>`, `.bar-list` | a styled div with a width |
+| a share of a whole where there is no room for a bar | `.ring` (its value in its name, never only the colour) | a conic gradient on a div |
 | a chart | server-rendered SVG in `.chart` with a `<desc>` | a chart library |
 | moving cards between states | `<ccp-kanban>` with each card's Move form | drag and drop alone |
 | many rows | `<ccp-data-table>` around `<ccp-sortable-table>` around the server's table | a client-rendered grid |
