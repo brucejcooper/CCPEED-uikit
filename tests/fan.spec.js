@@ -42,6 +42,23 @@ test("fan: the current choice over its button, in a scrolled column, focused", a
   if (isPhone(info)) expect(current.height).toBeGreaterThanOrEqual(44);
 });
 
+// A board's column: long, scrolled far, the page still. The button's place
+// before the scroll is far past the bottom of the screen, which is where an
+// engine that clamps before it takes the scroll off goes wrong.
+test("fan: over its button in a long column scrolled far", async ({ page }, info) => {
+  await open(page, page_);
+  await page.locator("#col").evaluate((c) => {
+    const room = () => { const d = document.createElement("div"); d.style.setProperty("height", "1500px"); return d; };
+    c.prepend(room());
+    c.append(room());
+  });
+  await page.locator("#open-row-6").evaluate((b) => b.scrollIntoView({ block: "center" }));
+  expect(await page.locator("#col").evaluate((c) => c.scrollTop)).toBeGreaterThan(1000);
+  const { box, current, at } = await opened(page, info, "row-6");
+  whole(box, page.viewportSize());
+  expect(Math.abs(middle(current)[1] - middle(at)[1])).toBeLessThan(2);
+});
+
 test("fan: over its button on a page that is scrolled", async ({ page }, info) => {
   await open(page, page_);
   await page.evaluate(() => { document.body.style.setProperty("padding-block", "1200px"); });
