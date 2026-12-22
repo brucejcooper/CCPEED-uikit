@@ -42,6 +42,31 @@ test("fan: the current choice over its button, in a scrolled column, focused", a
   if (isPhone(info)) expect(current.height).toBeGreaterThanOrEqual(44);
 });
 
+test("fan: over its button on a page that is scrolled", async ({ page }, info) => {
+  await open(page, page_);
+  await page.evaluate(() => { document.body.style.setProperty("padding-block", "1200px"); });
+  for (const block of ["center", "start", "end"]) {
+    await page.locator("#open-row-2").evaluate((b, block) => b.scrollIntoView({ block }), block);
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(100);
+    const { box, current, at } = await opened(page, info, "row-2");
+    whole(box, page.viewportSize());
+    // Over its button, unless the top or bottom of the screen moved it.
+    if (block === "center") expect(Math.abs(middle(current)[1] - middle(at)[1])).toBeLessThan(2);
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#row-2")).toBeHidden();
+  }
+});
+
+test("fan: it stays whole when the page scrolls under it", async ({ page }, info) => {
+  await open(page, page_);
+  await page.evaluate(() => { document.body.style.setProperty("padding-block", "1200px"); });
+  await page.locator("#open-row-2").evaluate((b) => b.scrollIntoView({ block: "center" }));
+  const { fan } = await opened(page, info, "row-2");
+  await page.evaluate(() => scrollBy(0, 2000));
+  await expect.poll(async () => (await fan.boundingBox()).y).toBeGreaterThanOrEqual(7.5);
+  whole(await fan.boundingBox(), page.viewportSize());
+});
+
 for (const corner of ["a", "b", "c", "d"]) {
   test(`fan: whole on the screen from corner ${corner}`, async ({ page }, info) => {
     await open(page, page_);

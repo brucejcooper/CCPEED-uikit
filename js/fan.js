@@ -20,8 +20,13 @@ export class CcpFan extends CcpMenu {
   connectedCallback() {
     super.connectedCallback();
     const signal = this._ac.signal;
-    this.addEventListener("toggle", (e) => { if (e.newState === "open" && this.matches(":popover-open")) this.open(); }, { signal });
+    this.addEventListener("toggle", (e) => { if (this.matches(":popover-open")) { if (e.newState === "open") this.open(); } else this.unwatch(); }, { signal });
     this.addEventListener("click", (e) => this.choose(e), { signal });
+  }
+
+  disconnectedCallback() {
+    this.unwatch();
+    super.disconnectedCallback();
   }
 
   get current() { return this.querySelector(':scope > [aria-current="true"]'); }
@@ -33,18 +38,50 @@ export class CcpFan extends CcpMenu {
     this.place();
     this.focusFirst();
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) this.spread();
+    this.watch();
   }
 
-  // place: where the current choice is within the fan, and the fan's size. CSS
-  // (fan.css) does the rest against the button it is anchored to.
+  // While it is open, what moves its button (a scroll, a resized window) may
+  // take it over an edge: it is kept whole then too.
+  watch() {
+    this.unwatch();
+    this._open = new AbortController();
+    const opts = { signal: this._open.signal, capture: true, passive: true };
+    const again = () => { this._frame ||= requestAnimationFrame(() => { this._frame = 0; this.keepWhole(); }); };
+    window.addEventListener("scroll", (e) => { if (e.target !== this) again(); }, opts);
+    window.addEventListener("resize", again, opts);
+    again(); // once it has been drawn where the anchoring puts it
+  }
+
+  unwatch() {
+    this._open?.abort();
+    cancelAnimationFrame(this._frame);
+    this._frame = 0;
+  }
+
+  // place: where the current choice is within the fan, and the fan's width. CSS
+  // (fan.css) anchors the fan by them to its button.
   place() {
     this.scrollTop = 0;
     const cur = this.current, h = this.offsetHeight;
     const at = cur ? cur.offsetTop + cur.offsetHeight / 2 : h / 2;
     this.style.setProperty("--fan-at", `${at}px`);
-    this.style.setProperty("--fan-h", `${h}px`);
     this.style.setProperty("--fan-w", `${this.offsetWidth}px`);
+    this.keepWhole();
     if (this.scrollHeight > this.clientHeight) this.scrollTop = at - this.clientHeight / 2;
+  }
+
+  // keepWhole: moved back from whichever edge of the screen it crosses. By what
+  // is measured, not by CSS's clamp() of anchor(): engines differ in what frame
+  // they work that out in on a scrolled page.
+  keepWhole() {
+    this.style.setProperty("--fan-dx", "0px");
+    this.style.setProperty("--fan-dy", "0px");
+    const r = this.getBoundingClientRect(), page = document.documentElement;
+    const edge = parseFloat(getComputedStyle(this).getPropertyValue("--fan-edge")) || 8;
+    const back = (from, size, room) => Math.max(edge, Math.min(from, room - size - edge)) - from;
+    this.style.setProperty("--fan-dx", `${back(r.left, r.width, page.clientWidth)}px`);
+    this.style.setProperty("--fan-dy", `${back(r.top, r.height, page.clientHeight)}px`);
   }
 
   // spread: the others come out of the current one, the nearest first.

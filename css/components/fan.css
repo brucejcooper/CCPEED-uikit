@@ -1,19 +1,21 @@
 /*
  * The fan (js/fan.js): a .menu popover placed with its current choice over the
  * button that opened it, each choice its own pill. The same anchor positioning
- * as the menu, but by anchor() and clamp(), so that near an edge it shifts
- * instead of flipping. Until the element is defined it is the ordinary menu.
+ * as the menu, but by anchor() rather than position-area, and near an edge the
+ * element shifts it (--fan-dx, --fan-dy) instead of flipping it. Until the
+ * element is defined it is the ordinary menu.
  *   <ccp-fan popover id="p" class="menu">…buttons, aria-current on one…</ccp-fan>
  */
 ccp-fan.menu:defined[popover] {
-  --fan-edge: 0.5rem;
+  --fan-edge: 8px;
   /* Said, since there is no position-area to imply the invoker as anchor. */
   position-anchor: auto;
   position-area: none;
   position-try-fallbacks: none;
   margin: 0; inset: auto;
-  top: clamp(var(--fan-edge), anchor(center, 50%) - var(--fan-at, 0px), 100% - var(--fan-h, 0px) - var(--fan-edge));
-  left: clamp(var(--fan-edge), anchor(center, 50%) - var(--fan-w, 0px) / 2, 100% - var(--fan-w, 0px) - var(--fan-edge));
+  top: calc(anchor(center, 50%) - var(--fan-at, 0px));
+  left: calc(anchor(center, 50%) - var(--fan-w, 0px) / 2);
+  translate: var(--fan-dx, 0px) var(--fan-dy, 0px);
   width: max-content; min-width: 9rem; max-width: calc(100% - 2 * var(--fan-edge));
   max-height: calc(100% - 2 * var(--fan-edge));
   overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
