@@ -101,6 +101,7 @@ Read AGENTS.md first: the rules (must, must not), invalid combinations, and the 
 - [Toggle: Toggle](examples/toggle/toggle.html) (native, no script): A two-state button that is a checkbox underneath (posted with its form): plain and outline, with icons or words.
 - [Toggle group: Toggle group](examples/toggle/toggle-group.html) (native, no script): A row of toggles: radios for one choice, checkboxes for several; plain or outline (joined).
 - [Tooltip: Tooltip](examples/tooltip/tooltip.html) (a custom element: tooltip.js): A label shown on hover and keyboard focus, with a mouse only (<ccp-tooltip>). Nothing essential goes only in a tooltip; by touch the control's own label must do.
+- [Track: Where things stand on their way](examples/track/track.html) (native, no script): Where each of many things is on a way of fixed stages, and where it has been: dots with how long or how often, a pill at the one it is at (aria-current="step"), a line across those between. The head names the stages once; in a narrow container each track names its own.
 - [Tree view: Tree view](examples/tree/tree.html) (native, no script): Nested lists of <details> (folders) and links (files): native disclosure, Enter or Space to open, one tab stop per row.
 - [Typography: Prose](examples/typography/typography.html) (native, no script): Long text in <article class="prose
 

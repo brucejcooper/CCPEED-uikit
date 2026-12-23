@@ -466,3 +466,33 @@ for (const scheme of ["light", "dark"]) {
     expect(r.removed).not.toBe(r.added);
   });
 }
+
+test("track: a long pill at either end stays inside its track at every width", async ({ page }) => {
+  await page.goto("/examples/track/track.html");
+  // Its own words made long, at both ends; the page's padding off, so that a pill that runs out is seen to.
+  await page.evaluate(() => {
+    const [a, b] = document.querySelectorAll(".track");
+    for (const [track, li, words] of [[a, a.firstElementChild, "Needs disk space"], [b, b.lastElementChild, "A later check"]]) {
+      const now = track.querySelector("[aria-current]");
+      now.removeAttribute("aria-current");
+      li.removeAttribute("data-state");
+      li.setAttribute("aria-current", "step");
+      li.append(now.querySelector("b"));
+      li.querySelector("b").textContent = words;
+    }
+  });
+  const out = await page.evaluate(() => {
+    const box = document.querySelector(".cq"), wrong = [];
+    for (let w = 300; w <= 900; w += 10) {
+      box.style.setProperty("width", `${w}px`);
+      for (const t of [...document.querySelectorAll(".track")].slice(0, 2)) {
+        const r = t.getBoundingClientRect(), p = t.querySelector("b").getBoundingClientRect(), li = t.querySelector("[aria-current]").getBoundingClientRect();
+        if (p.left < r.left - 0.5 || p.right > r.right + 0.5) wrong.push(`${w}: out by ${Math.max(r.left - p.left, p.right - r.right)}`);
+        // Where it fits its stage it is in the middle of it, under the head's word.
+        if (p.width <= li.width && Math.abs(p.left + p.right - li.left - li.right) > 2) wrong.push(`${w}: off its stage's middle`);
+      }
+    }
+    return wrong;
+  });
+  expect(out).toEqual([]);
+});

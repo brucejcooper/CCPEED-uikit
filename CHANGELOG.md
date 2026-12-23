@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- `.track`: where each of many things is on a way of a few fixed stages, and where
+  it has been: a dot with how long or how often under each stage it was at, a pill
+  with its words at the one it is at (`data-tone="info"` or `"warning"`), a line
+  from the first to the last. `.track-head` names the stages once above them; in a
+  narrow container each track names its own. No script. `examples/track/track.html`.
+
 - `<ccp-fan>` (`js/fan.js`): a choice of one from an ordered list, opened over the
   button that shows the value: the current choice sits over it and the others
   spread out, in order (not where less motion is asked for). It is the menu's

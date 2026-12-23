@@ -1,5 +1,5 @@
 /*
- * Sequences: timeline/activity feed, stepper, tree view.
+ * Sequences: timeline/activity feed, stepper, track, tree view.
  * Connectors are 1px lines drawn by pseudo-elements, never a side border.
  */
 /* Timeline: <ol class="timeline"><li><span class="timeline-marker"></span><div>…</div></li></ol> */
@@ -37,6 +37,47 @@
 @container (width < 36rem) {
   .stepper { flex-direction: column; gap: 0.75rem; }
   .stepper > li::after { display: none; }
+}
+
+/* Track: where one thing is on a way of a few fixed stages, and where it has
+   been: a row of a list whose tracks line up. A stage it was at is a dot with
+   how long or how often under it; the one it is at is a pill with its words.
+     <ol class="track" aria-label="…"><li data-state="been"><span class="track-name">Built</span><small>4 min</small></li>
+       <li aria-current="step"><span class="track-name">Review</span><b>Reviewing</b><small>2 min</small></li><li><span class="track-name">Live</span></li></ol>
+   Above many of them, <div class="track-head"><span>Built</span>…</div> names the
+   stages, and each track says its own to a reader only. Where the container (a
+   .cq) is narrow the head goes, and each track shows its names. */
+.track, .track-head { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; margin: 0; padding: 0; text-align: center; font-size: var(--text-xs); }
+.track { list-style: none; }
+.track-head { color: var(--muted-foreground); font-weight: 500; }
+.track > li { position: relative; min-width: 0; min-height: 2.75rem; display: grid; grid-template: 1.5rem auto auto / minmax(0, 1fr); align-content: start; justify-items: center; }
+/* The line runs from the first stage it was at to the last, across those it passed by. */
+.track > li:is([data-state="been"], [aria-current], [data-state="been"] ~ li, [aria-current] ~ li):has(~ li:is([data-state="been"], [aria-current]))::after {
+  content: ""; position: absolute; inset-block-start: calc(0.75rem - 0.5px); inset-inline: 50% -50%; height: 1px; background: var(--border);
+}
+.track > li[data-state="been"]::before { content: ""; grid-row: 1; align-self: center; z-index: 1; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--muted-foreground); }
+.track b {
+  grid-row: 1; align-self: center; z-index: 2; padding: 0.0625rem 0.5rem; border-radius: 999px; white-space: nowrap;
+  font-weight: 600; background: var(--background); color: var(--foreground); box-shadow: inset 0 0 0 1px var(--muted-foreground);
+}
+/* A pill wider than its stage grows out on both sides, but at either end only
+   inwards, never out of the track: safe centring overflows towards the end side
+   alone, and the last stage is set the other way round for it to be inwards too. */
+.track > li:is(:first-child, :last-child) > b { justify-self: safe center; }
+.track > li:last-child { direction: rtl; }
+.track > li:last-child > * { direction: ltr; }
+.track [data-tone="info"] > b { background: var(--info); color: var(--info-foreground); box-shadow: none; }
+.track [data-tone="warning"] > b { background: var(--warning); color: var(--warning-foreground); box-shadow: none; }
+.track small { grid-row: 2; font-size: inherit; line-height: 1.25rem; white-space: nowrap; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.track-name { grid-row: 3; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@container (width < 30rem) {
+  .track-head { display: none; }
+  /* The names in one line across, under the longest of what is said. */
+  .track { grid-template-rows: 1.5rem auto auto; }
+  .track > li { grid-row: 1 / -1; grid-template-rows: subgrid; }
+  .track small { padding-inline: 0.125rem; line-height: 1.1; white-space: normal; text-wrap: balance; }
+  .track-name { position: static; font-size: 0.6875rem; line-height: 1.5rem; width: auto; height: auto; overflow: visible; clip-path: none; color: var(--muted-foreground); }
+  .track > li[aria-current] > .track-name { color: var(--foreground); font-weight: 500; }
 }
 
 /* Tree view: nested lists of <details> (branches) and links (leaves).

@@ -5121,6 +5121,149 @@
     }
   }
 
+  .track, .track-head {
+    text-align: center;
+    font-size: var(--text-xs);
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+
+  .track {
+    list-style: none;
+  }
+
+  .track-head {
+    color: var(--muted-foreground);
+    font-weight: 500;
+  }
+
+  .track > li {
+    grid-template: 1.5rem auto auto / minmax(0, 1fr);
+    align-content: start;
+    justify-items: center;
+    min-width: 0;
+    min-height: 2.75rem;
+    display: grid;
+    position: relative;
+  }
+
+  .track > li:is([data-state="been"], [aria-current], [data-state="been"] ~ li, [aria-current] ~ li):has( ~ li:is([data-state="been"], [aria-current])):after {
+    content: "";
+    background: var(--border);
+    height: 1px;
+    position: absolute;
+    inset-block-start: calc(.75rem - .5px);
+    inset-inline: 50% -50%;
+  }
+
+  .track > li[data-state="been"]:before {
+    content: "";
+    z-index: 1;
+    background: var(--muted-foreground);
+    border-radius: 50%;
+    grid-row: 1;
+    align-self: center;
+    width: .5rem;
+    height: .5rem;
+  }
+
+  .track b {
+    z-index: 2;
+    white-space: nowrap;
+    background: var(--background);
+    color: var(--foreground);
+    box-shadow: inset 0 0 0 1px var(--muted-foreground);
+    border-radius: 999px;
+    grid-row: 1;
+    align-self: center;
+    padding: .0625rem .5rem;
+    font-weight: 600;
+  }
+
+  .track > li:is(:first-child, :last-child) > b {
+    justify-self: safe center;
+  }
+
+  .track > li:last-child {
+    direction: rtl;
+  }
+
+  .track > li:last-child > * {
+    direction: ltr;
+  }
+
+  .track [data-tone="info"] > b {
+    background: var(--info);
+    color: var(--info-foreground);
+    box-shadow: none;
+  }
+
+  .track [data-tone="warning"] > b {
+    background: var(--warning);
+    color: var(--warning-foreground);
+    box-shadow: none;
+  }
+
+  .track small {
+    font-size: inherit;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+    grid-row: 2;
+    line-height: 1.25rem;
+  }
+
+  .track-name {
+    clip-path: inset(50%);
+    white-space: nowrap;
+    grid-row: 3;
+    width: 1px;
+    height: 1px;
+    position: absolute;
+    overflow: hidden;
+  }
+
+  @container (width < 30rem) {
+    .track-head {
+      display: none;
+    }
+
+    .track {
+      grid-template-rows: 1.5rem auto auto;
+    }
+
+    .track > li {
+      grid-row: 1 / -1;
+      grid-template-rows: subgrid;
+    }
+
+    .track small {
+      white-space: normal;
+      text-wrap: balance;
+      padding-inline: .125rem;
+      line-height: 1.1;
+    }
+
+    .track-name {
+      clip-path: none;
+      width: auto;
+      height: auto;
+      color: var(--muted-foreground);
+      font-size: .6875rem;
+      line-height: 1.5rem;
+      position: static;
+      overflow: visible;
+    }
+
+    .track > li[aria-current] > .track-name {
+      color: var(--foreground);
+      font-weight: 500;
+    }
+  }
+
   .tree, .tree ul {
     font-size: var(--text-sm);
     margin: 0;
