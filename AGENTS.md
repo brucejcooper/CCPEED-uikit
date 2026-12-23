@@ -82,8 +82,9 @@ base-uri 'none'; form-action 'self'`. If the page sets
   (the server's text stays until the script replaces it).
 
 - Keep it stark, as shadcn's neutral theme: white and near-black, zero-chroma
-  greys. Colour only for a state badge's dot, a destructive action, and an
-  alert's icon. Tell things apart by the whole surface: a uniform 1px border,
+  greys. Colour only for a state badge's dot, a destructive action, an
+  alert's icon, and the pill of a `.track` that is at work or waits for the
+  reader (Bruce, 2026-12-23, on AAE's board). Tell things apart by the whole surface: a uniform 1px border,
   the background, a badge, an icon, spacing, weight.
 - Write the conversation as a log: each message a small header line (author,
   time) over its text, all aligned to the start. A question from the agent is
@@ -177,6 +178,9 @@ base-uri 'none'; form-action 'self'`. If the page sets
 - Aspect: `.aspect[data-ratio]` = `16/9` (default), `4/3`, `1/1`, `3/4`, `21/9`.
 - Scroll area: `data-height` = `sm`, `md`, `lg`; `data-axis="x"`.
 - Spinner: `data-size` = `sm`, (md), `lg`, `xl`. Buttons: `aria-busy="true"` loading.
+- Track (where each of many things is on a way of fixed stages): `<ol class="track">` with an `li` for every stage, each with its
+  `.track-name`; one it was at has `data-state="been"` and a `<small>` (how long, how often), the one it is at `aria-current="step"`,
+  a `<b>` with its words and maybe `data-tone="info|warning"`. Above them one `.track-head`. Head and tracks each in a `.cq` of one width.
 - Stepper: `li[data-state="done"]`, `li[aria-current="step"]`;
   `data-orientation="vertical"`.
 - Cards: `data-size="sm"`; `data-variant="flat"` for a matte block that is part of the page (a notice, a form, a task's facts), with `data-layout="row"` to put its actions beside its words, and `.card-group` to stack flat cards edge to edge. Flat blocks in main or the aside bleed to the pane's edges by themselves (no wrapper needed). Not every panel is a bubble: use a plain card for what stands apart.
