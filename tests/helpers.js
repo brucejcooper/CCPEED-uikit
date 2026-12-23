@@ -16,6 +16,32 @@ function examples() {
   return out.sort();
 }
 
+/**
+ * Wait for document.fonts.ready, which Firefox sometimes leaves pending on a
+ * page that has finished loading (about 1 in 70 here): it looks again only
+ * when a frame has style or layout to redo. So give it one each frame until
+ * it answers, by a property nothing reads. Waiting on fonts.status instead
+ * is not enough: a screenshot waits on the same promise, and hangs.
+ */
+async function fontsReady(page) {
+  await page.evaluate(() => new Promise((done) => {
+    const root = document.documentElement;
+    let ready = false, frame = 0;
+    document.fonts.ready.then(() => { ready = true; });
+    const look = () => {
+      if (!ready) {
+        root.style.setProperty("--fonts-wait", String(++frame));
+        requestAnimationFrame(look);
+        return;
+      }
+      root.style.removeProperty("--fonts-wait");
+      if (!root.style.length) root.removeAttribute("style");
+      done();
+    };
+    requestAnimationFrame(look);
+  }));
+}
+
 /** Open a page with the clock frozen; collect CSP violations and errors. */
 async function open(page, url) {
   const problems = [];
@@ -27,7 +53,7 @@ async function open(page, url) {
     document.addEventListener("securitypolicyviolation", (e) => window.__csp.push(`${e.effectiveDirective}: ${e.blockedURI} ${e.sample}`));
   });
   await page.goto("/" + url);
-  await page.evaluate(() => document.fonts.ready);
+  await fontsReady(page);
   await page.waitForTimeout(150);
   return problems;
 }
