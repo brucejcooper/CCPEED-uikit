@@ -37,7 +37,7 @@ jobs:
           nix flake check --keep-going --print-build-logs 2>&1 |
             LC_ALL=C awk '
               /^removing stale link from|^deleting .\/nix\/store\// { swept++; next } # Nix, short of space
-              { $0 = substr($0, 1, 10000) }
+              length($0) > 10000 { $0 = substr($0, 1, 10000) " ... (cut)" }
               !past && ++n <= 49000 && (size += length($0) + 1) <= 1700000 { print; fflush(); next }
               { past = 1; last[left++ % 200] = substr($0, 1, 1000) }
               END {
