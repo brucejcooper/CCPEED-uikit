@@ -42,12 +42,25 @@ async function fontsReady(page) {
   }));
 }
 
+/**
+ * Freeze the time a page reads, not its frames: Playwright's clock also puts a
+ * timer in place of requestAnimationFrame, which on a busy machine comes in
+ * another frame than the one it is meant for, or in none. The page gets its own back.
+ * On the context, as the clock is: Firefox runs a page's own scripts after all of the context's.
+ */
+async function freezeClock(page) {
+  const own = "__frames", context = page.context();
+  await context.addInitScript((own) => { window[own] = [window.requestAnimationFrame, window.cancelAnimationFrame]; }, own);
+  await page.clock.setFixedTime(NOW);
+  await context.addInitScript((own) => { [window.requestAnimationFrame, window.cancelAnimationFrame] = window[own]; delete window[own]; }, own);
+}
+
 /** Open a page with the clock frozen; collect CSP violations and errors. */
 async function open(page, url) {
   const problems = [];
   page.on("console", (m) => { if (m.type() === "error" || /Content.Security.Policy/i.test(m.text())) problems.push(m.text()); });
   page.on("pageerror", (e) => problems.push(e.message));
-  await page.clock.setFixedTime(NOW);
+  await freezeClock(page);
   await page.addInitScript(() => {
     window.__csp = [];
     document.addEventListener("securitypolicyviolation", (e) => window.__csp.push(`${e.effectiveDirective}: ${e.blockedURI} ${e.sample}`));

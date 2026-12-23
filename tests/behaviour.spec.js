@@ -1,8 +1,16 @@
 // What each interactive piece does, in every engine, by mouse and by touch.
 const { test, expect } = require("@playwright/test");
-const { open, isPhone, engine } = require("./helpers");
+const { open, isPhone, engine, NOW } = require("./helpers");
 
 const tapOrClick = (info, loc) => (isPhone(info) ? loc.tap() : loc.click());
+
+// helpers.js: it rests on the order Playwright runs a page's first scripts in,
+// which it doesn't promise. Without real frames, tests of a frame fail by chance.
+test("the suite opens a page with its time frozen and its frames real", async ({ page }) => {
+  await open(page, "examples/button/variants.html");
+  expect(await page.evaluate(() => [requestAnimationFrame, cancelAnimationFrame].map((f) => /\[native code\]/.test(f)))).toEqual([true, true]);
+  expect(await page.evaluate(() => Date.now())).toBe(NOW.getTime());
+});
 
 test("shell: one nav, the sidebar when wide and a drawer when narrow", async ({ page }, info) => {
   await open(page, "examples/shell/app.html");
