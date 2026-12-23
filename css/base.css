@@ -52,11 +52,16 @@ hr { border: 0; border-top: 1px solid var(--border); }
 mark { background: color-mix(in oklab, var(--warning) 25%, transparent); color: inherit; border-radius: 2px; padding-inline: 0.1em; }
 
 code, kbd, samp, pre { font-family: var(--font-mono); font-size: 0.875em; }
+/* A chip brings its own ground, so it brings its ink too: what it inherits
+   from a coloured or muted parent can fall under 4.5:1 on it (red in a
+   destructive alert), or vanish (on a filled ground). A link keeps its ink. */
 :not(pre) > code {
   background: var(--muted);
+  color: var(--foreground);
   border-radius: var(--radius-sm);
   padding: 0.1em 0.35em;
 }
+a > code { color: inherit; }
 kbd {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 1.25rem; height: 1.25rem; padding: 0 0.3rem;

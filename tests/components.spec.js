@@ -496,3 +496,22 @@ test("track: a long pill at either end stays inside its track at every width", a
   });
   expect(out).toEqual([]);
 });
+
+// The chip's ground is muted whatever is around it, so its ink is the page's own:
+// the colour around it (red in a destructive alert) can fall under 4.5:1 on it.
+test("inline code: its own ink on its ground, a link's its own", async ({ page }) => {
+  await open(page, "examples/alert/alert.html");
+  const ink = await page.evaluate(() => {
+    const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+    const p = document.querySelector('.alert[data-variant="destructive"] p');
+    const plain = el("code", "forge/merge"), a = el("a", ""), linked = el("code", "forge/issue");
+    a.href = "#";
+    a.append(linked);
+    p.append(" ", plain, " ", a);
+    const of = (x) => getComputedStyle(x).color;
+    return { plain: of(plain), page: of(document.body), linked: of(linked), link: of(a), around: of(p) };
+  });
+  expect(ink.around, "the alert colours its text").not.toBe(ink.page);
+  expect(ink.plain).toBe(ink.page);
+  expect(ink.linked).toBe(ink.link);
+});
