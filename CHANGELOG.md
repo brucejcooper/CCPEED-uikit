@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- What the kit does late no longer shows, or undoes what was done meanwhile:
+  - `<ccp-fan>` is put in its place before each frame is drawn, not after it. While
+    the page scrolled under it at the screen's edge it was drawn out of place (off
+    the screen, after a jump) until the frame after, and the first time it opened
+    it could be drawn once away from its button.
+  - `<ccp-command>`: what is typed as the palette opens is kept. It was emptied
+    by the dialog's `toggle` event, which comes after the input has the focus.
+  - `<ccp-combobox>`: left and come back to within a quarter of a second, its list
+    stays open.
+
 - Inline `code` takes the foreground colour with its muted ground, in a link too
   (a kit link has no colour of its own). It took the colour around it, which in a destructive alert is red on
   grey (4.37:1, under WCAG AA) and on a filled ground could not be read.

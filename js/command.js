@@ -73,11 +73,18 @@ export class CcpCommand extends HTMLElement {
     this.list.addEventListener("pointermove", (e) => { const o = e.target.closest('[role="option"]'); if (o && !o.hasAttribute("data-active")) activate(this.input, this.list, o); });
     this.list.addEventListener("click", (e) => { if (e.target.closest('[role="option"]')) this.closest("dialog")?.close(); });
     const dialog = this.closest("dialog");
-    dialog?.addEventListener("toggle", (e) => {
+    // It starts afresh before it opens: by its toggle event, which comes later,
+    // the input has the focus and may have been typed in.
+    dialog?.addEventListener("beforetoggle", (e) => {
       if (e.newState !== "open") return;
       this.input.value = "";
       filter(this.list, "", this.empty);
       activate(this.input, this.list, visible(this.list)[0]);
+    });
+    // What needs it shown.
+    dialog?.addEventListener("toggle", (e) => {
+      if (e.newState !== "open") return;
+      this.list.querySelector("[data-active]")?.scrollIntoView({ block: "nearest" });
       this.input.focus();
     });
   }
@@ -129,9 +136,10 @@ export class CcpCombobox extends HTMLElement {
       this.dispatchEvent(new CustomEvent("ccp-change", { bubbles: true, detail: { value: this.valueInput?.value ?? input.value } }));
     };
     input.addEventListener("input", () => { filter(list, input.value); open(); activate(input, list, visible(list)[0]); });
-    input.addEventListener("focus", () => { filter(list, ""); });
+    let leaving = 0; // left, it closes a little later, unless come back to
+    input.addEventListener("focus", () => { clearTimeout(leaving); filter(list, ""); });
     input.addEventListener("click", () => { filter(list, ""); open(); });
-    input.addEventListener("blur", () => setTimeout(close, 250));
+    input.addEventListener("blur", () => { clearTimeout(leaving); leaving = setTimeout(close, 250); });
     input.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(); moveActive(input, list, e.key === "ArrowDown" ? 1 : -1); }
       else if (e.key === "Enter") { const a = list.querySelector("[data-active]"); if (a && list.matches(":popover-open")) { e.preventDefault(); pick(a); } }

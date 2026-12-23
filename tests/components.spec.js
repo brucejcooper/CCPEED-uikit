@@ -51,6 +51,45 @@ test("command palette: opened by its button too", async ({ page }, info) => {
   await expect(page.locator("#cmdk")).toBeVisible();
 });
 
+// A dialog's toggle event comes a task after it has opened and has the focus:
+// what is typed before then stays.
+test("command palette: what is typed as it opens is kept", async ({ page }) => {
+  await open(page, "examples/command/command.html");
+  const type = (text) => page.evaluate((text) => new Promise((done) => {
+    const dialog = document.getElementById("cmdk"), input = dialog.querySelector("input");
+    dialog.addEventListener("toggle", () => setTimeout(done), { once: true });
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }));
+    if (document.activeElement !== input) throw new Error("the input hasn't the focus");
+    if (input.value !== "") throw new Error(`opened with ${input.value}`);
+    if (text) document.execCommand("insertText", false, text);
+  }), text);
+  const input = page.locator("#cmdk input"), options = page.locator('#cmdk [role="option"]:visible');
+  await type("melissa");
+  await expect(input).toHaveValue("melissa");
+  await expect(options).toHaveCount(1);
+  // Opened again, it starts afresh.
+  await page.locator("#cmdk").evaluate((d) => d.close());
+  await type("");
+  await expect(input).toHaveValue("");
+  await expect(options).toHaveCount(6);
+  await expect(options.first()).toHaveAttribute("data-active", "");
+});
+
+test("combobox: left and come back to, its list stays open", async ({ page }) => {
+  await open(page, "examples/combobox/combobox.html");
+  const still = await page.evaluate(async () => {
+    const input = document.getElementById("cb-host"), list = document.querySelector(".combobox-list");
+    input.focus(); input.click(); input.blur(); input.focus();
+    document.execCommand("insertText", false, "ma");
+    if (!list.matches(":popover-open")) throw new Error("typing didn't open it");
+    await new Promise((r) => setTimeout(r, 400)); // past the wait after which leaving closes it
+    return list.matches(":popover-open");
+  });
+  expect(still).toBe(true);
+  await page.evaluate(() => document.getElementById("cb-host").blur());
+  await expect(page.locator(".combobox-list")).toBeHidden();
+});
+
 test("combobox: filter, arrow, Enter picks; the hidden field gets the value", async ({ page }, info) => {
   await open(page, "examples/combobox/combobox.html");
   const input = page.locator("#cb-host");
