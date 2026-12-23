@@ -314,10 +314,6 @@
     padding: .1em .35em;
   }
 
-  a > code {
-    color: inherit;
-  }
-
   kbd {
     min-width: 1.25rem;
     height: 1.25rem;
