@@ -88,14 +88,48 @@ test("fan: over its button on a page that is scrolled", async ({ page }, info) =
   }
 });
 
-test("fan: it stays whole when the page scrolls under it", async ({ page }, info) => {
+// Where each frame draws the fan while `during` runs (once a frame, given its
+// number, for `frames` frames). An IntersectionObserver says it after the
+// frame's layout and every correction made in it; a rect read at any other time
+// may be from before a scroll has moved the fan, or be put right after it was seen.
+function drawn(page, id, during, arg, frames = 30) {
+  return page.evaluate(([id, during, arg, frames]) => new Promise((done) => {
+    const fan = document.getElementById(id), act = new Function("frame", "arg", during), rects = [];
+    let n = 0;
+    const frame = () => {
+      act(n, arg);
+      const io = new IntersectionObserver(([e]) => {
+        io.disconnect();
+        const { x, y, width, height } = e.boundingClientRect;
+        if (width) rects.push({ x, y, width, height });
+      });
+      io.observe(fan);
+      if (++n < frames) requestAnimationFrame(frame); else setTimeout(() => done(rects), 100);
+    };
+    requestAnimationFrame(frame);
+  }), [id, during, arg, frames]);
+}
+
+for (const [how, by] of [["at once", 2000], ["a little each frame", 40]]) {
+  test(`fan: every frame draws it whole when the page scrolls under it, ${how}`, async ({ page }, info) => {
+    await open(page, page_);
+    await page.evaluate(() => { document.body.style.setProperty("padding-block", "1200px"); });
+    await page.locator("#open-row-2").evaluate((b) => b.scrollIntoView({ block: "center" }));
+    const { button } = await opened(page, info, "row-2");
+    const rects = await drawn(page, "row-2", "if (arg === 2000 ? frame === 3 : frame > 2 && frame < 25) scrollBy(0, arg);", by);
+    expect((await button.boundingBox()).y).toBeLessThan(0); // its button has left the screen
+    expect(rects.length).toBeGreaterThan(20);
+    for (const r of rects) whole(r, page.viewportSize());
+  });
+}
+
+test("fan: the first frame that draws it has it in its place", async ({ page }) => {
   await open(page, page_);
-  await page.evaluate(() => { document.body.style.setProperty("padding-block", "1200px"); });
   await page.locator("#open-row-2").evaluate((b) => b.scrollIntoView({ block: "center" }));
-  const { fan } = await opened(page, info, "row-2");
-  await page.evaluate(() => scrollBy(0, 2000));
-  await expect.poll(async () => (await fan.boundingBox()).y).toBeGreaterThanOrEqual(7.5);
-  whole(await fan.boundingBox(), page.viewportSize());
+  // Opened within a frame, which then draws it before its toggle event comes.
+  const rects = await drawn(page, "row-2", 'if (frame === 3) document.getElementById("open-row-2").click();', null);
+  expect(rects.length).toBeGreaterThan(20);
+  for (const r of rects) expect(Math.abs(r.y - rects.at(-1).y)).toBeLessThan(1);
 });
 
 for (const corner of ["a", "b", "c", "d"]) {

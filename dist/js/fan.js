@@ -21,7 +21,10 @@ export class CcpFan extends CcpMenu {
   connectedCallback() {
     super.connectedCallback();
     const signal = this._ac.signal;
-    this.addEventListener("toggle", (e) => { if (this.matches(":popover-open")) { if (e.newState === "open") this.open(e.source); } else this.unwatch(); }, { signal });
+    // Placed by the first of the two to come: the frame that first draws it, or
+    // its toggle event, which may come only after that frame.
+    this.addEventListener("beforetoggle", (e) => { if (e.newState === "open") { this._placed = false; this._source = e.source; this.watch(); } }, { signal });
+    this.addEventListener("toggle", () => { if (this.matches(":popover-open")) this.open(); else this.unwatch(); }, { signal });
     this.addEventListener("click", (e) => this.choose(e), { signal });
   }
 
@@ -35,28 +38,39 @@ export class CcpFan extends CcpMenu {
   /** Focus the current choice, so that the arrow keys start from it. */
   focusFirst() { (this.current ?? menuItems(this)[0])?.focus({ preventScroll: true }); }
 
-  open(source) {
-    this.place(source);
+  open() {
+    if (this._placed) return;
+    this._placed = true;
+    this.place(this._source);
     this.focusFirst();
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) this.spread();
-    this.watch();
   }
 
   // While it is open, what moves its button (a scroll, a resized window) moves
   // it: it is measured again every frame, since no event says when the
-  // anchoring has caught up. After the frame is drawn: in it, Chrome has not yet
-  // moved an anchored box by a scroll, and the two would not agree.
+  // anchoring has caught up. Between the frame's layout and its drawing, which
+  // is when a resize observer is called (each time it begins to observe): in
+  // requestAnimationFrame the browser has not yet moved an anchored box by a
+  // scroll, and after the frame is drawn it has been seen where it was out.
   watch() {
     this.unwatch();
+    const seen = (this._seen = new ResizeObserver(() => {
+      if (!this.matches(":popover-open")) return;
+      if (this._placed) this.settle(); else this.open();
+    }));
     const frame = () => {
-      this._later = setTimeout(() => { this.settle(); this._frame = requestAnimationFrame(frame); });
+      if (!this.matches(":popover-open")) return;
+      this._frame = requestAnimationFrame(frame);
+      seen.unobserve(this);
+      seen.observe(this);
     };
+    seen.observe(this); // in this frame, if it is opened within one
     this._frame = requestAnimationFrame(frame);
   }
 
   unwatch() {
     cancelAnimationFrame(this._frame);
-    clearTimeout(this._later);
+    this._seen?.disconnect();
   }
 
   // place: where the current choice is within the fan, and the fan's width. CSS
