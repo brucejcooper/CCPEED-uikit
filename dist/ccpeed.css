@@ -309,6 +309,7 @@
 
   :not(pre) > code {
     background: var(--muted);
+    color: var(--foreground);
     border-radius: var(--radius-sm);
     padding: .1em .35em;
   }

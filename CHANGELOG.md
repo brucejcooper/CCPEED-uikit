@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Inline `code` takes the foreground colour with its muted ground, in a link too
+  (a kit link has no colour of its own). It took the colour around it, which in a destructive alert is red on
+  grey (4.37:1, under WCAG AA) and on a filled ground could not be read.
+
 - `.track`: where each of many things is on a way of a few fixed stages, and where
   it has been: a dot with how long or how often under each stage it was at, a pill
   with its words at the one it is at (`data-tone="info"` or `"warning"`), a line
