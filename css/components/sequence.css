@@ -60,6 +60,12 @@
   grid-row: 1; align-self: center; z-index: 2; padding: 0.0625rem 0.5rem; border-radius: 999px; white-space: nowrap;
   font-weight: 600; background: var(--background); color: var(--foreground); box-shadow: inset 0 0 0 1px var(--muted-foreground);
 }
+/* A pill wider than its stage grows out on both sides, but at either end only
+   inwards, never out of the track: safe centring overflows towards the end side
+   alone, and the last stage is set the other way round for it to be inwards too. */
+.track > li:is(:first-child, :last-child) > b { justify-self: safe center; }
+.track > li:last-child { direction: rtl; }
+.track > li:last-child > * { direction: ltr; }
 .track [data-tone="info"] > b { background: var(--info); color: var(--info-foreground); box-shadow: none; }
 .track [data-tone="warning"] > b { background: var(--warning); color: var(--warning-foreground); box-shadow: none; }
 .track small { grid-row: 2; font-size: inherit; line-height: 1.25rem; white-space: nowrap; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
@@ -72,9 +78,6 @@
   .track small { padding-inline: 0.125rem; line-height: 1.1; white-space: normal; text-wrap: balance; }
   .track-name { position: static; font-size: 0.6875rem; line-height: 1.5rem; width: auto; height: auto; overflow: visible; clip-path: none; color: var(--muted-foreground); }
   .track > li[aria-current] > .track-name { color: var(--foreground); font-weight: 500; }
-  /* A pill is wider than its stage there: at either end it grows inwards. */
-  .track > li:first-child > b { justify-self: start; }
-  .track > li:last-child > b { justify-self: end; }
 }
 
 /* Tree view: nested lists of <details> (branches) and links (leaves).

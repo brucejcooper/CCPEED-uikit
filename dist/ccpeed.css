@@ -5183,6 +5183,18 @@
     font-weight: 600;
   }
 
+  .track > li:is(:first-child, :last-child) > b {
+    justify-self: safe center;
+  }
+
+  .track > li:last-child {
+    direction: rtl;
+  }
+
+  .track > li:last-child > * {
+    direction: ltr;
+  }
+
   .track [data-tone="info"] > b {
     background: var(--info);
     color: var(--info-foreground);
@@ -5249,14 +5261,6 @@
     .track > li[aria-current] > .track-name {
       color: var(--foreground);
       font-weight: 500;
-    }
-
-    .track > li:first-child > b {
-      justify-self: start;
-    }
-
-    .track > li:last-child > b {
-      justify-self: end;
     }
   }
 
