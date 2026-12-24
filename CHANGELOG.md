@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `.app-main` and `.app-aside` hold what is placed absolutely inside them
+  (`position: relative`). In a shell locked to the screen, a `.sr-only` label far
+  down a pane was laid out against the page, which then scrolled on past the
+  shell into blank space.
+
 - What the kit does late no longer shows, or undoes what was done meanwhile:
   - `<ccp-fan>` is put in its place before each frame is drawn, not after it. While
     the page scrolled under it at the screen's edge it was drawn out of place (off
