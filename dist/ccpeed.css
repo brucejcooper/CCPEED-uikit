@@ -789,6 +789,7 @@
     padding: 1rem;
     padding-bottom: max(1rem, env(safe-area-inset-bottom));
     grid-area: main;
+    position: relative;
   }
 
   .app-main:has( > .composer:last-child) {
@@ -801,6 +802,7 @@
     grid-area: aside;
     min-width: 0;
     padding: 1rem;
+    position: relative;
   }
 
   :is(.app-main, .app-aside) :is(.card[data-variant="flat"]:not(.card-group > *), .card-group, .kanban, .kanban-cols, .composer):not(:is(.card, .center, dialog, .popover, .sheet) *) {

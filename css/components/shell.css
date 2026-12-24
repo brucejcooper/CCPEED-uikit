@@ -48,9 +48,13 @@ ccp-shortcuts { display: contents; }
 }
 .app-header > .app-actions { margin-inline-start: auto; flex-shrink: 0; display: flex; align-items: center; gap: 0.25rem; }
 
-.app-main { --bleed: 1rem; grid-area: main; min-width: 0; padding: 1rem; padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+/* Positioned: each pane holds what is placed absolutely inside it (.sr-only
+   above all). A pane that scrolls on its own doesn't otherwise, and such a
+   thing far down in it is laid out against the page, which then scrolls on
+   past the shell into nothing. */
+.app-main { --bleed: 1rem; position: relative; grid-area: main; min-width: 0; padding: 1rem; padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
 .app-main:has(> .composer:last-child) { padding-bottom: 0; }
-.app-aside { --bleed: 1rem; grid-area: aside; min-width: 0; padding: 1rem; border-top: 1px solid var(--border); }
+.app-aside { --bleed: 1rem; position: relative; grid-area: aside; min-width: 0; padding: 1rem; border-top: 1px solid var(--border); }
 
 /*
  * Bleed: a coloured block (a flat card, a card-group, the kanban stripes,

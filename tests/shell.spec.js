@@ -56,6 +56,10 @@ for (const url of ["examples/shell/app.html", "examples/shell/inspector.html"]) 
       await aside.evaluate((e) => e.insertAdjacentHTML("beforeend", "<p>Tall</p>".repeat(120)));
       expect(await aside.evaluate((e) => { e.scrollTop = 500; return e.scrollTop; })).toBeGreaterThan(0);
       expect(await box(aside)).toEqual(a);
+      // What is placed absolutely far down in a pane is the pane's: the window
+      // still has nothing to scroll (.sr-only was laid out against the page).
+      for (const pane of [main, aside]) await pane.evaluate((e) => e.insertAdjacentHTML("beforeend", '<p>Tall</p>'.repeat(120) + '<span class="sr-only">Hidden words</span>'));
+      expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBe(shell.y);
       return;
     }
     // Past whatever the page puts above the shell, then compare at the bottom.
